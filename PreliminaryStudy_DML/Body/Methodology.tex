@@ -1,0 +1,62 @@
+
+\section{Methodology}\label{Methodology}
+%% 2 Pages
+\subsection{Intro to Double Machine Learning (DML)} \label{ch:DML}
+
+\textcite{chernozhukov_doubledebiased_2018} developed the double/debiased machine learning (DML) framework, building on classical semiparametric methods such as \textcite{robinson_root-n-consistent_1988} used to estimate a causal effect of a treatment variable in an observational setting and extending them to high-dimensional settings using modern machine learning methods.
+%The goal of DML is to estimate causal target parameters (e.g., treatment effect o) in the pressence high-dimensional or nonparametric nuisance components (i.e., large $p$ relative to sample size or with complex relationship to treatment and outcome) (Introduction to DBL). 
+In DML there are two main elements. First, a target parameter $\theta_0$ which is low-dimensional (e.g., average treatment effect or fixed vector of regression coefficients) and second, a nuisance parameter $n_0$ that can be hihg-dimensional and potentially complex.   
+
+A simple example would be the partially linear model\footnote{This is a classical semiparametric model as presented in \textcite{robinson_root-n-consistent_1988} and is helpfull for explaining main concepts in DML.}: 
+
+\begin{align}
+Y &= D\theta_0 + g_0(X) + \epsilon ,\label{eq:outcome}  
+\end{align}
+
+where $\theta_0$ is the true treatment effect of tretment variable $D$ and $g_0$ being the true outcome function (i.e., actual relationship between covariates $X$ and outcome $Y$). Lastly, the random error term $\epsilon$ captures unexplained variation in $Y$ and is assumbed to have no systematic influence on treatment variable given covariates ($D \perp \epsilon = X $) which would be equivalent to an experiment setting. Further, $\epsilon$ has an expected value of zero given the covariates ($\mathbb{E}[\epsilon \mid X] = 0 $) capturing the idea that $\epsilon$ simply reflect noise and has no systematic relationship with $X$. In conventioal regression the parameters of X and D are estimated simultanous. Frisch-Waugh-Lovell Theorem allows for seperate parameter estimation of $X$ and $D$ therefore enabling semiparametric methods \parencite{ahrens_introduction_2025}.  
+
+
+The DML framework consist of two stages \parencite{shi_what_2024}. In the first stage, flexbile machine learning (ML) methods are used to estimate the true nuisance functions without fully specifying the data-generating process \parencite{ahrens_introduction_2025}:
+\begin{align}
+g_0(X) &= \mathbb{E}[Y \mid X] \label{eq:outcome}  \\
+m_0(X) &= \mathbb{E}[D \mid X] \label{eq:propensity},
+\end{align}
+
+with $n_0 = (m_0,g_0)$. The first nuisance function (Eq. \ref{eq:outcome}) predicts the outcome $Y$ from covariates $X$.... The second function (Eq. \ref{eq:propensity}) predicts treatment variable $D$ from covariates $X$. The estimated functions $\hat g (X)$ and $\hat m(X)$ are then used to remove the variation in the outcome and treatment variables explained by the covariates $X$: 
+
+$$\tilde{Y} = Y -\hat g(X), \quad \tilde{D} = D - \hat m(X).$$
+
+In the second stage a parametric model (in example above a linear regression model) estimates the effect of $D$ on $Y$.
+
+\textcite{chernozhukov_doubledebiased_2018} extended this classical semiparametric approach by applying prediction optimized ML models to estimate the nuissance functions $n_0 = (m_0,g_0)$. These models used in the first stage (e.g., random forests, gradient boosting, ensemble methods and neural networks) can introduce bias through regularization (see \textcite{james_introduction_2013}). Furthermore, the flexibilty of these models can lead to overfitting if not accounted for. DML framework addresses both challenges with \textit{cross-fitting} strategies and by using estimation equations that satisfy the \textit{Neyman Orthogonality condition}. The two key elements protect the statistical inference (e.g., confidence intervals and hypothesis tests) from bias allowing for robuster statistical inference \parencite{shi_what_2024}. 
+
+\subsubsection{Bias-variance Trade-off and the Neyman Orthogonality Condition}
+Explain Bias-Variance Trade-off \footnote{This will be explained in that Master Thesis}. In high dimensional settings, the nuisance parameter estimator $\hat n_0$ is heavily regularzied and thus generally biased (Introduction to DML and AI). In DML the estiamtion function satisfy the Neyman Orthogonality Condition therefore making it more robust against these biases. Given a defined \textit{moment condition}:
+
+$$\mathbb{E}[\psi(W;\theta_0,n_0)] = 0,$$
+
+the \textit{neyman orthogonality condition} is: 
+
+$$\frac{\partial}{\partial \eta} \mathbb{E}\big[\psi(W;\theta_0,\eta)\big]\Big|_{\eta=\eta_0} = 0,$$
+
+which states that at the true parameter $\theta_0$, small errors in the nuisance function $\eta$ do not affect the moment condition to first order. \textit{As described by \textcite{agrawal_economics_2019} the neyman orthogonality condition holds since working with residualized treatment and confounder variables makes the estimation of average treatment effect orthogonal to erros in estimating nuisance paramerts}. This refelcts the robustness described earlier.  \footnote{explained in more detail in MA}.
+
+\subsubsection{Cross-fitting}
+
+In Double Machine Learning, cross-fitting is a sample-splitting technique used to avoid overfitting when estimating nuisance functions with machine learning. The data is divided into folds: in each step, nuisance models are trained on one subset and then used to make predictions on a different, held-out subset. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference.
+
+
+
+\subsubsection{Model Selection and Hyperparameter Tuning for Nuisance Estimation}
+\textit{This chapter will contain different pratices in estimating the nuisance function and will reference the Research Question \ref{rq:one}. \textcite{bach_hyperparameter_nodate} will be a main paper to reference here}
+
+
+\subsubsection{Extending Double Machine Learning to Panel Data}
+\textit{In this chapter the extension of DML to Panel Data settings will be discussed with a focus on the paper \textcite{zhang_continuous_2025}. This will serve as a methodological foundation of the case study (Research Question \ref{rq:four}).}
+
+\subsection{Technical Requirments} \label{Technical Requirments}
+
+
+
+
+

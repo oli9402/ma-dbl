@@ -1,0 +1,46 @@
+\section{Underlying Data}
+% 2- 3 pages 
+\subsection{Effect of tuning Hyperparameters on recovering ATE}
+
+\textbf{Aim.} The Infant Health and Development Program dataset is used to examine how hyperparameter tuning in nuisance models affects the estimated ATE in Double Machine Learning. Since the true effect is known, it allows a clear assessment of how tuning choices influence bias and accuracy \parencite[see,][]{bach_hyperparameter_nodate}.
+
+\textbf{Description.} The Infant Health and Development Program dataset (IHDP) is a widely used benchmark dataset in causal inference. It is based on a real randomized study of early childhood interventions for low-birth-weight infants in the U.S., but is typically used in a semi-synthetic form \parencite[see,][]{hill_bayesian_2011} where outcomes and treatment assignments are simulated. The dataset contains around 747 observations with 25 covariates describing child and family characteristics, a binary treatment indicator, and a continuous outcome representing cognitive performance. Because the data-generating process is known in the benchmark version, the true treatment effect is available for evaluation.
+
+
+\subsection{Recovering Experimental ATE Using
+\textcite{lalonde_evaluating_1986} Dataset}
+\textbf{Aim.} After exploring research questions \ref{rq:one} and \ref{rq:two}, the next aim is to explore whether an average treatment effect observed in an experimental setting can be recovered with DML (research question \ref{rq:three}). To create an observational setting, the experimental control group is exchanged for an observational control group, as was done in \textcite{lalonde_evaluating_1986}.  
+
+\textbf{Describtion.} The dataset evaluates the impact of a U.S. job training program and includes demographic characteristics, pre-treatment earnings, and post-treatment income as the main outcome. The study was conducted between 1975 and 1979 with a training program of 6-18 months. Individuals with disadvantes (e.g., ex-convicts, former drug users, women receiving welfare assistance) were randomly allocated to treatment and control groups. \textcite{lalonde_evaluating_1986} questionned whether state-of-the-art nonexperimental evaluation methods could replicate the experimental results. To explore this question the treatment effect from the RCT was compared to a newly constructed control group from unmatched obersvational data (Comparing..4 decades). Later on, (dehejia) received a male subsample of the original data set which is commonly used in studying nonexperimental methods (comparing 4 decades). 
+See table \ref{tab:lalonde_variables} for variable description.
+
+\textbf{Data Source and Expected Challenges.} The main data source for exploring the Research Questions (\ref{rq:three}) comes from \textcite{dehejia_causal_nodate}. Further extensions and replication of data construction are described in \textcite{guido_imbens_replication_2025}. With a dataset of size \textit{445 x 10} (experimental group: \textit{185}, control group: \textit{260}) the data is rather low-dimensional and not ideal suited for DML methods. Furthermore, the challenge of recovering the ATE seems to be challenging \parencite{imbens_comparing_2025}, thus the recovery could fail. 
+
+
+
+\subsection{Case Study: Impact Estiamtion of Policy on Greenhouse Gas Emission}
+\textbf{Aim.} By combining multiple panel data sources this case study (Research Question \ref{rq:four}) explores the possiblity of using DML in a longitudinal setting with real world data. The complexity and actuality of this case study allows for a creating of high dimensional data with many data high quality data sources available. 
+
+\textbf{Expected Challenges.} Combining data sources could be challenging. Identiying all relevant confounder and achieving unconfoundness may be a second challenging task especially given the complexity of the phanomen and having no expert knowledge in this domain. 
+\subsubsection{Emissions Database for Global Atmospheric Research (EDGAR)}
+\textbf{Aim.} Provides Outcome variables
+
+\textbf{Description.} The Emissions Database for Global Atmospheric Research (EDGAR) is a comprehensive global dataset that provides country-level and sector-level greenhouse gas (GHG) emissions over time. It’s developed by the European Commission and partners, and covers emissions such as $CO_2$, methane $CH4$ and nitrous oxide $N_2O$ across sectors like energy, transport, agriculture, and industry. Methodology is standardized across countries. See table \ref{tab:edgar_variables} for variable description.
+
+\textbf{Source.} \fullcite{crippa_ghg_2025}
+
+
+\subsubsection{International Energy Agency (IEA)}
+\textbf{Aim.} Provides control variables energy section.
+
+\textbf{Description.} The IEA provides detailed, internationally harmonized data on energy production, consumption, and fuel mix across countries and sectors (e.g., electricity, transport, industry). See table \ref{tab:iea_variables} for variable description. IEA captures key emissions drivers (e.g., energy use and fuel conposition) and differences between countries in fuel and energy mix. 
+
+\textbf{Source.} 
+
+\subsubsection{Organisation for Economic Co-operation and Development (OECD)}
+\textbf{Aim.} Provides control variables and continous treatment variable (i.e., policy stringency)
+
+\textbf{Description.} The Organisation for Economic Co-operation and Development provides standardized data on countries’ economic conditions and environmental policies. A key variable is the Environmental Policy Stringency (EPS) index, which measures how strict a country’s environmental policies are (e.g. taxes, regulations, carbon pricing). Importantly, OECD policies are not binding—they are recommendations, and countries implement them voluntarily. Thus, OECD indicators reflect actual national policy choices and their intensity, rather than legally enforced obligations. See table \ref{tab:oecd_variables}
+
+\textbf{Source.} 
+

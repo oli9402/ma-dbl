@@ -1,0 +1,25 @@
+# Ressources
+ressources/books/
+ressources/acic2019-ref/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Python virtual environment
+dml-env/
+
+# Generated results that aren't version controlled
+results/temp/

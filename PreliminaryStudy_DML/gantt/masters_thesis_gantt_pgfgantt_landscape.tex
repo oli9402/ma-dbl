@@ -1,0 +1,81 @@
+\begin{landscape}
+\section{Work Packages and Schedule}
+\thispagestyle{empty}
+
+
+\centering
+
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=0.08cm,            % <-- KEY: makes it fill width
+    y unit chart=0.35cm,      % <-- bigger rows
+    time slot format=isodate,
+    time slot unit=week,
+    compress calendar,
+    title height=1,
+    title label font=\small\bfseries,
+    bar height=0.6,
+    bar label font=\small,
+    group height=0.4,
+    group label font=\small\bfseries,
+    milestone label font=\small\itshape,
+    link/.style={-latex, thick}
+]{2026-06-01}{2026-12-31}
+
+\gantttitlecalendar{month=name} \\
+
+
+
+% --- WP1 ---
+\ganttgroup{WP1 Data foundation}{2026-06-01}{2026-07-05} \\
+\ganttbar{Identify and obtain datasets}{2026-06-01}{2026-06-14} \\
+\ganttbar{Prepare IHDP data}{2026-06-08}{2026-06-21} \\
+\ganttbar{Prepare LaLonde data}{2026-06-15}{2026-06-28} \\
+\ganttbar{Collect EDGAR / IEA / OECD data}{2026-06-22}{2026-07-05} \\
+\ganttmilestone{Data ready}{2026-07-05} \\
+
+% --- WP2 ---
+\ganttgroup{WP2 Literature}{2026-06-15}{2026-07-26} \\
+\ganttbar{Causal inference \& DDD}{2026-06-15}{2026-07-05} \\
+\ganttbar{DML literature}{2026-06-22}{2026-07-19} \\
+\ganttbar{Policy \& emissions literature}{2026-07-06}{2026-07-26} \\
+\ganttmilestone{Framework ready}{2026-07-26} \\
+
+% --- WP3 ---
+\ganttgroup{WP3 Methodology}{2026-07-06}{2026-08-16} \\
+\ganttbar{Research questions}{2026-07-06}{2026-07-19} \\
+\ganttbar{DML specification}{2026-07-13}{2026-08-02} \\
+\ganttbar{Hyperparameter strategy}{2026-07-27}{2026-08-16} \\
+\ganttmilestone{Method approved}{2026-08-16} \\
+
+% --- WP4 ---
+\ganttgroup{WP4 Answer Research Questions}{2026-08-03}{2026-10-04} \\
+\ganttbar{RQ \ref{rq:one} IHDP}{2026-08-03}{2026-08-30} \\
+\ganttbar{RQ \ref{rq:two} IHDP}{2026-08-31}{2026-09-20} \\
+\ganttbar{RQ \ref{rq:three} LaLonde}{2026-09-14}{2026-10-04} \\
+\ganttmilestone{Analysis done}{2026-10-04} \\
+
+% --- WP5 ---
+\ganttgroup{WP5 Case Study. RQ \ref{rq:four}}{2026-09-21}{2026-11-08} \\
+\ganttbar{Build panel dataset}{2026-09-21}{2026-10-11} \\
+\ganttbar{Estimate policy effects}{2026-10-12}{2026-11-01} \\
+\ganttbar{Robustness checks}{2026-10-26}{2026-11-08} \\
+\ganttmilestone{Case study done}{2026-11-08} \\
+
+% --- WP6 ---
+\ganttgroup{WP6 Writing}{2026-09-14}{2026-12-31} \\
+\ganttbar{Analysis \& discussion}{2026-09-14}{2026-11-15} \\
+\ganttbar{Write methods/data}{2026-09-21}{2026-10-25} \\
+\ganttbar{Write results}{2026-10-26}{2026-11-29} \\
+\ganttbar{Intro \& conclusion}{2026-11-16}{2026-12-06} \\
+\ganttbar{Revision}{2026-12-07}{2026-12-20} \\
+\ganttbar{Final submission prep}{2026-12-21}{2026-12-31} \\
+\ganttmilestone{Submission}{2026-12-31}
+
+\end{ganttchart}
+
+\captionof{figure}{Work packages and schedule for the Master's Thesis}
+
+
+\end{landscape}
