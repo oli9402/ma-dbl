@@ -3,20 +3,20 @@
 %% 2 Pages
 \subsection{Introduction to Double Machine Learning (DML)} \label{ch:DML}
 
-\textcite{chernozhukov_doubledebiased_2018} developed the double/debiased machine learning (DML) framework by building on classical semiparametric methods, such as the partially linear model proposed by \textcite{robinson_root-n-consistent_1988}, which is used to estimate causal treatment effects in observational settings. The DML framework extends these approaches to high-dimensional settings through the incorporation of modern machine learning methods. Unlike classical linear regression, where all model coefficients are estimated simultaneously, semiparametric methods separate the estimation of the target parameter from the estimation of nuisance functions \parencite{ahrens_introduction_2025}. This separation allows researchers to relax assumptions regarding the functional form of the nuisance functions affecting the outcome variable $Y$ and treatment variable $D$, while maintaining a linear specification for the parameter of interest, $\theta$, thereby preserving interpretability \parencite{shi_what_2024}.
+\textcite{chernozhukov_doubledebiased_2018} developed the double/debiased machine learning (DML) framework, used to estimate causal treatment effects in observational settings, by building on classical semiparametric methods such as the partially linear model proposed by \textcite{robinson_root-n-consistent_1988}. The DML framework extends these approaches to high-dimensional settings through the incorporation of modern machine learning methods. Unlike classical linear regression, where all model coefficients are estimated simultaneously, semiparametric methods separate the estimation of the target parameter from the estimation of nuisance functions \parencite{ahrens_introduction_2025}. This separation allows researchers to relax assumptions regarding the functional form of the nuisance functions affecting the outcome variable $Y$ and treatment variable $D$, while maintaining a linear specification for the parameter of interest, $\theta$, thereby preserving interpretability \parencite{shi_what_2024}.
  
 %The goal of DML is to estimate causal target parameters (e.g., treatment effect o) in the pressence high-dimensional or nonparametric nuisance components (i.e., large $p$ relative to sample size or with complex relationship to treatment and outcome) (Introduction to DBL). 
-With such semiparametrical methods there are two main elements \parencite{ahrens_introduction_2025}. First, a target parameter $\theta_0$ which is low-dimensional (e.g., average treatment effect or fixed vector of regression coefficients) and second, a nuisance parameter $n_0$ that can be high-dimensional and potentially complex. The following example is partially linear model, where the interest lies solely on the causal effect a treatment has on expected outcome:\footnote{This is a classical semiparametric model as presented in \textcite{robinson_root-n-consistent_1988} and is helpful for explaining main concepts in DML.}
+With such semiparametric methods there are two main elements \parencite{ahrens_introduction_2025}: first, a target parameter $\theta_0$ which is low-dimensional (e.g., an average treatment effect or a fixed vector of regression coefficients), and second, a nuisance parameter $\eta_0$ that can be high-dimensional and potentially complex. The following partially linear model illustrates this setting, where the interest lies solely in the causal effect a treatment has on the expected outcome:\footnote{This is a classical semiparametric model as presented in \textcite{robinson_root-n-consistent_1988} and is helpful for explaining the main concepts in DML.}
 
 
 $$Y = D\theta_0 + g_0(X) + \epsilon ,$$ 
 
-\noindent where $\theta_0$ is the true treatment effect of variable $D$ and $g_0$ being the true outcome function; i.e., actual relationship between covariates $X$ and outcome $Y$. Lastly, under the assumption of unconfoundness, the random error term $\epsilon$ captures unexplained variation in $Y$ and is assumed to have no systematic influence on treatment variable given covariates; i.e., 
+\noindent where $\theta_0$ is the true treatment effect of variable $D$ and $g_0$ is the true outcome function, i.e., the actual relationship between covariates $X$ and outcome $Y$. Under the assumption of unconfoundedness, the random error term $\epsilon$ captures unexplained variation in $Y$ and is assumed to have no systematic influence on the treatment variable given covariates, i.e.,
 $$\mathbb{E}[\varepsilon \mid D,X] = 0.$$ 
 
 
 
-The DML framework consist of two stages \parencite{shi_what_2024}. In the first stage, flexible machine learning (ML) methods are used to estimate the true nuisance functions without fully specifying the data-generating process but rather framing it as a prediction task \parencite{ahrens_introduction_2025}. Estimation of true nuisance functions $n_0 = (m_0,g_0)$ is given by: 
+The DML framework consists of two stages \parencite{shi_what_2024}. In the first stage, flexible machine learning (ML) methods are used to estimate the true nuisance functions without fully specifying the data-generating process but rather framing it as a prediction task \parencite{ahrens_introduction_2025}. Estimation of the true nuisance parameter $\eta_0 = (m_0,g_0)$ is given by:
 \begin{align}
 \hat g(X) &= \mathbb{E}[Y \mid X] \label{eq:outcome}  \\
 \hat m(X) &= \mathbb{E}[D \mid X] \label{eq:propensity}.
@@ -28,18 +28,23 @@ $$\tilde{Y} = Y -\hat g(X), \qquad \tilde{D} = D - \hat m(X).$$
 
 \noindent In the second stage a parametric model (in example above a linear regression model) estimates the effect of $\tilde D$ on $\tilde Y$.
 
-\textcite{chernozhukov_doubledebiased_2018} extended the classical semiparametric approach by applying prediction optimized ML models to estimate the nuisance functions $n_0 = (m_0,g_0)$. These models (e.g., random forests, gradient boosting, ensemble methods and neural networks) can introduce bias through regularization; see \textcite{james_introduction_2013}. Furthermore, the flexibility of these models can lead to overfitting if not accounted for. DML framework addresses both challenges with \textit{cross-fitting} strategies and by using estimation equations that satisfy the \textit{Neyman Orthogonality condition}. The two key elements protect statistical inference (e.g., confidence intervals and hypothesis tests) from these introduced biases, allowing for more robust statistical inference \parencite{shi_what_2024}. 
+\textcite{chernozhukov_doubledebiased_2018} extended the classical semiparametric approach by applying flexible, prediction-oriented ML models to estimate the nuisance parameter $\eta_0 = (m_0,g_0)$. As discussed in Section~\ref{Identifying Assumptions}, this flexibility introduces two challenges that the DML framework addresses through \textit{cross-fitting} and estimating equations that satisfy the \textit{Neyman orthogonality condition}, discussed in the following sections.
+
+\subsection{Identifying Assumptions} \label{Identifying Assumptions}
+
+Beyond the model specification above, valid causal inference with DML rests on two identifying assumptions \parencite{ahrens_introduction_2025}. The first is \textit{unconfoundedness}: all variables confounding the relationship between treatment and outcome are contained in $X$, so that, conditional on $X$, treatment assignment is as good as random. The second is \textit{overlap}: every observation, conditional on $X$, must have a positive probability of receiving either treatment status,
+$$0 < P(D = 1 \mid X) < 1,$$
+which guarantees meaningful comparisons between treated and untreated units across the covariate space \parencite{ahrens_introduction_2025}.
+
+In addition to these two identifying assumptions, DML requires that the nuisance parameter $\eta_0$ can be estimated with sufficient accuracy. The corresponding ML estimators need not be unbiased, but their prediction errors must converge at a sufficiently fast rate as the sample size increases \parencite{ahrens_introduction_2025}. Since flexible ML models can introduce bias through regularization \parencite{james_introduction_2013} and overfit if not accounted for, the DML framework protects statistical inference (e.g., confidence intervals and hypothesis tests) from these two sources of error through \textit{cross-fitting} and the \textit{Neyman orthogonality condition}, described next \parencite{shi_what_2024}.
 
 \subsection{Bias--Variance Trade-off and the Neyman Orthogonality Condition}
 
-In high-dimensional settings, nuisance parameters are often estimated using regularized machine learning methods. While regularization helps reduce variance, it typically introduces bias into the nuisance parameter estimates \parencite{james_introduction_2013}. Double Machine Learning (DML) addresses this issue through the use of \textit{Neyman-orthogonal} score functions, which make the estimation of the target parameter less sensitive to small errors in the nuisance parameter estimates \parencite{ahrens_introduction_2025}. As noted by \textcite{agrawal_economics_2019}, orthogonality is achieved through the construction of residualized outcomes and treatment variables. This residualization produces a score function that is locally insensitive to errors in the estimation of nuisance parameters, thereby improving the robustness of causal effect estimates.
-
-Given a target parameter $\theta_0$ and the nuisance parameters $\eta_0$ the following condition must be true:
-
+As noted by \textcite{agrawal_economics_2019}, Neyman orthogonality is achieved precisely through the residualization introduced in Section~\ref{ch:DML}: replacing $Y$ and $D$ with the residuals $\tilde Y$ and $\tilde D$ yields a score function that is locally insensitive to errors in the estimation of the nuisance parameter, thereby improving the robustness of causal effect estimates. Formally, given a target parameter $\theta_0$ and nuisance parameter $\eta_0$, the following moment condition must hold:
 
 $$\mathbb{E}\left[\psi(W;\theta_0,\eta_0)\right] = 0,$$
 
-\noindent where $\psi(\cdot)$ is a score function and $W$ denotes the observed data: 
+\noindent where $W$ denotes the observed data and $\psi(\cdot)$ is the score function corresponding to the residualized partially linear model of Section~\ref{ch:DML}:
 
 $$\psi(W;\theta,\eta) = (\tilde Y - \theta \tilde D)\tilde D.$$
 
@@ -57,15 +62,12 @@ $$\frac{\partial}{\partial \eta}
 
 \subsection{Cross-fitting}
 
-Cross-fitting is a classical approach to minimized overfitting in highly flexible machine learning models \parencite{james_introduction_2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided into folds: in each step, nuisance models are trained on one subset and then used to make predictions on a different, held-out subset. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrens_introduction_2025}.
+Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{james_introduction_2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided into folds: in each step, nuisance models are trained on one subset and then used to make predictions on a different, held-out subset. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrens_introduction_2025}.
 
 
 
 \subsection{Model Selection and Hyperparameter Tuning for Nuisance Estimation}
-\textit{Unconfoundedness} and the use of a score function that satisfies the \textit{Neyman orthogonality condition} are two key assumptions required for valid causal inference in DML. Additionally, the \textit{overlap} assumption states that every observation, conditional on $X$, must have a positive probability of receiving either treatment status: $0 < P(D = 1 \mid X) < 1.$
-
-
-\noindent This assumption guarantees meaningful comparisons between treated and untreated units across the covariate space \parencite{ahrens_introduction_2025}. Furthermore, DML assumes that the nuisance functions can be estimated with sufficient accuracy. Although these estimators need not be unbiased, their prediction errors must converge at a sufficiently fast rate as the sample size increases \parencite{ahrens_introduction_2025}. \textcite{bach_hyperparameter_nodate} highlight the importance of evaluating different machine learning models (i.e., learners) for nuisance function estimation, as model choice can substantially affect the quality of the estimated nuisance parameters and, consequently, the performance of the DML estimator.
+\textcite{bach_hyperparameter_nodate} highlight the importance of evaluating different machine learning models (i.e., learners) for nuisance function estimation, as model choice can substantially affect the quality of the estimated nuisance parameters and, consequently, the performance of the DML estimator. Following this approach, candidate learners for the outcome and propensity functions (e.g., regularized linear models, random forests, gradient boosting, and AutoML approaches) are compared, and hyperparameters within each learner are selected via cross-validation on the training folds used in cross-fitting, so that no test information leaks into the nuisance estimation step. \textit{The specific hyperparameter grids and tuning procedure used for each dataset will be detailed once the corresponding experiments are finalized.}
 
 
 \subsection{Double Machine Learning with Panel Data and Continuous Treatment}
