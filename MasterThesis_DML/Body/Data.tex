@@ -1,6 +1,6 @@
-\section{Underlying Data}
-% 2- 3 pages 
-\subsection{Effect of Learners and Hyperparameters Tuning on Recovering ATE}
+\section{Data and Empirical Setting}
+
+\subsection{ACIC 2019 Benchmark Dataset}
 
 \textbf{Aim.} For Research Question \ref{rq:one} a semi-synthetic data source is used to explore the impact of different learners and hyperparameter tuning on recovering the ATE. Since the true effect is known, it allows a clear assessment of how tuning choices influence bias and accuracy \parencite[see,][]{bach_hyperparameter_nodate}.
 
@@ -10,8 +10,7 @@
 
 
 
-\subsection{Recovering Experimental ATE Using
-low dimensional Dataset}
+\subsection{LaLonde / Dehejia-Wahba Dataset}
 \textbf{Aim.} After exploring Research Questions \ref{rq:one} and \ref{rq:two}, the next aim is to explore whether an average treatment effect observed in an experimental setting can be recovered with DML where the control group is replaced by non-experimental control group sampled from different surveys. This simulates an observational settings \textcite{lalonde_evaluating_1986}.  
 
 \textbf{Description.} The dataset evaluates the impact of a U.S. job training program and includes demographic characteristics, pre-treatment earnings, and post-treatment income as the main outcome. The study was conducted between 1975 and 1979 with a training program of 6-18 months. Individuals with disadvantages (e.g., ex-convicts, former drug users, women receiving welfare assistance) were randomly allocated to treatment and control groups. \textcite{lalonde_evaluating_1986} questioned whether state of the art non-experimental evaluation methods could replicate the experimental results. To explore this question the treatment effect from the RCT was compared to a newly constructed control group from unmatched observational data \parencite{imbens_comparing_2025}. Later on, \textcite{dehejia_causal_nodate} received a male subsample of the original data set which is commonly used in studying non-experimental methods \parencite{imbens_comparing_2025}. 
@@ -22,7 +21,7 @@ It has been discussed that recovering the ATE from these datasets seems to be ch
 
 
 
-\subsection{Case Study: Estimating the Impact of Policy on Greenhouse Gas Emission}
+\subsection{Environmental Policy Case Study}
 \textbf{Aim.} By combining multiple panel data sources, this case study addresses Research Question \ref{rq:four} by investigating the feasibility of applying DML in a longitudinal setting using real-world data.
 
 \textbf{Expected Challenges.} Combining data sources could be challenging. Achieving unconfoundness may be a second challenging task especially given the complexity of the phenomena and having no expert knowledge in this domain. It reasonably to assume that policy work in indirect ways. Therefore, an investigation into mediator variables is and how to handle these are needed. Possible inclusion of mediation analysis will be explored. Lastly, it is likely that the treatment effect is heterogenous and impacts countries differently. Therefore, conditional average treatment effects may need to be explored. 
@@ -54,3 +53,6 @@ It has been discussed that recovering the ATE from these datasets seems to be ch
 %See table \ref{tab:oecd_variables}
 
 \textbf{Source.} Data can be downloaded via \href{https://data-explorer.oecd.org/visfs[0]=Topic%2C1%7CEnvironment%20and%20climate%20change%23ENV%23%7CEnvironmental%20policy%23ENV_POL%23&pg=0&fc=Topic&bp=true&snb=9&vw=ov&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EPS%40DF_EPS&df[ag]=OECD.ECO.MAD&df[vs]=1.0&dq=.A..EPS&lom=LASTNPERIODS&lo=5&to[TIME_PERIOD]=false}{OECD Data Explorer}
+
+\subsection{Data Integration and Preprocessing}
+\textit{To be completed: this section will describe how EDGAR, World Bank WDI, and OECD EPS data are merged into a single country--year panel, including country code harmonization, handling of missing values, and construction of the final analysis sample.}

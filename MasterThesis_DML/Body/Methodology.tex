@@ -72,8 +72,12 @@ Cross-fitting is a classical approach to minimized overfitting in highly flexibl
 Research Question \ref{rq:four} focuses on panel data and a continuous  treatment variable. Therefore, DML must be adapted to a setting with panel data and continuous treatment variable. 
 Difference-in-Differences (DiD) is often applied in evaluating causal effects of a treatment in panel data (e.g., policies). Classical DiD framework assumes two time periods (i.e., pre- and post- treatment period). \textcite{callaway_difference--differences_2020} extended this framework to multi-period settings where treatment can occur at different time points and estimates separate treatment effects for each group and each period after treatment occurred \parencite{callaway_difference--differences_2020}.
 This can further be adapted using double machine learning \parencite{doubleml_team_python_nodate}.
-\textcite{zhang_continuous_2025} formulated an extension of DiD to continuous treatment effects but alternatively a dichotomization of the treatment variable can be made to reduce complexity. 
-\subsection{Technical Requirements}
+\textcite{zhang_continuous_2025} formulated an extension of DiD to continuous treatment effects but alternatively a dichotomization of the treatment variable can be made to reduce complexity.
+
+\subsection{Evaluation Metrics and Treatment Effect Estimation}
+\textit{To be completed: this section will describe how the estimated treatment effects are evaluated across the benchmark and case study settings, including the Root Mean Squared Error (RMSE) against the known ACIC ground truth, coverage and width of confidence intervals, and comparison of point estimates and standard errors against the experimental LaLonde/Dehejia--Wahba benchmark and traditional causal estimators.}
+
+\subsection{Reproducible Research Workflow}
 \begin{itemize}
 \item \textbf{Programming Environment:} Python as the primary programming language for data processing, model development, causal inference, and statistical analysis.
 
