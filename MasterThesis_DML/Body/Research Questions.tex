@@ -1,0 +1,27 @@
+\section{Research Questions} \label{Research Question}
+
+\subsection*{Methodological Evaluation}
+
+The following research questions evaluate the performance of DML using both semi-synthetic datasets, Atlantic Causal Inference Conference 2019 (ACIC), and a real-world benchmark dataset based on \textcite{dehejia_causal_nodate}.
+
+\begin{enumerate}
+    \item \label{rq:one} \textit{How is the average treatment effect (ATE) impacted by nonparametric nuisance functions decision choices?}
+
+    Following the study by \textcite{bach_hyperparameter_nodate}, the impact of different nuisance function learners and their hyperparameters on the ATE will be explored. Random Forests, Gradient Boosting, regularized linear models (lasso), and AutoML approaches will be used. The impact on the ATE will be evaluated using the Root Mean Squared Error (RMSE).
+
+    \item \label{rq:two} \textit{Does the DML approach recover ATE better than traditional machine learning methods?}
+
+    The DML approach will be benchmarked against ordinary linear regression as well as Inverse Probability Weighting (IPW) estimators. For the IPW models, propensity scores will be estimated using logistic regression and machine learning methods such as Random Forest, XGBoost, and LightGBM.
+
+    \item \label{rq:three} \textit{Can DML recover experimental ATE in a low-dimensional observational setting?}
+\end{enumerate}
+
+\subsection*{Applied Case Study}
+
+The following research question examines the application of DML in a real-world environmental policy setting.
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    
+    \item \label{rq:four} \textit{Does the stringency of environmental policy affect greenhouse gas emissions?}
+\end{enumerate}

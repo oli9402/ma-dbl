@@ -2,11 +2,12 @@
 ressources/books/
 ressources/acic2019-ref/
 
+# test notebook
+notebooks/tests/
+
 # Python
 __pycache__/
 *.py[cod]
-.venv/
-venv/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -23,3 +24,28 @@ dml-env/
 
 # Generated results that aren't version controlled
 results/temp/
+
+# results diagnostic csv
+results/diagnostics/
+
+# LaTeX build artifacts
+MasterThesis_DML/*.aux
+MasterThesis_DML/*.bbl
+MasterThesis_DML/*.bcf
+MasterThesis_DML/*.run.xml
+MasterThesis_DML/*.acn
+MasterThesis_DML/*.acr
+MasterThesis_DML/*.alg
+MasterThesis_DML/*.glo
+MasterThesis_DML/*.gls
+MasterThesis_DML/*.glg
+MasterThesis_DML/*.ist
+MasterThesis_DML/*.toc
+MasterThesis_DML/*.lof
+MasterThesis_DML/*.lot
+MasterThesis_DML/*.out
+MasterThesis_DML/*.log
+MasterThesis_DML/*.fls
+MasterThesis_DML/*.fdb_latexmk
+MasterThesis_DML/*.synctex.gz
+MasterThesis_DML/*.blg
