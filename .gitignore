@@ -48,4 +48,6 @@ MasterThesis_DML/*.log
 MasterThesis_DML/*.fls
 MasterThesis_DML/*.fdb_latexmk
 MasterThesis_DML/*.synctex.gz
+MasterThesis_DML/*.synctex(busy)
 MasterThesis_DML/*.blg
+MasterThesis_DML/*-SAVE-ERROR
