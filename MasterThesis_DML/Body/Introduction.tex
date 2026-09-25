@@ -44,7 +44,7 @@ In many situations, experiments like A/B testing or Randomized-Control Trials (R
 Even in RCTs, the fundamental problem of causal inference remains: we never observe the counterfactual outcome, that is, the outcome a treated unit would have experienced had it not received the treatment \parencite{atheyStateAppliedEconometrics2017}. In observational studies, we additionally face the challenge that the researcher cannot actively intervene in the DGP by randomly assigning units to treatment and control groups. Nevertheless, under the unconfoundedness assumption, treatment assignment in observational settings can be considered as good as random, allowing for causal inference \parencite{rosenbaumCentralRolePropensity1983}. Unconfoundedness refers to the assumption that all relevant confounding variables are observed, such that treatment assignment is conditionally independent of the potential outcomes given these observed covariates and thus no systematic difference exist in outcome between treatment level given confounders $X$ \parencite{rosenbaumCentralRolePropensity1983}:
 $$(Y(1),Y(0)) \perp D \mid X.$$
 
-
+Not accounting for relevant confounders can lead to omitted variable bias, which can lead to the estimated treatment effect to differ from the true one \parencite{chernozhukovLongStoryShort2026}
 \textcite{nogueiraMethodsToolsCausal2022} provide on overview of methods for causal inference with observational data. This study focuses on Double Machine Learning  \parencite{chernozhukovDoubleDebiasedMachine2018} as a method for estimating causal effects of a treatment variable on an expected outcome.
 
 
