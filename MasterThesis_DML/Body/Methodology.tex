@@ -1,14 +1,84 @@
 %!TeX root = ../Main.tex
 
 \section{Methodology}\label{Methodology}
-%% 2 Pages
-\subsection{Introduction to Double Machine Learning (DML)} \label{ch:DML}
-
-\textcite{chernozhukovDoubleDebiasedMachine2018} developed the double/debiased machine learning (DML) framework, used to estimate causal treatment effects in observational settings, by building on classical semiparametric methods such as the partially linear model proposed by \textcite{robinsonRootNConsistentSemiparametricRegression1988}. 
-Unlike classical linear regression, where all model coefficients are estimated simultaneously, semiparametric make use of the Frisch-Waugh-Lovell theorem which states mathematically equality between simultaneously estimating coefficients as in a OLS setting with multiple regressors and a residual-on-residual regression where the variation of outcome and target explained by covariates are first partialed out \parencite{chernozhukovCausalInferenceML2026}. This allows separating the estimation of the target parameter and the nuisance functions, thereby allowing for different estimation choices that align with the goal of keeping interpretability of the target parameter while accounting for potentially complex relationships between covariates and the outcome and treatment variables \parencite{ahrensIntroductionDoubleDebiased2025,shiWhatWhyHow2024}. Further development led to incorporating double lasso regularization to account for high-dimensional linear settings where the number of covariates $p$ can be larger than the sample size $n$ \parencite{belloniHighDimensionalMethodsInference2014}. Importantly, double LASSO regularization refers to selecting models for both the outcome and treatment variables, rather than applying LASSO regularization twice to the same model. This mitigates the risk of omitting important confounders that may be predictive of either the outcome or treatment variable, thereby improving the robustness of causal effect estimates \parencite{belloniHighDimensionalMethodsInference2014}. Since estimating the nuisance functions is a prediction task, a natural progression is to use flexible machine learning methods that excel in prediction tasks, such as random forests, gradient boosting, and neural networks \parencite{jamesIntroductionStatisticalLearning2013}. The DML framework generalizes these previous ideas, to allow flexible methods that do not rely on sparsity assumptions and includes cross-fitting to control potential overfitting bias that can arise from using flexible machine learning methods \parencite{chernozhukovDoubleDebiasedMachine2018}.
 
 
-%The goal of DML is to estimate causal target parameters (e.g., treatment effect o) in the pressence high-dimensional or nonparametric nuisance components (i.e., large $p$ relative to sample size or with complex relationship to treatment and outcome) (Introduction to DBL). 
+\textcite{chernozhukovDoubleDebiasedMachine2018} developed the double/debiased machine learning (DML) framework, used to estimate causal treatment effects in observational settings, by building on classical semiparametric methods such as the partially linear model (PLM) proposed by \textcite{robinsonRootNConsistentSemiparametricRegression1988}. 
+Unlike classical linear regression, where all model coefficients are estimated simultaneously, semiparametric make use of the Frisch-Waugh-Lovell theorem which states mathematically equality between simultaneously estimating coefficients as in a OLS setting with multiple regressors and a residual-on-residual regression where the variation of outcome and target explained by covariates are first partialed out \parencite{chernozhukovCausalInferenceML2026}. This allows to split the estimation process into two stages: an inference task and a prediction task. The inference task focuses on estimating the target parameter of interest (e.g., treatment effect), while the prediction task focuses on estimating nuisance functions that capture the relationship between covariates and the outcome and treatment variables \parencite{ahrensIntroductionDoubleDebiased2025,shiWhatWhyHow2024}. This approach enables the researcher to make different estimation choices for each stage and help that align with the goal of keeping interpretability of the target parameter while accounting for potentially complex relationships between covariates and the outcome and treatment variables \parencite{ahrensIntroductionDoubleDebiased2025,shiWhatWhyHow2024}. By residualizing both outcome and treatment variable(s)
+
+\textcite{robinsonRootNConsistentSemiparametricRegression1988} estimates the PLM by partialling out the covariates, using nonparametric kernel regression to estimate the nuisance functions. Kernel estimators, however, suffer from the curse of dimensionality and perform poorly when the number of covariates is large. For such high-dimensional settings, \textcite{belloniInferenceTreatmentEffects2014} propose a post-double-selection approach: LASSO is used to select relevant controls in both the outcome and the treatment equation, and the treatment effect is then estimated by OLS on the union of selected covariates. This allows the number of covariates $p$ to exceed the sample size $n$. The approach, however, relies on approximate sparsity, meaning that both the outcome and the treatment can be well approximated by a linear combination of a small number of covariates. This assumption may fail in many applications, for instance when the outcome and treatment depend on many covariates with small effects, or when the nuisance
+functions involve complex nonlinearities and interactions that are not captured
+by a sparse linear combination of a pre-specified set of possibly transformed covariates. 
+The DML framework generalizes these previous ideas, to allow flexible nonlinear methods that excel at predictive tasks and allows use of broader class of causal models for example IRM \parencite{bachHyperparameterTuningCausal2024}. Flexible ML methods have the potential to overfit the data \parencite{jamesIntroductionStatisticalLearning2013}, DML framework mitigates this issue by applying cross-fitting in the predicting tasks \parencite{chernozhukovDoubleDebiasedMachine2018}. Using ML methods like neural nets and random forests do not rely on sparsity assumptions and can learn complex and nonlinear transformations and relationships among variables to maximize the predictive performance without the need for pre-specified models \parencite{jamesIntroductionStatisticalLearning2013}. DML has three important properties: (i) it allows for flexible ML methods to estimate nuisance functions, (ii) it is robust to overfitting of the nuisance functions, and (iii) it allows for valid statistical inference on the target parameter \parencite{ahrensIntroductionDoubleDebiased2025}.
+To achieve these properties, DML relies on two key ingredients  (i) the Neyman orthogonality condition and (ii) cross-fitting \parencite{chernozhukovDoubleDebiasedMachine2018} which will be discussed in \ref{Neyman Orthogonality Condition} and \ref{Cross Fitting}.
+
+
+\subsection{Estimation Equation in Double Machine Learning}\label{Estimation Equation}
+DML is a framework in which different causal models can be used for inference of target parameters. The partially linear model (PLM) 
+
+DML defines the target parameter as the solution to an estimation equation, i.e., a moment condition. This idea is already present in ordinary least squares (OLS).
+
+\paragraph{OLS as a moment condition.}
+Consider the linear regression $Y = \beta_0 + D\theta_0 + \varepsilon$, where $D$ is the treatment and $\theta_0$ the treatment effect. OLS chooses $\hat\beta_0$ and $\hat\theta$ such that the residuals have mean zero and are uncorrelated with the treatment:
+\begin{equation}
+    \frac{1}{n}\sum_{i=1}^{n} \big(Y_i - \hat\beta_0 - D_i\hat\theta\big) = 0,
+    \qquad
+    \frac{1}{n}\sum_{i=1}^{n} \big(Y_i - \hat\beta_0 - D_i\hat\theta\big)\,D_i = 0 .
+    \label{eq:ee_ols}
+\end{equation}
+These equations \ref{eq:ee_ols} are the first-order conditions of minimizing the residual sum of squares and the sample counterparts of the population moment conditions $\mathbb{E}[\varepsilon] = 0$ and $\mathbb{E}[D\varepsilon] = 0$. The second condition states the assumption under which $\hat\theta$ has a causal interpretation: the treatment must be uncorrelated with all unobserved determinants of the outcome. In observational data, this fails if confounders $X$ affect both treatment and outcome.
+
+\paragraph{DML as a moment condition.}
+DML accounts for confounders through the partially linear model $Y = D\theta_0 + g_0(X) + \varepsilon$ and removes the influence of $X$ from both outcome and treatment before estimating $\theta_0$. With the nuisance functions $\ell_0(X) = \mathbb{E}[Y \mid X]$ and $m_0(X) = \mathbb{E}[D \mid X]$, estimated by ML, the residuals are
+\begin{equation}
+    \tilde Y_i = Y_i - \hat\ell(X_i), \qquad \tilde D_i = D_i - \hat m(X_i) .
+\end{equation}
+The DML estimation equation then takes the same form as the second condition in \eqref{eq:ee_ols}, with $Y$ and $D$ replaced by their residuals. Since the residuals already have mean zero, no intercept is needed:
+\begin{equation}
+    \frac{1}{n}\sum_{i=1}^{n} \big(\tilde Y_i - \tilde D_i\hat\theta\big)\,\tilde D_i = 0
+    \quad\Longrightarrow\quad
+    \hat\theta = \frac{\sum_{i=1}^{n} \tilde D_i \tilde Y_i}{\sum_{i=1}^{n} \tilde D_i^2} .
+    \label{eq:ee_dml}
+\end{equation}
+In general notation, both estimators solve $\frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0$, where $W = (Y,D,X)$ denotes the observed data, $\psi$ the score function and $\eta = (\ell, m)$ the nuisance parameters; for OLS, $\psi$ does not depend on $\eta$. The key difference is that the DML estimation equation depends on the estimated nuisance functions $\hat\eta$. Flexible ML methods can introduce bias and overfitting in $\hat\eta$, which can propagate to $\hat\theta$ and invalidate inference \parencite{ahrensIntroductionDoubleDebiased2025}. The DML framework addresses this issue through the Neyman orthogonality condition and cross-fitting \parencite{chernozhukovDoubleDebiasedMachine2018}. 
+
+
+\subsection{Neyman Orthogonality Condition}\label{Neyman Orthogonality Condition}
+In DML, the score function $\psi(W;\theta,\eta)$ is constructed such that its expectation satisfies the Neyman orthogonality condition. This ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only at second order \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
+Formally, the Gateaux derivative of the expected score with respect to the nuisance parameter must vanish at the true values:
+
+\begin{equation}
+    \frac{\partial}{\partial \eta} \mathbb{E}\Big[\psi\big(W;\theta_0,\eta_0 + \lambda(\eta-\eta_0)\big)\Big]\Big|_{\lambda=0} = 0
+    \qquad \text{for all } \eta \in \mathcal{T},
+    \label{eq:neyman}
+\end{equation}
+
+
+\noindent where $\mathcal{T}$ denotes the set of admissible nuisance functions and $\lambda$ indexes the size of a local deviation away from true $\eta_0$ in any direction $\eta-\eta_0$.
+
+
+\subsection{Cross Fitting}\label{Cross Fitting}
+
+As noted by \textcite{agrawalEconomicsArtificialIntelligence2019}, Neyman orthogonality is achieved precisely through the residualization introduced in Section~\ref{ch:DML}: replacing $Y$ and $D$ with the residuals $\tilde Y$ and $\tilde D$ yields a score function that is locally insensitive to errors in the estimation of the nuisance parameter, thereby improving the robustness of causal effect estimates. Formally, given a target parameter $\theta_0$ and nuisance parameter $\eta_0$, the following moment condition must hold:
+
+$$\mathbb{E}\left[\psi(W;\theta_0,\eta_0)\right] = 0,$$
+
+\noindent where $W$ denotes the observed data and $\psi(\cdot)$ is the score function corresponding to the residualized partially linear model of Section~\ref{ch:DML}:
+
+$$\psi(W;\theta,\eta) = (\tilde Y - \theta \tilde D)\tilde D.$$
+
+\noindent The Neyman orthogonality condition can be expressed as the requirement that the derivative of the expected score function with respect to the nuisance parameter evaluates to zero at the true nuisance parameter value:
+
+$$\frac{\partial}{\partial \eta}
+\mathbb{E}\left[\psi(W;\theta_0,\eta)\right]
+\Big|_{\eta=\eta_0}
+=0.$$
+
+\noindent This condition implies that small estimation errors in the nuisance parameters have only a limited impact on the estimation of the target parameter. Consequently, DML remains robust even when the nuisance parameters are estimated imperfectly \parencite{chernozhukovDoubleDebiasedMachine2018}.
+
+
+
+
 With such semiparametric methods there are two main elements \parencite{ahrensIntroductionDoubleDebiased2025}: first, a target parameter $\theta_0$ which is low-dimensional (e.g., an average treatment effect or a fixed vector of regression coefficients), and second, a nuisance parameter $\eta_0$ that can be high-dimensional and potentially complex. The following partially linear model illustrates this setting, where the interest lies solely in the causal effect a treatment has on the expected outcome:\footnote{This is a classical semiparametric model as presented in \textcite{robinsonRootNConsistentSemiparametricRegression1988} and is helpful for explaining the main concepts in DML.}
 
 
@@ -41,27 +111,6 @@ which guarantees meaningful comparisons between treated and untreated units acro
 
 In addition to these two identifying assumptions, DML requires that the nuisance parameter $\eta_0$ can be estimated with sufficient accuracy. The corresponding ML estimators need not be unbiased, but their prediction errors must converge at a sufficiently fast rate as the sample size increases \parencite{ahrensIntroductionDoubleDebiased2025}. Since flexible ML models can introduce bias through regularization \parencite{jamesIntroductionStatisticalLearning2013} and overfit if not accounted for, the DML framework protects statistical inference (e.g., confidence intervals and hypothesis tests) from these two sources of error through \textit{cross-fitting} and the \textit{Neyman orthogonality condition}, described next \parencite{shiWhatWhyHow2024}.
 
-\subsection{Bias--Variance Trade-off and the Neyman Orthogonality Condition}
-
-As noted by \textcite{agrawalEconomicsArtificialIntelligence2019}, Neyman orthogonality is achieved precisely through the residualization introduced in Section~\ref{ch:DML}: replacing $Y$ and $D$ with the residuals $\tilde Y$ and $\tilde D$ yields a score function that is locally insensitive to errors in the estimation of the nuisance parameter, thereby improving the robustness of causal effect estimates. Formally, given a target parameter $\theta_0$ and nuisance parameter $\eta_0$, the following moment condition must hold:
-
-$$\mathbb{E}\left[\psi(W;\theta_0,\eta_0)\right] = 0,$$
-
-\noindent where $W$ denotes the observed data and $\psi(\cdot)$ is the score function corresponding to the residualized partially linear model of Section~\ref{ch:DML}:
-
-$$\psi(W;\theta,\eta) = (\tilde Y - \theta \tilde D)\tilde D.$$
-
-\noindent The Neyman orthogonality condition can be expressed as the requirement that the derivative of the expected score function with respect to the nuisance parameter evaluates to zero at the true nuisance parameter value:
-
-$$\frac{\partial}{\partial \eta}
-\mathbb{E}\left[\psi(W;\theta_0,\eta)\right]
-\Big|_{\eta=\eta_0}
-=0.$$
-
-\noindent This condition implies that small estimation errors in the nuisance parameters have only a limited impact on the estimation of the target parameter. Consequently, DML remains robust even when the nuisance parameters are estimated imperfectly \parencite{chernozhukovDoubleDebiasedMachine2018}.
-
-
-
 
 \subsection{Cross-fitting}
 
@@ -70,7 +119,21 @@ Cross-fitting is a classical approach to minimize overfitting in highly flexible
 
 
 \subsection{Model Selection and Hyperparameter Tuning for Nuisance Estimation}
-\textcite{bachHyperparameterTuningCausal2024} highlight the importance of evaluating different machine learning models (i.e., learners) for nuisance function estimation, as model choice can substantially affect the quality of the estimated nuisance parameters and, consequently, the performance of the DML estimator. Following this approach, candidate learners for the outcome and propensity functions (e.g., regularized linear models, random forests, gradient boosting, and AutoML approaches) are compared, and hyperparameters within each learner are selected via cross-validation on the training folds used in cross-fitting, so that no test information leaks into the nuisance estimation step. \textit{The specific hyperparameter grids and tuning procedure used for each dataset will be detailed once the corresponding experiments are finalized.}
+\textcite{bachHyperparameterTuningCausal2024} highlight the importance of evaluating different machine learning models (i.e., learners) for nuisance function estimation, as model choice can substantially affect the quality of the estimated nuisance parameters and, consequently, the performance of the DML estimator. The authors tested lasso regression, random forest, extreme gradient boosting and AutoML learning framework FLAML using simulated data presented at the Atlantic Causal Inference Conference 2019 (ACIC). While all learners performed better as the benchmark model, i.e. linear and logistic regression, in terms of estimating the target parameter, \textcite{bachHyperparameterTuningCausal2024} highlighted that overall lasso and AutoML performed very well, especially with DGP that were linear and sparse. Learners are often evaluated using their predictive performance in target parameters and outcome. Even though predictive performance is indicative of accuracy of estimating the target parameters \parencite{fuhrDoubleMachineLearning2024}, good prediction performance does not in every case translate into good causal inference performance \parencite{bachHyperparameterTuningCausal2024}. In a simulation \textcite{caoWhenPredictionError2026} found that nuissance function prediction error is associated with lowest RMSE in causal point estimation, but this didn't translate into better confidence interval coverage and thus causal inference performance. 
+Furthermore, \textcite{bachHyperparameterTuningCausal2024} highlighting the importance of aligning the causal model with the assumption of the underlying data-generating process for causal inference performance. The authors found improved performance of PLR in linear additive DGPs and improved performance of IRM when DGPs are non-linear and non-additive across learner choices. Underlying functional form is often unknown in practice, the authors explore prediction error in Y using the estimated causal model as a guidance for choosing between causal models. Concluding that this approach can be used in a conservative way as it doesn't necessarily translate into good causal inference performance and generally IRM with less restrictive assumptions will be recommended even if the underlying DGP is linear and additive.
+
+
+using neural networks (klassen et al 2024), advanced stacking algorithms (arhens 2022, van der laan et al 2007) more elaborate tuning approaches.
+
+splitting schemes Okasa 2022, ML learners Knaus et al 2020, fingerhut 2022 combines predictive losses both nuissance functions 
+
+Sample splitting: more run = more stable resutls especially real world settings possible since variables dont follow a neat distribution leading to heteroenity in the sample splits. especially for flexible models s = 199 \parencite{fuhrEstimatingCausalEffects2024}
+
+
+Following this approach, candidate learners for the outcome and propensity functions (e.g., regularized linear models, random forests, gradient boosting, and AutoML approaches) are compared, and hyperparameters within each learner are selected via cross-validation on the training folds used in cross-fitting, so that no test information leaks into the nuisance estimation step. \textit{The specific hyperparameter grids and tuning procedure used for each dataset will be detailed once the corresponding experiments are finalized.} 
+
+
+approaches use Bayesian optimization or other adaptive search strategies to efficiently explore the hyperparameter space \parencite{bergstraAlgorithmsHyperparameterOptimization2012}.
 
 
 \subsection{Double Machine Learning with Panel Data and Continuous Treatment}

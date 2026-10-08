@@ -63,6 +63,13 @@
   file = {/Users/oliverzingg/Zotero/storage/C55EUZB4/Andersson - 2019 - Carbon Taxes and CO2 Emissions Sweden as a Case Study.pdf}
 }
 
+@article{angristMostlyHarmlessEconometrics,
+  title = {Mostly {{Harmless Econometrics}}: {{An Empiricistís Companion}}},
+  author = {Angrist, Joshua D},
+  langid = {english},
+  file = {/Users/oliverzingg/Zotero/storage/3M6T5EBE/Angrist - Mostly Harmless Econometrics An Empiricistís Companion.pdf}
+}
+
 @online{armendarizTestingEffectHomogeneity2026,
   title = {Testing {{Effect Homogeneity}} and {{Confounding}} in {{High-Dimensional Experimental}} and {{Observational Studies}}},
   author = {Armendariz, Ana and Huber, Martin},
@@ -168,6 +175,23 @@
   abstract = {Data with a large number of variables relative to the sample size—“high-dimensional data”—are readily available and increasingly common in empirical economics. Highdimensional data arise through a combination of two phenomena. First, the data may be inherently high dimensional in that many different characteristics per observation are available. For example, the US Census collects information on hundreds of individual characteristics and scanner datasets record transaction-level data for households across a wide range of products. Second, even when the number of available variables is relatively small, researchers rarely know the exact functional form with which the small number of variables enter the model of interest. Researchers are thus faced with a large set of potential variables formed by different ways of interacting and transforming the underlying variables. This paper provides an overview of how innovations in “data mining” can be adapted and modified to provide high-quality inference about model parameters. Note that we use the term “data mining” in a modern sense which denotes a principled search for “true” predictive power that guards against false discovery and overfitting, does not erroneously equate in-sample fit to out-of-sample predictive ability, and accurately accounts for using the same data to examine many different hypotheses or models.},
   langid = {english},
   file = {/Users/oliverzingg/Zotero/storage/5V8YA6FM/Belloni et al. - 2014 - High-Dimensional Methods and Inference on Structural and Treatment Effects.pdf}
+}
+
+@article{belloniInferenceTreatmentEffects2014,
+  title = {Inference on {{Treatment Effects}} after {{Selection}} among {{High-Dimensional Controls}}},
+  author = {Belloni, Alexandre and Chernozhukov, Victor and Hansen, Christian},
+  date = {2014-04-01},
+  journaltitle = {The Review of Economic Studies},
+  shortjournal = {Rev Econ Stud},
+  volume = {81},
+  number = {2},
+  pages = {608--650},
+  issn = {0034-6527},
+  doi = {10.1093/restud/rdt044},
+  url = {https://doi.org/10.1093/restud/rdt044},
+  urldate = {2026-10-01},
+  abstract = {We propose robust methods for inference about the effect of a treatment variable on a scalar outcome in the presence of very many regressors in a model with possibly non-Gaussian and heteroscedastic disturbances. We allow for the number of regressors to be larger than the sample size. To make informative inference feasible, we require the model to be approximately sparse; that is, we require that the effect of confounding factors can be controlled for up to a small approximation error by including a relatively small number of variables whose identities are unknown. The latter condition makes it possible to estimate the treatment effect by selecting approximately the right set of regressors. We develop a novel estimation and uniformly valid inference method for the treatment effect in this setting, called the “post-double-selection” method. The main attractive feature of our method is that it allows for imperfect selection of the controls and provides confidence intervals that are valid uniformly across a large class of models. In contrast, standard post-model selection estimators fail to provide uniform inference even in simple cases with a small, fixed number of controls. Thus, our method resolves the problem of uniform inference after model selection for a large, interesting class of models. We also present a generalization of our method to a fully heterogeneous model with a binary treatment variable. We illustrate the use of the developed methods with numerical simulations and an application that considers the effect of abortion on crime rates.},
+  file = {/Users/oliverzingg/Zotero/storage/ZU42C7B9/rdt044.html}
 }
 
 @article{bohanecExplainingMachineLearning2017,
@@ -290,6 +314,24 @@
   abstract = {A classical approach to collecting and elaborating information to make entrepreneurial decisions combines search heuristics, such as trial and error, effectuation, and confirmatory search. This paper develops a framework for exploring the implications of a more scientific approach to entrepreneurial decision making. The panel sample of our randomized control trial includes 116 Italian startups and 16 data points over a period of about one year. Both the treatment and control groups receive 10 sessions of general training on how to obtain feedback from the market and gauge the feasibility of their idea. We teach the treated startups to develop frameworks for predicting the performance of their idea and conduct rigorous tests of their hypotheses, very much as scientists do in their research. We let the firms in the control group instead follow their intuitions about how to assess their idea, which has typically produced fairly standard search heuristics. We find that entrepreneurs who behave like scientists perform better, are more likely to pivot to a different idea, and are not more likely to drop out than the control group in the early stages of the startup. These results are consistent with the main prediction of our theory: a scientific approach improves precision—it reduces the odds of pursuing projects with false positive returns and increases the odds of pursuing projects with false negative returns.},
   langid = {english},
   file = {/Users/oliverzingg/Zotero/storage/2GLRAI3S/Camuffo et al. - 2020 - A Scientific Approach to Entrepreneurial Decision Making Evidence from a Randomized Control Trial.pdf}
+}
+
+@online{caoWhenPredictionError2026,
+  title = {When {{Prediction Error Is Not Enough}}: {{Evaluating Nuisance-Function Prediction}} for {{Causal Estimation}}},
+  shorttitle = {When {{Prediction Error Is Not Enough}}},
+  author = {Cao, Cong},
+  date = {2026-09-07},
+  eprint = {2609.00071},
+  eprinttype = {arXiv},
+  eprintclass = {cs.AI},
+  doi = {10.48550/arXiv.2609.00071},
+  url = {http://arxiv.org/abs/2609.00071},
+  urldate = {2026-10-06},
+  abstract = {Prediction error is widely used to evaluate nuisance-function estimators in causal inference, but its relationship with causal estimator performance may differ across performance measures. We studied this question in a partially linear model using Monte Carlo simulations. We compared ordinary least squares (OLS), generalized additive models (GAMs), XGBoost, and Double Machine Learning with XGBoost (DML-XGBoost), evaluating nuisance-function prediction error, bias, RMSE, and 95\% confidence interval coverage. We also examined a simple joint-error measure based on the absolute cross-product of estimation errors from the exposure and outcome nuisance functions. Across the simulated settings, XGBoost had the lowest RMSE among the non-oracle methods, while DML-XGBoost generally provided better confidence interval coverage. Prediction error did not consistently track causal bias across methods and settings, and the method with the best point-estimation performance did not necessarily have the best confidence interval coverage. The joint-error measure was only weakly associated with causal bias and did not provide a useful standalone measure of causal performance. These results suggest that prediction error is useful for assessing nuisance-function estimation, but it should not be treated as a direct measure of the quality of the resulting causal estimator.},
+  langid = {english},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Statistics - Methodology},
+  file = {/Users/oliverzingg/Zotero/storage/8HPQRL9U/Cao - 2026 - When Prediction Error Is Not Enough Evaluating Nuisance-Function Prediction for Causal Estimation.pdf}
 }
 
 @article{cerreia-vioglioMakingDecisionsModel2020,
@@ -465,6 +507,12 @@
   urldate = {2026-05-15}
 }
 
+@article{EconometricAnalysisCross,
+  title = {Econometric {{Analysis}} of {{Cross Section}} and {{Panel Data}}},
+  langid = {english},
+  file = {/Users/oliverzingg/Zotero/storage/BCPY8EQF/Econometric Analysis of Cross Section and Panel Data.pdf}
+}
+
 @online{EvaluatingEconometricEvaluations,
   title = {Evaluating the {{Econometric Evaluations}} of {{Training Programs}} with {{Experimental Data}} on {{JSTOR}}},
   eprint = {1806062},
@@ -490,6 +538,22 @@
   abstract = {Causal decision making (CDM) at scale has become a routine part of business, and increasingly, CDM is based on statistical models and machine learning algorithms. Businesses algorithmically target offers, incentives, and recommendations to affect consumer behavior. Recently, we have seen an acceleration of research related to CDM and causal effect estimation (CEE) using machine-learned models. This article highlights an important perspective: CDM is not the same as CEE, and counterintuitively, accurate CEE is not necessary for accurate CDM. Our experience is that this is not well understood by practitioners or most researchers. Technically, the estimand of interest is different, and this has important implications both for modeling and for the use of statistical models for CDM. We draw on recent research to highlight three implications. (1) We should carefully consider the objective function of the causal machine learning, and if possible, optimize for accurate “treatment assignment” rather than for accurate effect-size estimation. (2) Confounding affects CDM and CEE differently. The upshot here is that for supporting CDM it may be just as good or even better to learn with confounded data as with unconfounded data. (3) Causal statistical modeling may not be necessary at all to support CDM because a proxy target for statistical modeling might do as well or better. This third observation helps to explain at least one broad common CDM practice that seems “wrong” at first blush—the widespread use of noncausal models for targeting interventions. The last two implications are particularly important in practice, as acquiring (unconfounded) data on both “sides” of the counterfactual for modeling can be quite costly and often impracticable. These observations open substantial research ground. We hope to facilitate research in this area by pointing to related articles from multiple contributing fields, most of them written in the last five years.},
   langid = {english},
   file = {/Users/oliverzingg/Zotero/storage/6V92CV8M/Fernández-Loría und Provost - 2022 - Causal Decision Making and Causal Effect Estimation Are Not the Same…and Why It Matters.pdf}
+}
+
+@article{feyzollahiDoubleDebiasedMachine2024,
+  title = {Double/{{Debiased Machine Learning}} for {{Economists}}: {{Practical Guidelines}}, {{Best Practices}}, and {{Common Pitfalls}}},
+  shorttitle = {Double/{{Debiased Machine Learning}} for {{Economists}}},
+  author = {Feyzollahi, Maryam and Rafizadeh, Nima},
+  date = {2024},
+  journaltitle = {SSRN Electronic Journal},
+  shortjournal = {SSRN Journal},
+  issn = {1556-5068},
+  doi = {10.2139/ssrn.4703243},
+  url = {https://www.ssrn.com/abstract=4703243},
+  urldate = {2026-10-06},
+  abstract = {In an era of increasing data complexity and volume, integrating machine learning (ML) into economics has become essential. Double/Debiased Machine Learning (DML) provides a framework for causal inference using ML algorithms. However, the transition from theoretical concepts to practical implementation requires clear, accessible guidance. This paper bridges this gap by first providing an intuitive understanding of the DML framework, focusing on the partially linear model. It then establishes generalizability, measured through out-of-sample performance, as the primary criterion for model selection. The paper presents best practices for achieving superior generalizability, including appropriate evaluation metrics, cross-validation procedures, and effective hyperparameter tuning. A key contribution is clarifying the distinction between cross-validation for model selection and cross-fitting for unbiased estimation, two complementary procedures often confused in practice. These elements are synthesized into a systematic two-stage implementation framework with guidance on learner selection. By providing step-by-step procedures while emphasizing proper evaluation, this paper makes ML-based causal inference more accessible and enables more accurate and robust causal inferences in economic research.},
+  langid = {english},
+  file = {/Users/oliverzingg/Zotero/storage/MB8N46HG/Feyzollahi und Rafizadeh - 2024 - DoubleDebiased Machine Learning for Economists Practical Guidelines, Best Practices, and Common Pi.pdf}
 }
 
 @article{filonchykGreenhouseGasesEmissions2024,
@@ -528,6 +592,28 @@
   file = {/Users/oliverzingg/Zotero/storage/MKENJ2LR/Fournier et al. - 2025 - The WHY in Business Processes Discovery of Causal Execution Dependencies.pdf}
 }
 
+@article{franceschiHyperparameterOptimizationMachine2025,
+  title = {Hyperparameter {{Optimization}} in {{Machine Learning}}},
+  author = {Franceschi, Luca and Donini, Michele and Perrone, Valerio and Klein, Aaron and Archambeau, Cédric and Seeger, Matthias and Pontil, Massimiliano and Frasconi, Paolo},
+  date = {2025},
+  journaltitle = {Foundations and Trends® in Machine Learning},
+  shortjournal = {FNT in Machine Learning},
+  volume = {18},
+  number = {6},
+  eprint = {2410.22854},
+  eprinttype = {arXiv},
+  eprintclass = {stat.ML},
+  pages = {1054--1201},
+  issn = {1935-8237, 1935-8245},
+  doi = {10.1561/2200000088},
+  url = {http://arxiv.org/abs/2410.22854},
+  urldate = {2026-10-08},
+  abstract = {Hyperparameters are configuration variables controlling the behavior of machine learning algorithms. They are ubiquitous in machine learning and artificial intelligence and the choice of their values determines the effectiveness of systems based on these technologies. Manual hyperparameter search is often time-consuming and becomes infeasible when the number of hyperparameters is large. Automating the search is an important step towards advancing, streamlining, and systematizing machine learning, freeing researchers and practitioners alike from the burden of finding a good set of hyperparameters by trial and error. In this survey, we present a unified treatment of hyperparameter optimization, providing the reader with examples, insights into the state-of-the-art, and numerous links to further reading. We cover the main families of techniques to automate hyperparameter search, often referred to as hyperparameter optimization or tuning, including random and quasi-random search, bandit-, model-, population-, and gradient-based approaches. We further discuss extensions, including online, constrained, and multi-objective formulations, touch upon connections with other fields, such as meta-learning and neural architecture search, and conclude with open questions and future research directions.},
+  langid = {english},
+  keywords = {Computer Science - Machine Learning,Statistics - Machine Learning},
+  file = {/Users/oliverzingg/Zotero/storage/6Y5C93HB/Franceschi et al. - 2025 - Hyperparameter Optimization in Machine Learning.pdf}
+}
+
 @online{fuhrDoubleMachineLearning2024,
   title = {Double {{Machine Learning}} Meets {{Panel Data}} -- {{Promises}}, {{Pitfalls}}, and {{Potential Solutions}}},
   author = {Fuhr, Jonathan and Papies, Dominik},
@@ -558,6 +644,23 @@
   pubstate = {prepublished},
   keywords = {Computer Science - Machine Learning,Economics - Econometrics,Statistics - Machine Learning,Statistics - Methodology},
   file = {/Users/oliverzingg/Zotero/storage/9H9F3ZI4/Fuhr et al. - 2024 - Estimating Causal Effects with Double Machine Learning -- A Method Evaluation.pdf;/Users/oliverzingg/Zotero/storage/ZJE9HD6U/2403.html}
+}
+
+@online{fuhrEstimatingCausalEffects2024a,
+  title = {Estimating {{Causal Effects}} with {{Double Machine Learning}} -- {{A Method Evaluation}}},
+  author = {Fuhr, Jonathan and Berens, Philipp and Papies, Dominik},
+  date = {2024-04-30},
+  eprint = {2403.14385},
+  eprinttype = {arXiv},
+  eprintclass = {stat.ML},
+  doi = {10.48550/arXiv.2403.14385},
+  url = {http://arxiv.org/abs/2403.14385},
+  urldate = {2026-10-07},
+  abstract = {The estimation of causal effects with observational data continues to be a very active research area. In recent years, researchers have developed new frameworks which use machine learning to relax classical assumptions necessary for the estimation of causal effects. In this paper, we review one of the most prominent methods - “double/debiased machine learning” (DML) - and empirically evaluate it by comparing its performance on simulated data relative to more traditional statistical methods, before applying it to real-world data. Our findings indicate that the application of a suitably flexible machine learning algorithm within DML improves the adjustment for various nonlinear confounding relationships. This advantage enables a departure from traditional functional form assumptions typically necessary in causal effect estimation. However, we demonstrate that the method continues to critically depend on standard assumptions about causal structure and identification. When estimating the effects of air pollution on housing prices in our application, we find that DML estimates are consistently larger than estimates of less flexible methods. From our overall results, we provide actionable recommendations for specific choices researchers must make when applying DML in practice.},
+  langid = {english},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Machine Learning,Economics - Econometrics,Statistics - Machine Learning,Statistics - Methodology},
+  file = {/Users/oliverzingg/Zotero/storage/TB8DES8N/Fuhr et al. - 2024 - Estimating Causal Effects with Double Machine Learning -- A Method Evaluation.pdf}
 }
 
 @online{gebruDatasheetsDatasets2021,
@@ -1230,6 +1333,24 @@
   abstract = {Specifying, assessing, and selecting among candidate statistical models is fundamental to ecological research. Commonly used approaches to model selection are based on predictive scores and include information criteria such as Akaike’s information criterion, and cross validation. Based on data splitting, cross validation is particularly versatile because it can be used even when it is not possible to derive a likelihood (e.g., many forms of machine learning) or count parameters precisely (e.g., mixed-effects models). However, much of the literature on cross validation is technical and spread across statistical journals, making it difficult for ecological analysts to assess and choose among the wide range of options. Here we provide a comprehensive, accessible review that explains important—but often overlooked—technical aspects of cross validation for model selection, such as: bias correction, estimation uncertainty, choice of scores, and selection rules to mitigate overfitting. We synthesize the relevant statistical advances to make recommendations for the choice of cross-validation technique and we present two ecological case studies to illustrate their application. In most instances, we recommend using exact or approximate leave-one-out cross validation to minimize bias, or otherwise k-fold with bias correction if k {$<$} 10. To mitigate overfitting when using cross validation, we recommend calibrated selection via our recently introduced modified one-standard-error rule. We advocate for the use of predictive scores in model selection across a range of typical modeling goals, such as exploration, hypothesis testing, and prediction, provided that models are specified in accordance with the stated goal. We also emphasize, as others have done, that inference on parameter estimates is biased if preceded by model selection and instead requires a carefully specified single model or further technical adjustments.},
   langid = {english},
   file = {/Users/oliverzingg/Zotero/storage/DE8L7XZR/Yates et al. - 2023 - Cross validation for model selection A review with examples from ecology.pdf}
+}
+
+@online{yuHyperParameterOptimizationReview2020,
+  title = {Hyper-{{Parameter Optimization}}: {{A Review}} of {{Algorithms}} and {{Applications}}},
+  shorttitle = {Hyper-{{Parameter Optimization}}},
+  author = {Yu, Tong and Zhu, Hong},
+  date = {2020-03-12},
+  eprint = {2003.05689},
+  eprinttype = {arXiv},
+  eprintclass = {cs.LG},
+  doi = {10.48550/arXiv.2003.05689},
+  url = {http://arxiv.org/abs/2003.05689},
+  urldate = {2026-10-06},
+  abstract = {Since deep neural networks were developed, they have made huge contributions to peoples everyday lives. Machine learning provides more rational advice than humans are capable of in almost every aspect of daily life. However, despite this achievement, the design and training of neural networks are still challenging and unpredictable procedures that have been alleged to be alchemy. To lower the technical thresholds for common users, automated hyper-parameter optimization (HPO) has become a popular topic in both academic and industrial areas. This paper provides a review of the most essential topics on HPO. The first section introduces the key hyper-parameters related to model training and structure, and discusses their importance and methods to define the value range. Then, the research focuses on major optimization algorithms and their applicability, covering their efficiency and accuracy especially for deep learning networks. This study next reviews major services and tool-kits for HPO, comparing their support for state-of-the-art searching algorithms, feasibility with major deep-learning frameworks, and extensibility for new modules designed by users. The paper concludes with problems that exist when HPO is applied to deep learning, a comparison between optimization algorithms, and prominent approaches for model evaluation with limited computational resources.},
+  langid = {english},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Machine Learning,Statistics - Machine Learning},
+  file = {/Users/oliverzingg/Zotero/storage/LAKVEB3Q/Yu und Zhu - 2020 - Hyper-Parameter Optimization A Review of Algorithms and Applications.pdf}
 }
 
 @article{zechVariableGeneralizationPerformance2018,
