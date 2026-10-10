@@ -3,25 +3,67 @@
 \subsection{Overview of Datasets}
 
 \subsubsection{LaLonde / Dehejia-Wahba \parencite{lalondeEvaluatingEconometricEvaluations1986}}
-\input{tables/lalonde_tables}
+%\input{tables/lalonde_tables}
 
 \subsubsection{Edgar}
-\input{tables/edgar_table}
+%\input{tables/edgar_table}
 
 \subsubsection{IEA}
-\input{tables/iea_table}
+%\input{tables/iea_table}
 
 \subsubsection{oecd}
-\input{tables/oecd_table}
+%\input{tables/oecd_table}
 
-\subsubsection{Metric used in this study}
+\subsection{Metric used in this study}
 \input{tables/metrics_used}
 %\gls{dml}
 
-\subsubsection{Description of DGP}
+\subsection{Description of DGP} \label{app: DGP}
 
 Claude: 
 Prompt:  use all .R files in this folder and describe the DGP in a tabular way by focusing on the fact that this thesis is a DML project. Focus on describing functional form of covariates on treatment and on outcome. Additionally focus on relationship of D on Y. Is it linear, sparse, etc. the output should be a .csv table where each row is one DGP. Save this output to results/diagnostics
+
+
+
+\subsection{Hyperparameter Overview}
+
+\subsubsection{Lasso Linear Regression}
+The Lasso has a single key hyperparameter, the penalty level $\lambda$ (\texttt{alpha}). It
+controls the amount of shrinkage and thereby the number of covariates with non-zero coefficients:
+a large $\lambda$ yields a sparse, strongly regularised model, a small $\lambda$ approaches OLS.
+$\lambda$ is searched on a logarithmic scale.
+
+\subsubsection{Lasso Logistic Regression}
+The $\ell_1$-penalised logistic regression is tuned over the inverse regularisation strength
+$C = 1/\lambda$. Small values of $C$ shrink more coefficients to zero and pull the estimated
+propensities towards the overall treatment share; large values approach the unpenalised logistic
+regression. $C$ is searched on a logarithmic scale.
+\subsubsection{XGBoost Random Search}
+XGBoost is tuned over the following hyperparameters:
+\begin{itemize}
+  \item \texttt{n\_estimators}: number of boosting rounds (trees);
+  \item \texttt{max\_depth}: maximum tree depth, i.e.\ the order of interactions that can be captured;
+  \item \texttt{min\_child\_weight}: minimum sum of instance weights required in a leaf;
+  \item \texttt{gamma}: minimum loss reduction required to make a further split;
+  \item \texttt{subsample}: fraction of observations sampled for each tree;
+  \item \texttt{colsample\_bytree}: fraction of covariates sampled for each tree;
+  \item \texttt{reg\_lambda}, \texttt{reg\_alpha}: $\ell_2$ and $\ell_1$ penalties on the leaf weights.
+\end{itemize}
+In random search, each configuration is drawn independently from the search space, regardless of
+the results of previous trials.
+
+\subsubsection{XGBoost Bayesian Search}
+The hyperparameters and search space are identical to the random search. Instead of independent
+draws, Optuna's Tree-structured Parzen Estimator (TPE) uses the results of previous trials to
+propose configurations in promising regions of the search space. The first trials are drawn at
+random to initialise the search.
+
+\subsubsection{Short Stacking: Regression, Lasso, XGBoost}
+Short stacking combines the cross-fitted predictions of the base learners (linear/logistic
+regression, Lasso, XGBoost) into a weighted average. The hyperparameters of the base learners are
+tuned as described above; the stacking weights are estimated by non-negative least squares,
+constrained to sum to one. Beyond the choice of base learners, short stacking adds no further
+hyperparameters.
 
 
 %\gls{ate}
