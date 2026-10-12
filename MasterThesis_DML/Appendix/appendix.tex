@@ -65,5 +65,46 @@ tuned as described above; the stacking weights are estimated by non-negative lea
 constrained to sum to one. Beyond the choice of base learners, short stacking adds no further
 hyperparameters.
 
+Untuned benchmark
+\begin{table}[htbp]
+\centering
+\small
+\caption{Learners, default settings, settings in \textcite{bachHyperparameterTuningCausal2024} and minimal tuning set.}
+\label{tab:hyperparameters}
+\begin{tabularx}{\textwidth}{@{}l X X X@{}}
+\toprule
+Algorithm & Default (library) & \textcite{bachHyperparameterTuningCausal2024} & Minimal tuning set \\
+\midrule
+Linear Regression
+  & No hyperparameters
+  & Untuned benchmark
+  & -- \\
+Logistic Regression
+  & $\ell_2$ penalty, $C=1$
+  & Untuned benchmark
+  & -- (unpenalised, $C=\infty$) \\
+Lasso Linear Regression
+  & $\lambda=1$; \texttt{LassoCV}: path of 100 values of $\lambda$, 5-fold CV
+  & Internal 5-fold CV of $\lambda$
+  & $\lambda$ \\
+Lasso Logistic Regression
+  & $C=1$; \texttt{LogisticRegressionCV}: 10 values of $C \in [10^{-4},10^{4}]$, 5-fold CV
+  & Internal 5-fold CV of $\ell_1$ penalty
+  & $C$ \\
+XGBoost Random Search
+  & 100 trees, learning rate 0.3, depth 6, \texttt{min\_child\_weight} 1, \texttt{subsample} 1, \texttt{colsample\_bytree} 1, $\ell_2$ penalty 1, $\ell_1$ penalty 0
+  & Grid search (5-fold CV) over number of trees (up to 100, early stopping); depth 2 and learning rate 0.1 fixed
+  & \texttt{n\_estimators}, \texttt{learning\_rate}, \texttt{max\_depth}, \texttt{min\_child\_weight} \\
+XGBoost Bayesian Search
+  & as above
+  & not used (FLAML AutoML with a 60\,s budget as automated alternative)
+  & as Random Search \\
+Short Stacking
+  & --
+  & Basic stacking
+  & -- (base learners tuned individually) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 %\gls{ate}
