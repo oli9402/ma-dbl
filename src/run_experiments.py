@@ -23,10 +23,26 @@ LALONDE_DIR = "data/02-LaLonde"
 LALONDE_TREATED = "nswre74_treated.txt"
 LALONDE_EXPERIMENTAL_CONTROL = "nswre74_control.txt"
 
-ACIC_DIR = "data/01-Simulation/01-acic2019highDIM"
-ACIC_TRUE_ATE = "ressources/acic2019-ref/ACICDataChallenge2019/highDim_trueATE.csv"
-ACIC_DGPS = range(1, 17)       # the 16 DGPs with continuous outcome
-ACIC_FILES_PER_DGP = 2         # up to 100; keep small while testing
+ACIC_TRUE_ATE_DIR = "ressources/acic2019-ref/ACICDataChallenge2019"
+
+# ACIC 2019 data: only the DGPs with continuous outcome, the first files_per_dgp files (up to 100) each.
+ACIC = {
+    "acic_high": {
+        "dir": "data/01-Simulation/01-acic2019highDIM",
+        "true_ate": "highDim_trueATE.csv",
+        "prefix": "high",
+        "dgps": range(1, 17),
+        "files_per_dgp": 30,
+    },
+    "acic_low": {
+        "dir": "data/01-Simulation/02_acic2019lowDIM",
+        "true_ate": "lowDim_trueATE.csv",
+        "prefix": "low",
+        # 29-32: n = 5735, 37-40: n = 500, 57-64: n = 649
+        "dgps": [*range(29, 33), *range(37, 41), *range(57, 65)],
+        "files_per_dgp": 30,
+    },
+}
 
 N_WORKERS = 4                  # parallel processes (Apple M3: 4 performance cores)
 
@@ -42,15 +58,18 @@ def load_lalonde(control_file: str):
     return df, "RE78", "treatment"
 
 
-def load_acic(filename: str):
-    df = DataLoader(ACIC_DIR).load_file(f"{filename}.CSV")
-    return df, "Y", "A"
+def load_acic(data_dir: str, filename: str):
+    # file endings differ (high1.CSV, high1601.csv), so the extension is matched case-insensitively
+    loader = DataLoader(data_dir)
+    file = next(file for file in loader.list_files(suffix=".csv") if file.stem == filename)
+    return loader.load_file(file), "Y", "A"
 
 
 def lalonde_datasets():
     """
     Yield one dataset per control file: NSW treated + that control group.
-    The target is the experimental ATE (NSW treated vs. NSW experimental control).
+    The target is the experimental effect (NSW treated vs. NSW experimental control). It is the
+    effect on the NSW treated, so IRM estimates the ATT here.
     Datasets are yielded as (info, load) and only loaded inside the worker.
     """
     loader = DataLoader(LALONDE_DIR)
@@ -69,31 +88,34 @@ def lalonde_datasets():
             "dataset": "lalonde",
             "file": control_file.name,
             "dgp": None,
+            "estimand": "ATT",
             "true_ate": experimental_ate,
         }
         yield info, partial(load_lalonde, control_file.name)
 
 
-def acic_datasets():
+def acic_datasets(name: str):
     """
-    Yield the first ACIC_FILES_PER_DGP files of every continuous-outcome DGP.
-    Each file already contains outcome Y, treatment A and covariates.
+    Yield the first files_per_dgp files of every continuous-outcome DGP of one ACIC part
+    (acic_high or acic_low). Each file already contains outcome Y, treatment A and covariates.
     """
-    true_ate = pd.read_csv(ACIC_TRUE_ATE)
-    true_ate = true_ate[true_ate["DGPid"].isin(ACIC_DGPS)]
+    config = ACIC[name]
+    true_ate = pd.read_csv(Path(ACIC_TRUE_ATE_DIR) / config["true_ate"])
+    true_ate = true_ate[true_ate["DGPid"].isin(config["dgps"])]
 
     # sort files numerically (high1, high2, ...) and take the first n per DGP
-    true_ate["file_number"] = true_ate["filename"].str.replace("high", "").astype(int)
-    true_ate = true_ate.sort_values("file_number").groupby("DGPid").head(ACIC_FILES_PER_DGP)
+    true_ate["file_number"] = true_ate["filename"].str.replace(config["prefix"], "").astype(int)
+    true_ate = true_ate.sort_values("file_number").groupby("DGPid").head(config["files_per_dgp"])
 
     for row in true_ate.itertuples():
         info = {
-            "dataset": "acic",
+            "dataset": name,
             "file": row.filename,
             "dgp": row.DGPid,
+            "estimand": "ATE",
             "true_ate": row.trueATE,
         }
-        yield info, partial(load_acic, row.filename)
+        yield info, partial(load_acic, config["dir"], row.filename)
 
 
 def run_dataset(info: dict, load, parts_dir: str = PARTS_DIR) -> str:
@@ -123,7 +145,7 @@ def run_dataset(info: dict, load, parts_dir: str = PARTS_DIR) -> str:
             run_id = f"{info['dataset']}|{info['file']}|{exp['model']}|{exp['learner']}|{exp['n_folds']}|{exp['n_rep']}"
 
             try:
-                result = experiment.run(df, y_col, d_col, exp)
+                result = experiment.run(df, y_col, d_col, {**exp, "estimand": info["estimand"]})
                 result["bias"] = result["theta"] - info["true_ate"]
                 result["covered"] = result["ci_lower"] <= info["true_ate"] <= result["ci_upper"]
                 status, error = "success", None
@@ -168,5 +190,6 @@ def merge_parts(output_file: str = OUTPUT_FILE, parts_dir: str = PARTS_DIR):
 
 if __name__ == "__main__":
     run_all(lalonde_datasets())
-    run_all(acic_datasets())
+    run_all(acic_datasets("acic_high"))
+    run_all(acic_datasets("acic_low"))
     merge_parts()

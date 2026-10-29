@@ -68,6 +68,9 @@ STACKS = {
     "stacking": ["linear", "lasso", "xgboost_bayes"],
 }
 
+# DoubleML IRM score per target estimand. PLR always estimates one constant effect.
+IRM_SCORES = {"ATE": "ATE", "ATT": "ATTE"}
+
 # All nuisance functions: g0 / g1 (IRM), l (PLR) and the propensity score m (both).
 NUISANCES = ["ml_g0", "ml_g1", "ml_l", "ml_m"]
 
@@ -122,13 +125,18 @@ def stack_weights(predictions: np.ndarray, target: np.ndarray) -> np.ndarray:
     predictions has one column per base learner.
     """
     n_learners = predictions.shape[1]
+    # Scale-free objective (MSE relative to the variance of the target): with raw squared errors on
+    # outcomes in the thousands (e.g. earnings in USD) SLSQP stops at once and returns the start values.
+    scale = np.mean((target - target.mean()) ** 2)
     result = minimize(
-        lambda w: np.sum((target - predictions @ w) ** 2),
+        lambda w: np.mean((target - predictions @ w) ** 2) / scale,
         x0=np.full(n_learners, 1 / n_learners),
         method="SLSQP",
         bounds=[(0, 1)] * n_learners,
         constraints={"type": "eq", "fun": lambda w: np.sum(w) - 1},
     )
+    if not result.success:
+        raise RuntimeError(f"stacking weights did not converge: {result.message}")
     return result.x
 
 
@@ -159,7 +167,7 @@ class DMLExperiment:
     def build_model(self, data, experiment: dict, learner: str):
         """
         Set up an (unfitted) DoubleML model. Seeding before construction gives every learner
-        the same sample splits.
+        the same sample splits. The IRM score follows experiment["estimand"] (default ATE).
         """
         # DoubleML draws the sample splits with numpy.
         np.random.seed(SEED)
@@ -171,6 +179,7 @@ class DMLExperiment:
                 ml_m=self.treatment_model(learner),
                 n_folds=experiment["n_folds"],
                 n_rep=experiment["n_rep"],
+                score=IRM_SCORES[experiment.get("estimand", "ATE")],
             )
         return dml.DoubleMLPLR(
             data,
