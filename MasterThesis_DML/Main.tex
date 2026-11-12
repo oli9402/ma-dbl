@@ -73,6 +73,8 @@
 \makeglossaries
 \input{Appendix/glossary}
 %\input{glossary_acronyms}
+\usepackage{rotating}
+\DeclareDelayedFloatFlavor{sidewaystable}{table}
 
 %_____________________
 \usepackage[style=apa,sortcites=true,sorting=nyt,backend=biber, babel=other]{biblatex}
@@ -190,6 +192,10 @@
 \pagenumbering{arabic}
 \input{Body/Introduction}
 \clearpage
+
+\input{Body/LiteratureReview}
+\clearpage
+
 \input{Body/Research Questions}
 \clearpage
 

@@ -1,0 +1,35 @@
+% Identifying assumptions of the two panel extensions of DML:
+% fixed-effects approach (Clarke & Polselli) vs. DiD-based approach (Chang; Callaway & Sant'Anna).
+% Landscape page (pdflscape): the PDF page itself is rotated and the table stays where it is input.
+% Not a float (\captionof instead of a table environment), so apa7/endfloat does not move it to the end.
+\begin{landscape}
+\begin{center}
+\renewcommand{\baselinestretch}{1}\footnotesize % single spacing inside the table (apa7 man is double-spaced)
+\captionof{table}{Identifying Assumptions of Fixed-Effects and DiD-Based DML for Panel Data}
+\label{tab:assumptions_panel_dml}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+& \textbf{Fixed-effects DML} \newline \textcite{clarkeDoubleMachineLearning2026} & \textbf{DiD-based DML} \newline \textcite{changDoubleDebiasedMachine2020, callawayDifferenceinDifferencesMultipleTime2020} \\
+\midrule
+Data and sampling & Panel; units i.i.d., dependence within units allowed (block-$k$-fold cross-fitting) & Panel or repeated cross-sections; random sampling of units \\
+Treatment & Binary or continuous; may change repeatedly within units & Binary and irreversible (absorbing); single or staggered adoption \\
+SUTVA and consistency & Required & Required \\
+Core identifying assumption & Selection on observables and time-invariant unobservables: $Y_{it}(\cdot) \perp D_{it} \mid X_{it}, \xi_i$ (A3.3) & Conditional parallel trends: absent treatment, treated and comparison units (never- or not-yet-treated) would have evolved in parallel given $X$ \\
+Unobserved confounding allowed & Time-invariant and additively separable fixed effects $\alpha_i$, $\gamma_i$ (A3.5) & Any confounding that does not violate parallel trends, e.g.\ time-invariant level differences \\
+Treatment effect & Homogeneous and linear: $E[Y_{it}(d) - Y_{it}(0) \mid X_{it}, \xi_i] = d\,\theta_0$ (A3.4) & Heterogeneous across groups and periods allowed \\
+Dynamics & Static panel: no feedback from past outcomes or treatments to covariates, no lagged effects (A3.1, A3.2) & Dynamic effects allowed (event study); no or limited anticipation of treatment \\
+Overlap & Within-unit variation in the treatment after removing the fixed effect & Generalized propensity score bounded away from one, $p_g(X) \le 1 - \varepsilon$ \\
+Covariates & Time-varying $X_{it}$ & Pre-treatment, time-invariant $X$ \\
+Approach-specific & CRE: fixed effects depend on covariates only through unit means; FD: no further restriction; WG: approximation for non-linear nuisances & Choice of comparison group: never-treated or not-yet-treated units \\
+Estimand & Average partial effect $\theta_0$ (ATE for binary treatment) & ATT, group-time $ATT(g,t)$ and its aggregations \\
+\bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Note.} Assumption numbers A3.1--A3.5 refer to \textcite[Section 3.2]{clarkeDoubleMachineLearning2026}; $\xi_i$ denotes omitted time-invariant confounders. DiD assumptions follow \textcite[Assumptions 1--6]{callawayDifferenceinDifferencesMultipleTime2020}; \textcite{changDoubleDebiasedMachine2020} covers the two-period case. In both approaches, the DML-specific conditions of Table~\ref{tab:assumptions_dml} (orthogonal score, nuisance rates, cross-fitting) apply in addition.
+\end{minipage}
+\end{center}
+\end{landscape}
