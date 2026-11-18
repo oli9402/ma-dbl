@@ -2,37 +2,45 @@
 
 \section{Methodology}\label{Methodology}
 
-The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction focused machine learning (ML) methods without biasing the target parameter in a meaninungful way \parencite{chernozhukovDoubleDebiasedMachine2018}. This an important property since it allows constructing valid confidence intervals. DML achieves this property by using moment conditions   to estimate the target parameter that are Neyman Orthogonal in addition to using cross-fitting procedures to reduce overfitting of flexible ML methods \parencite{chernozhukovDoubleDebiasedMachine2018}. 
+The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction-focused machine learning (ML) methods without allowing regularization bias to enter the estimation of the target parameter in a meaningful way. This is an important property since it allows constructing valid confidence intervals. DML achieves this property by using score functions in the estimating equation of the target parameter that are Neyman orthogonal in addition to using cross-fitting procedures to reduce overfitting bias of flexible ML methods. 
 
 \subsection{Estimating Equation in Double Machine Learning}\label{Estimation Equation}
-In DML, the target parameter $\theta$ is defined as the solution of a moment condition
+In DML, the true target parameter $\theta_0$ is identified by a moment condition
 \begin{equation}
-    \mathbb{E}\big[\psi(W;\theta_0,\eta_0)\big] = 0 ,
+    E\big[\psi(W;\theta_0,\eta_0)\big] = 0 ,
     \label{eq:moment}
 \end{equation}
-where $W = (Y,D,X)$ denotes the observed data with outcome $Y$, treatment $D$ and covariates $X$, and $\psi$ is the score function. The estimator $\hat\theta$ solves the sample analogue $\frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0$, with the estimated nuisance parameter $\hat\eta$ plugged in. The causal models used in this thesis, the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR) and difference-in-differences (DiD), all share this structure. They differ in their assumptions about the data and treatment variable and therefore in the score function $\psi$ (Section~\ref{Causal Models}).
+where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and covariates $X$, and $\psi$ is the score function. The estimator $\hat\theta$ is found by solving the estimating equation 
+\begin{equation}
+    \frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0,
+    \label{eq:estimating_eq}
+\end{equation}
+which is the sample analog of the moment condition \ref{eq:moment} that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and plugin into \ref{eq:estimating_eq}. 
+
+DML can be used with different causal models depending on assumptions made about the data generating process and treatment variable. The structure of the estimating equation \ref{eq:estimating_eq} is the same across different causal models: setting the average of a score equal to zero is used to estimate a target parameter. What differs are the score functions that are implied by a causal model and treatment variables.  
+The causal models used in this thesis, the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR) and difference-in-differences (DiD), all share this structure. 
 
 
 
 
-\paragraph{Estimating Equation in PLM}
-PLM \textcite{robinsonRootNConsistentSemiparametricRegression1988} assumes that the target parameter effects the outcome in a constant way independent of covariates (i.e., linear and additive) and can be written as: 
+\paragraph{Causal Model and Score Function in PLR}
+PLR \parencite{robinsonRootNConsistentSemiparametricRegression1988} assumes that the target parameter affects the outcome in a constant way independent of covariates (i.e., linear and additive) and can be written as: 
 \begin{equation}
     Y = \beta D + g(X) + \epsilon ,  \quad E[\epsilon | D, X] = 0, 
     \label{eq:plm}
 \end{equation}
-\noindent where $D$ can be a binary or continuous treatment variable of interest, $X$ is a potential high-dimensional vector of control variables and $g(X)$ allows $X$ to enter the model nonlinear. The coefficient $\beta$ is our parameter of interest often declared as $\theta$. In PLM this coefficient can be binary or continuous. 
-In the first stage of DML the true nuisance functions $\eta_0 = (m_0,g_0)$ are estimated using ML methods of choice: 
+\noindent where $D$ can be a binary or continuous treatment variable of interest, $X$ is a potential high-dimensional vector of control variables and $g(X)$ allows $X$ to enter the model nonlinear. The coefficient $\beta$ is our parameter of interest often declared as $\theta$.  
+In the first stage of DML the true nuisance functions $\eta_0 = (m_0,g_0)$ which are defined as the conditional expectations of outcome or treatment given X: 
 \begin{align}
-    \hat m(X) &= \mathbb{E}[D|X], \label{eq:treatment_model} \\
-    \hat g(X) &= \mathbb{E}[Y|X]. \label{eq:outcome_model}
+    \hat m_0(X) &= E[D|X], \label{eq:treatment_model} \\
+    \hat \ell_0(X) &= E[Y|X], \label{eq:outcome_model}
 \end{align}
-In cases where the treatment variable is binary, equation \ref{eq:treatment_model} is the propensity score for each unit. These are learned with by predicting the treatment using covariates $X$. Equation \ref{eq:outcome_model} is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as they are sufficiently high quality meaning that the product of their error vanishes faster than $n^{-1/2}$ \parencite{chernozhukovCausalInferenceML2026}.
+are estimated using ML methods of choice. In cases where the treatment variable is binary, equation \ref{eq:treatment_model} is the propensity score for each unit. These are learned by predicting the treatment using covariates $X$. Equation \ref{eq:outcome_model} is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as they are sufficiently high quality meaning that the product of their estimation error vanishes faster than $n^{-1/2}$ \parencite{chernozhukovCausalInferenceML2026}.
 The nuisance functions are then used to residualize $Y$ and $D$: 
-\begin{align}
-    \tilde D_i &= D_i - \hat m(X) \label{eq:rez_D}, \\
-    \tilde Y_i &= Y_i - \hat g(X) \label{eq:rez_Y}.
-\end{align}
+\begin{align*}
+    \tilde D_i &= D_i - \hat m(X_i), \\
+    \tilde Y_i &= Y_i - \hat \ell(X_i). 
+\end{align*}
 Applying this to equation \ref{eq:plm} results in: 
 \begin{equation}
     \tilde Y = \beta \tilde D + \epsilon, 
@@ -168,7 +176,7 @@ In addition to these two identifying assumptions, DML requires that the nuisance
 
 \subsection{Cross-fitting}
 
-Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{jamesIntroductionStatisticalLearning2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided into folds: in each step, nuisance models are trained on one subset and then used to make predictions on a different, held-out subset. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
+Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{jamesIntroductionStatisticalLearning2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided into k folds: in each step, nuisance models are trained on $k-1$ subset and then used to make predictions on a different, held-out subset. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
 
 
 
