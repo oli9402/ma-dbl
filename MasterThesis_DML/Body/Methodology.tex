@@ -2,10 +2,10 @@
 
 \section{Methodology}\label{Methodology}
 
-The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction-focused machine learning (ML) methods without allowing regularization bias to enter the estimation of the target parameter in a meaningful way. This is an important property since it allows constructing valid confidence intervals. DML achieves this property by using score functions in the estimating equation of the target parameter that are Neyman orthogonal in addition to using cross-fitting procedures to reduce overfitting bias of flexible ML methods. 
+The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction-focused machine learning (ML) methods without allowing regularization bias to enter the estimation of the target parameter in a meaningful way. This is an important property since it allows constructing valid confidence intervals. DML achieves this property by using score functions in the estimating equation of the target parameter that are Neyman orthogonal. Additionally, DML uses cross-fitting procedures to reduce overfitting that can happen when using flexible ML methods. 
 
 \subsection{Estimating Equation in Double Machine Learning}\label{Estimation Equation}
-In DML, the true target parameter $\theta_0$ is identified by a moment condition
+In DML, the true target parameter $\theta_0$ is identified by a moment condition \parencite{chernozhukovCausalInferenceML2026}:
 \begin{equation}
     E\big[\psi(W;\theta_0,\eta_0)\big] = 0 ,
     \label{eq:moment}
@@ -15,10 +15,10 @@ where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and 
     \frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0,
     \label{eq:estimating_eq}
 \end{equation}
-which is the sample analog of the moment condition \ref{eq:moment} that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and plugin into \ref{eq:estimating_eq}. 
+which is the sample analog of the moment condition \ref{eq:moment} that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and plugin into \ref{eq:estimating_eq}.\footnote{With a naive score function, bias could enter into estimation of $\hat \theta$ when plugging in a biased estimation of $\hat \eta $. DML handels this score functions that are Neyman orthogonal (see \ref{Neyman Orthogonality Condition}).}
 
 DML can be used with different causal models depending on assumptions made about the data generating process and treatment variable. The structure of the estimating equation \ref{eq:estimating_eq} is the same across different causal models: setting the average of a score equal to zero is used to estimate a target parameter. What differs are the score functions that are implied by a causal model and treatment variables.  
-The causal models used in this thesis, the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR) and difference-in-differences (DiD), all share this structure. 
+The causal models used in this thesis, the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR) and DML difference-in-differences (DiD), all share this structure. 
 
 
 
@@ -35,67 +35,109 @@ In the first stage of DML the true nuisance functions $\eta_0 = (m_0,g_0)$ which
     \hat m_0(X) &= E[D|X], \label{eq:treatment_model} \\
     \hat \ell_0(X) &= E[Y|X], \label{eq:outcome_model}
 \end{align}
-are estimated using ML methods of choice. In cases where the treatment variable is binary, equation \ref{eq:treatment_model} is the propensity score for each unit. These are learned by predicting the treatment using covariates $X$. Equation \ref{eq:outcome_model} is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as they are sufficiently high quality meaning that the product of their estimation error vanishes faster than $n^{-1/2}$ \parencite{chernozhukovCausalInferenceML2026}.
+are estimated using ML methods of choice. In cases where the treatment variable is binary, equation \ref{eq:treatment_model} is the propensity score for each unit. These are learned by predicting treatment $D$ using covariates $X$. Equation \ref{eq:outcome_model} is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as they are sufficiently high quality meaning that the product of their estimation error vanishes faster than $n^{-1/2}$ \parencite{chernozhukovCausalInferenceML2026}.
 The nuisance functions are then used to residualize $Y$ and $D$: 
 \begin{align*}
     \tilde D_i &= D_i - \hat m(X_i), \\
     \tilde Y_i &= Y_i - \hat \ell(X_i). 
 \end{align*}
-Applying this to equation \ref{eq:plm} results in: 
-\begin{equation}
-    \tilde Y = \beta \tilde D + \epsilon, 
-    \label{eq:rez_plm}
-\end{equation} 
-\noindent where $g(X)$ is removed and $\mathbb{E}[\epsilon \tilde D] = 0$ holds. Equation \ref{eq:rez_plm} is a simple residual-on-residual regression and its closed form solution give us the estimate for the target parameter of interest $\beta$, or $\theta$: 
-\begin{equation}
+In a second stage residualized $\tilde Y$ is regresed onto $\tilde D$, the resulting regression coefficent is then interpreted as causal treatment effect given the assumptions of unconfoundenss, overlap and SUTVA hold. This approach of residualizing leads to a score function with Neyman orthogonality property: 
+\begin{equation*}
+    \psi(W;\theta,\eta) =
+    \underbrace{\Big(Y - \ell(X) - \theta\big(D - m(X)\big)\Big)}_{\text{remaining outcome error}}
+    \underbrace{\big(D - m(X)\big)}_{\text{treatment residual}}
+\end{equation*}
+Setting the expected score function eqaul to zero identifyies the target paraemeter $\theta$ and in the sample analoge takes the following form with its closed form solution: 
+\begin{equation*}
     \frac{1}{n}\sum_{i=1}^{n} \big(\tilde Y_i - \tilde D_i\hat\theta\big)\,\tilde D_i = 0
     \quad\Longrightarrow\quad
     \hat\theta = \frac{\sum_{i=1}^{n} \tilde D_i \tilde Y_i}{\sum_{i=1}^{n} \tilde D_i^2} .
-    \label{eq:ee_dml}
-\end{equation}
-\noindent The equation above \ref{eq:ee_dml} is the sample analogue of the PLM score which through the process of partialing out has Neyman orthogonality property: 
-\begin{equation}
-    \psi(W;\theta;\eta) = (Y - l(x)- \theta(D-m(x)))(D-m(x)). 
-\end{equation}
+\end{equation*}
+
 
 
 
 %%%%-----------------
 
-\paragraph{Estimating Equation in IRM}
-The interactive regression model is a second model used in this thesis where the treatment variable is expected to be binary, $D \in {0,1}$. The model takes the form: 
+\paragraph{Causal Model and Score Function in IRM}
+With interactive regression model the treatment variable is expected to be binary, $D \in {0,1}$ but is allowed to interact with covariates $X$ implying that the effect of $D$ is assumed to be heterogenous across $X$ \parencite{chernozhukovCausalInferenceML2026}. The causal model takes the form: 
 
 \begin{align}
     Y &= g_0(D,X) + U, \quad \mathbb{E}(U|X,D) = 0, \\
-    D &= m_0(X) + V, \quad \mathbb{E}(V|X) = 0,
+    D &= m_0(X) + \tilde D, \quad \mathbb{E}(\tilde D|X) = 0,
 \end{align}
 
-\noindent where the parameter of interest are the average treatment effect (ATE),
+\noindent with 
+\begin{align}
+    g_0(D,X) &= E[Y|X,D], \label{eq:CEF}\\
+    m_0(X) &= E[Y|D] = P[D=1|X]. \label{eq:pp} 
+\end{align}
 
-$$\theta_0 = \mathbb{E}[g_0(1,X)- g_0(0,X)]$$
+ Equation \ref{eq:CEF} is the conditional expectation function of $Y$ given $D$ and $X$. Recall that this would suffice to identify the average treatment effect (ATE): $\theta_0 = E[g_0(1,X)- g_0(0,X)]$. Unfortunately, this is not Neyman orthogonal and the errors in estimating \ref{eq:CEF} or \ref{eq:pp} would bias $\theta$ \parencite{chernozhukovCausalInferenceML2026}. The score function in IRM therefore adds a correction term based on the inverse of the propensity score $m_0(X)$:
 
-and the average treatment effect of the treated (ATTE),
+\begin{equation}
+    \psi(W;\theta,\eta) =
+    \underbrace{g(1,X) - g(0,X)}_{\substack{\text{plug-in}\\\text{effect}}}
+    + \underbrace{\frac{D\big(Y - g(1,X)\big)}{m(X)}}_{\substack{\text{correction}\\\text{(treated)}}}
+    - \underbrace{\frac{(1-D)\big(Y - g(0,X)\big)}{1 - m(X)}}_{\substack{\text{correction}\\\text{(controls)}}}
+    - \underbrace{\theta}_{\substack{\text{target}\\\text{parameter}}},
+    \label{eq:score_irm}
+\end{equation}
 
-$$\theta_0 = \mathbb{E}[g_0(1,X)- g_0(0,X)|D=1]$$. The score function is: 
 
-$$\psi(W;\theta;\eta) = g(1,X) - g(0,X) + \frac{D(Y-g(1,X))}{m(X)} - \frac{(1-D)(Y-g(0,X))}{1-m(x)}-\theta   $$
+\noindent where $\theta$ can be estimated by: 
 
-\paragraph{Estimating Equation in PLPR} 
+\begin{equation}
+    \hat\theta = \frac{1}{n}\sum_{i=1}^{n}
+    \left[
+        \hat g(1,X_i) - \hat g(0,X_i)
+        + \frac{D_i\big(Y_i - \hat g(1,X_i)\big)}{\hat m(X_i)}
+        - \frac{(1-D_i)\big(Y_i - \hat g(0,X_i)\big)}{1 - \hat m(X_i)}
+    \right]
+    \label{eq:theta_irm}
+\end{equation}
 
-Partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is a third causal model used in this thesis. It handles panel data where all units have multiple correlated observations across time. PLPR extends the PLM model to panel data by adding two fixed effects $a_i$ and $\gamma_i$ for each unit $i$ to learn unobserved time invariant heterogeneity of a unit that most likely confounds both $D$ and $Y$: 
+%%%%-----------------
+
+
+
+
+
+\paragraph{Causal Model and Score Function in PLPR} 
+
+Partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is a third causal model used in this thesis. It handles panel data where all units have multiple correlated observations across time. PLPR extends the PLM \parencite{robinsonRootNConsistentSemiparametricRegression1988} to panel data by adding two fixed effects $a_i$ and $\gamma_i$ for each unit $i$ to learn unobserved time invariant heterogeneity of a unit that most likely confounds both $D$ and $Y$: 
 \begin{align}
     Y_{it} &= D_{it}\theta_0 + g_1(X_{it}) + a_i + U_{it}, \quad  \mathbb{E}(U_{it}|D_{it},X_{it},a_i) = 0,  \\
     D_{it} &= m_1(X_{it}) + \gamma_i + V_{it}, \quad \mathbb{E}(V_{it}|X_{it},\gamma_i) = 0,
 \end{align}
-\noindent \textcite{clarkeDoubleMachineLearning2026} explore three possibilities of removing individual heterogeneity, i.e fixed effects, from the model. The authors suggest using first differences (FD) to remove the fixed effects since they showed to be more robust across different learners and further doesn't rely on additional assumptions. FD removes the fixed effects by subtracting lagged values within units with the cost of losing the first time period in the model. With FD fixed effects are not estimated in the first place but rather eliminated through data transformation. When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects is common \parencite[e.g.,][]{EnvironmentalPolicyStringency2023}). This controls for constant unit level traits that could influence outcome and treatment. For example countries with high institutional quality could already have low emissions and stringent emission policies. Without fixed effects baseline differences would be mixed with policy effects. Fixed effects only use information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. Still, time varying changes will not be removed by fixed effects and must be controlled for. 
+\noindent \textcite{clarkeDoubleMachineLearning2026} explore three possibilities of removing individual heterogeneity, i.e fixed effects, from the model. The authors suggest using first differences (FD) to remove the fixed effects since they showed to be more robust across different learners and further doesn't rely on additional assumptions. FD removes the fixed effects by subtracting lagged values within units with the cost of losing the first time period in the model. With FD fixed effects are not estimated in the first place but rather eliminated through data transformation. When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects is common \parencite[e.g.,][]{EnvironmentalPolicyStringency2023}. For example countries with high institutional quality could already have low emissions and stringent emission policies. Without fixed effects baseline differences would be mixed with policy effects. Fixed effects only use information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. Still, time varying changes will not be removed by fixed effects and must be controlled for. 
 
 \begin{align}
     \psi(W;\theta;\eta) = (\tilde Y_{it}- l(\tilde Z_{it})- \theta(\tilde D_{it}-m(\tilde Z_{it})))(\tilde D_{it}- m(\tilde Z_{it}))
 \end{align}
 
 
-\paragraph{Estimating Equation in DML DiD} 
-The last causal model in used in this thesis is a DML extention form \textcite{changDoubleDebiasedMachine2020} of the doubly robust DiD score of \textcite{callawayDifferenceinDifferencesMultipleTime2020}. This model 
+\paragraph{Causal Model and Score Function in DML DiD} 
+The last causal model in used in this thesis is a DML extension \parencite{changDoubleDebiasedMachine2020} of the doubly robust DiD score of \textcite{callawayDifferenceinDifferencesMultipleTime2020}. Canonical Difference-in-Differences uses a 2x2 structure with a pre- and post-treatment time period and a control and treatment group \parencite{chernozhukovCausalInferenceML2026}. To identify the ATET, the average changes in outcome of groups are compared between time periods. 
+The difference in outcome change can be considered the ATET given the assumptions hold that the treatment group would have followed the same trend as the control group in absence of treatment, i.e. parallel trends assumption, and expecting treatment doesn't impact pre-treatment outcome, i.e. no anticipation. The change in difference of the control group can then be used as the counterfactual change of the treatment group. 
+In DML DiD we can relax the DiD assumptions to be imposed only on groups with identical pre-treatment values of $X$ while assuming overlap. 
+The Neyman orthogonal score function is: 
+
+\begin{equation}
+    \psi(W;\theta,\eta) =
+    \underbrace{\frac{D-m(X)}{p\big(1-m(X)\big)}}_{\substack{\text{treatment}\\\text{weight}}}
+    \underbrace{\big(\Delta Y - g(0,X)\big)}_{\substack{\text{deviation from}\\\text{counterfactual trend}}}
+    - \underbrace{\frac{D}{p}\,\theta}_{\substack{\text{target}\\\text{parameter}}}
+    \label{eq:score_did}
+\end{equation}
+
+with $\theta$ estimated by: 
+\begin{equation}
+    \hat\theta = \frac{1}{n}\sum_{i=1}^{n}
+    \frac{D_i - \hat m(X_i)}{\hat p\,\big(1-\hat m(X_i)\big)}\big(\Delta Y_i - \hat g(X_i)\big)
+    \label{eq:theta_did}
+\end{equation}
+
 %\textcite{robinsonRootNConsistentSemiparametricRegression1988} estimates the PLM by partialling out the covariates, using nonparametric kernel regression to estimate the nuisance functions. Kernel estimators, however, suffer from the curse of dimensionality and perform poorly when the number of covariates is large. For such high-dimensional settings, \textcite{belloniInferenceTreatmentEffects2014} propose a post-double-selection approach: LASSO is used to select relevant controls in both the outcome and the treatment equation, and the treatment effect is then estimated by OLS on the union of selected covariates. This allows the number of covariates $p$ to exceed the sample size $n$. The approach, however, relies on approximate sparsity, meaning that both the outcome and the treatment can be well approximated by a linear combination of a small number of covariates. This assumption may fail in many applications, for instance when the outcome and treatment depend on many covariates with small effects, or when the nuisance
 %functions involve complex nonlinearities and interactions that are not captured
 %by a sparse linear combination of a pre-specified set of possibly transformed covariates. 
@@ -105,7 +147,7 @@ The last causal model in used in this thesis is a DML extention form \textcite{c
 
 
 \subsection{Neyman Orthogonality}\label{Neyman Orthogonality Condition}
-In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors. This allows the use of flexible ML methods that have a slower error shrinking of $n^{-(1/4)}$  since their product would have the same parametric rate of $n^{-1/2}$ that $\theta$ has, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
+In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This property is at the heart of DML framework and ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors. This allows the use of flexible ML methods that have a slower error shrinking of $n^{-(1/4)}$  since their product would have the same parametric rate of $n^{-1/2}$ that $\theta$ has, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
 Formally, the Gateaux derivative of the expected score with respect to the nuisance parameter must vanish at the true values of $\eta$:
 
 \begin{equation}
@@ -117,135 +159,367 @@ Formally, the Gateaux derivative of the expected score with respect to the nuisa
 
 \noindent where $\mathcal{T}$ denotes the set of admissible nuisance functions and $\lambda$ indexes the size of a local deviation away from true $\eta_0$ in any direction $\eta-\eta_0$. 
 
-Without Neyman orthogonality the score function would heavely be impacted by estimation of nuisance parameters and biases would enter the estimation of the target parameter $\theta$ in a meaningful way \parencite{chernozhukovCausalInferenceML2026}.\footnote{For a more detail demonstration see \textcite{chernozhukovDoubleDebiasedMachine2018} or \textcite{chernozhukovCausalInferenceML2026}.} Given that flexible ML methods often add bias through regularization to help with minimizing prediction error \parencite{jamesIntroductionStatisticalLearning2013}, ensuring Neyman orthogonality is essential when using predicition optimized ML methods \parencite{chernozhukovCausalInferenceML2026}.
+Without Neyman orthogonality the score function would heavely be impacted by estimation of nuisance parameters and biases would enter the estimation of the target parameter $\theta$ in a meaningful way \parencite{chernozhukovCausalInferenceML2026}.\footnote{For a more detail demonstration see \textcite{chernozhukovDoubleDebiasedMachine2018} or \textcite{chernozhukovCausalInferenceML2026}.} Given that flexible ML methods often add bias through regularization to help with minimizing prediction error \parencite{jamesIntroductionStatisticalLearning2013}.
+The score functions discussed above satisfy the Neyman orthogonality
+condition in two different ways. The PLR and PLPR scores rely on
+residualisation, whereas the IRM and DML-DiD scores combine an outcome model
+with a correction term based on inverse propensity weights.
 
-\subsection{Cross Fitting}\label{Cross Fitting}
+In the PLR, the true residuals of the score, $V = D - m_0(X)$ and
+$\varepsilon$, have mean zero conditional on $X$ and are therefore
+uncorrelated with any function of $X$, including the estimation errors of
+$\hat\ell(X)$ and $\hat m(X)$. Each nuisance error is thus multiplied by a
+residual with mean zero, so that its first-order effect cancels and only
+products of nuisance errors remain. The PLPR applies the same score after the
+panel transformation, so the same argument holds for the transformed
+variables.
 
-As noted by \textcite{agrawalEconomicsArtificialIntelligence2019}, Neyman orthogonality is achieved precisely through the residualization introduced in Section~\ref{ch:DML}: replacing $Y$ and $D$ with the residuals $\tilde Y$ and $\tilde D$ yields a score function that is locally insensitive to errors in the estimation of the nuisance parameter, thereby improving the robustness of causal effect estimates. Formally, given a target parameter $\theta_0$ and nuisance parameter $\eta_0$, the following moment condition must hold:
+In the IRM, the score consists of the plug-in prediction
+$g(1,X) - g(0,X)$ and the inverse-propensity-weighted residuals of the
+observed outcomes. If the outcome model is too high or too low by some error,
+the plug-in part inherits this error, but the weighted residuals of the
+treated and control units are shifted by the same amount in the opposite
+direction, so that the error cancels on average. Errors in the propensity
+score only change the weights, which multiply residuals with mean zero
+conditional on $X$, and therefore have no first-order effect either. The
+DML-DiD score follows the same logic, with the outcome change $\Delta Y$ in
+place of $Y$ and the control units reweighted by the odds of treatment
+$m(X)/(1-m(X))$.
 
-$$\mathbb{E}\left[\psi(W;\theta_0,\eta_0)\right] = 0,$$
-
-\noindent where $W$ denotes the observed data and $\psi(\cdot)$ is the score function corresponding to the residualized partially linear model of Section~\ref{ch:DML}:
-
-$$\psi(W;\theta,\eta) = (\tilde Y - \theta \tilde D)\tilde D.$$
-
-\noindent The Neyman orthogonality condition can be expressed as the requirement that the derivative of the expected score function with respect to the nuisance parameter evaluates to zero at the true nuisance parameter value:
-
-$$\frac{\partial}{\partial \eta}
-\mathbb{E}\left[\psi(W;\theta_0,\eta)\right]
-\Big|_{\eta=\eta_0}
-=0.$$
-
-\noindent This condition implies that small estimation errors in the nuisance parameters have only a limited impact on the estimation of the target parameter. Consequently, DML remains robust even when the nuisance parameters are estimated imperfectly \parencite{chernozhukovDoubleDebiasedMachine2018}.
-
-
-
-
-With such semiparametric methods there are two main elements \parencite{ahrensIntroductionDoubleDebiased2025}: first, a target parameter $\theta_0$ which is low-dimensional (e.g., an average treatment effect or a fixed vector of regression coefficients), and second, a nuisance parameter $\eta_0$ that can be high-dimensional and potentially complex. The following partially linear model illustrates this setting, where the interest lies solely in the causal effect a treatment has on the expected outcome:\footnote{This is a classical semiparametric model as presented in \textcite{robinsonRootNConsistentSemiparametricRegression1988} and is helpful for explaining the main concepts in DML.}
-
-
-$$Y = D\theta_0 + g_0(X) + \epsilon ,$$ 
-
-\noindent where $\theta_0$ is the true treatment effect of variable $D$ and $g_0$ is the true outcome function, i.e., the actual relationship between covariates $X$ and outcome $Y$. Under the assumption of unconfoundedness, the random error term $\epsilon$ captures unexplained variation in $Y$ and is assumed to have no systematic influence on the treatment variable given covariates, i.e.,
-$$\mathbb{E}[\varepsilon \mid D,X] = 0.$$ 
-
-
-
-The DML framework consists of two stages \parencite{shiWhatWhyHow2024}. In the first stage, flexible machine learning (ML) methods are used to estimate the true nuisance functions without fully specifying the data-generating process but rather framing it as a prediction task \parencite{ahrensIntroductionDoubleDebiased2025}. Estimation of the true nuisance parameter $\eta_0 = (m_0,g_0)$ is given by:
-\begin{align}
-\hat g(X) &= \mathbb{E}[Y \mid X] \label{eq:outcome}  \\
-\hat m(X) &= \mathbb{E}[D \mid X] \label{eq:propensity}.
-\end{align}
-
- \noindent The first nuisance function \eqref{eq:outcome} predicts the outcome $Y$ from covariates $X$ and is termed outcome function. The second function \eqref{eq:propensity} predicts treatment variable $D$ from covariates $X$ and is termed propensity function. The estimations are then used to remove the variation in the outcome and treatment variables explained by the covariates $X$:
-
-$$\tilde{Y} = Y -\hat g(X), \qquad \tilde{D} = D - \hat m(X).$$
-
-\noindent In the second stage a parametric model (in example above a linear regression model) estimates the effect of $\tilde D$ on $\tilde Y$.
-
-\textcite{chernozhukovDoubleDebiasedMachine2018} extended the classical semiparametric approach by applying flexible, prediction-oriented ML models to estimate the nuisance parameter $\eta_0 = (m_0,g_0)$. As discussed in Section~\ref{Identifying Assumptions}, this flexibility introduces two challenges that the DML framework addresses through \textit{cross-fitting} and estimating equations that satisfy the \textit{Neyman orthogonality condition}, discussed in the following sections.
-
-\subsection{Identifying Assumptions} \label{Identifying Assumptions}
-
-Beyond the model specification above, valid causal inference with DML rests on two identifying assumptions \parencite{ahrensIntroductionDoubleDebiased2025}. The first is \textit{unconfoundedness}: all variables confounding the relationship between treatment and outcome are contained in $X$, so that, conditional on $X$, treatment assignment is as good as random. The second is \textit{overlap}: every observation, conditional on $X$, must have a positive probability of receiving either treatment status,
-$$0 < P(D = 1 \mid X) < 1,$$
-which guarantees meaningful comparisons between treated and untreated units across the covariate space \parencite{ahrensIntroductionDoubleDebiased2025}.
-
-In addition to these two identifying assumptions, DML requires that the nuisance parameter $\eta_0$ can be estimated with sufficient accuracy. The corresponding ML estimators need not be unbiased, but their prediction errors must converge at a sufficiently fast rate as the sample size increases \parencite{ahrensIntroductionDoubleDebiased2025}. Since flexible ML models can introduce bias through regularization \parencite{jamesIntroductionStatisticalLearning2013} and overfit if not accounted for, the DML framework protects statistical inference (e.g., confidence intervals and hypothesis tests) from these two sources of error through \textit{cross-fitting} and the \textit{Neyman orthogonality condition}, described next \parencite{shiWhatWhyHow2024}.
+In both cases, the remaining bias of $\hat\theta$ depends only on products of
+the estimation errors of the nuisance functions. It is therefore negligible
+relative to the sampling error of order $n^{-1/2}$ as long as the nuisance
+estimators converge sufficiently fast, for example faster than $n^{-1/4}$
+each \parencite{chernozhukovDoubleDebiasedMachine2018}. This is what allows
+flexible but regularised ML methods to be used for the nuisance functions
+without invalidating inference on $\theta_0$.
 
 
 \subsection{Cross-fitting}
 
-Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{jamesIntroductionStatisticalLearning2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided into k folds: in each step, nuisance models are trained on $k-1$ subset and then used to make predictions on a different, held-out subset. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
+Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{jamesIntroductionStatisticalLearning2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided randomly into $K$ folds of approximately same size: in each step, nuisance models are trained on $K-1$ subset and then used to make predictions on a different, held-out subset. This is repeated for $K$ times, so each fold becomes a held-out subset and therefore each $Y_i$ and $D_i$ has an out of fold prediction. In the standard DML approach, i.e. DML1, these prediction are used to residualize $Y$ and $D$ and used in their estimating equations. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
+
+
+% \subsection{Model Selection and Hyperparameter Tuning}
 
 
 
-\subsection{Model Selection and Hyperparameter Tuning}
+% This study explores DML in multiple settings. For ACIC it will follow \textcite{bachHyperparameterTuningCausal2024} but try to incorporate the authors discussed extensions like stacking and advanced hyperparameter optimization. In \textcite{bachHyperparameterTuningCausal2024} lasso performed very well across multiple settings. A possible explanation could be that many underyling DGP have linear and sparse structure (see \ref{app: DGP}) which lasso is known to perform well. Contrasting this is the simulation of \textcite{fuhrDoubleMachineLearning2024} which found that XGBoost performed well across different simulated settings. 
+
+% Lasso will be our baseline model, XBGboost with Bayesian optimazation, stacking (linear, lasso, xbgboost), short-stacking (linear, lasso, xbgboost). 
 
 
 
-This study explores DML in multiple settings. For ACIC it will follow \textcite{bachHyperparameterTuningCausal2024} but try to incorporate the authors discussed extensions like stacking and advanced hyperparameter optimization. In \textcite{bachHyperparameterTuningCausal2024} lasso performed very well across multiple settings. A possible explanation could be that many underyling DGP have linear and sparse structure (see \ref{app: DGP}) which lasso is known to perform well. Contrasting this is the simulation of \textcite{fuhrDoubleMachineLearning2024} which found that XGBoost performed well across different simulated settings. 
-
-Lasso will be our baseline model, XBGboost with Bayesian optimazation, stacking (linear, lasso, xbgboost), short-stacking (linear, lasso, xbgboost). 
+% Hyperparameter optimization is an important part of testing selected learners and tuned learners lead to less bias in causal estimation \parencite{fuhrDoubleMachineLearning2024,bachHyperparameterTuningCausal2024}.
 
 
 
-Hyperparameter optimization is an important part of testing selected learners and tuned learners lead to less bias in causal estimation \parencite{fuhrDoubleMachineLearning2024,bachHyperparameterTuningCausal2024}.
-
-
-
-Furthermore, \textcite{bachHyperparameterTuningCausal2024} highlighting the importance of aligning the causal model with the assumption of the underlying data-generating process for causal inference performance. The authors found improved performance of PLR in linear additive DGPs and improved performance of IRM when DGPs are non-linear and non-additive across learner choices. Underlying functional form is often unknown in practice, the authors explore prediction error in Y using the estimated causal model as a guidance for choosing between causal models. Concluding that this approach can be used in a conservative way as it doesn't necessarily translate into good causal inference performance and generally IRM with less restrictive assumptions will be recommended even if the underlying DGP is linear and additive.
-
-
-
-
-splitting schemes Okasa 2022, ML learners Knaus et al 2020, fingerhut 2022 combines predictive losses both nuissance functions 
-
-Sample splitting: more run = more stable resutls especially real world settings possible since variables dont follow a neat distribution leading to heteroenity in the sample splits. especially for flexible models s = 199 \parencite{fuhrEstimatingCausalEffects2024}
-
-
-Following this approach, candidate learners for the outcome and propensity functions (e.g., regularized linear models, random forests, gradient boosting, and AutoML approaches) are compared, and hyperparameters within each learner are selected via cross-validation on the training folds used in cross-fitting, so that no test information leaks into the nuisance estimation step. \textit{The specific hyperparameter grids and tuning procedure used for each dataset will be detailed once the corresponding experiments are finalized.} 
-
-
-approaches use Bayesian optimization or other adaptive search strategies to efficiently explore the hyperparameter space \parencite{bergstraAlgorithmsHyperparameterOptimization2012}.
-
-\subsection{Different Causal Models in Double Machine Learning}
-Different causal models can be chosen in the DML framework. In cases where the treatment is either binary or continuous and its effect is expected to be constant across all units, PLR can be used to estimate $\theta_0$. Interactive Regression model (IRM) on the other hand, are useful when the treatment is binary and its effect is assumed to vary with covariates.
-
-\paragraph{Panel Data}
-Difference-in-Difference (DiD) model have a prominent stance in causal inference literature for panel data. Classically, DiD estimates the Average Treatment Effect on the Treated (ATET) by comparing the pre and post outcome of treatment group. The unknown counterfactual time trend of the treatment group is estimated using a control group that has not received treatment in neither time points. This approach follows the underlying assumption of parallel trends which states that the counterfactual of treated units follow the same mean and linear trend as the control group \parencite{haddadDifferenceinDifferencesTimevaryingContinuous2026}. \textcite{changDoubleDebiasedMachine2020} proposed a DML extension of a semiparametric version of DiD \parencite{abadieSemiparametricDifferenceinDifferencesEstimators2005}. This approach is limited to one pre and post time period and binary treatment variable with observations being either repeated cross-sectional or repeated measures. Importantly at the pre treatment time point all units have received no treatment \parencite{changDoubleDebiasedMachine2020}. Further developments include continuous treatment variable \textcite{zhangContinuousDifferenceindifferencesDouble2025} or time-varying continuous treatment variable with possible non-zero comparison dose and multiple time periods \textcite{haddadDifferenceinDifferencesTimevaryingContinuous2026}. 
-
-causal madness paper - explores winning methods. 
-\newline 
-
-Research Question \ref{rq:four} focuses on panel data and a continuous  treatment variable. Therefore, DML must be adapted to a setting with panel data and continuous treatment variable. 
-Difference-in-Differences (DiD) is often applied in evaluating causal effects of a treatment in panel data (e.g., policies). Classical DiD framework assumes two time periods (i.e., pre- and post- treatment period). \textcite{callawayDifferenceinDifferencesMultipleTime2020} extended this framework to multi-period settings where treatment can occur at different time points and estimates separate treatment effects for each group and each period after treatment occurred \parencite{callawayDifferenceinDifferencesMultipleTime2020}.
-This can further be adapted using double machine learning \parencite{doublemlteamPythonPanelData}.
-\textcite{zhangContinuousDifferenceindifferencesDouble2025} formulated an extension of DiD to continuous treatment effects but alternatively a dichotomization of the treatment variable can be made to reduce complexity.
-
-\subsection{Evaluation Metrics and Treatment Effect Estimation}
-\textit{To be completed: this section will describe how the estimated treatment effects are evaluated across the benchmark and case study settings, including the Root Mean Squared Error (RMSE) against the known ACIC ground truth, coverage and width of confidence intervals, and comparison of point estimates and standard errors against the experimental LaLonde/Dehejia--Wahba benchmark and traditional causal estimators.}
-
-\subsection{Reproducible Research Workflow}
-\begin{itemize}
-\item \textbf{Programming Environment:} Python as the primary programming language for data processing, model development, causal inference, and statistical analysis.
-
-\item \textbf{Interactive Development:} Jupyter Notebooks for exploratory data analysis, model development, experimentation, and documentation of analytical workflows.
-
-\item \textbf{Causal Inference Frameworks:} The \texttt{DoubleML} package and related machine learning libraries (e.g., \texttt{scikit-learn}, \texttt{XGBoost}, \texttt{LightGBM}) for nuisance function estimation and causal effect estimation.
- 
-
-\item \textbf{Data, Model and Code Versioning:} Data Version Control (DVC) for tracking datasets, intermediate processing steps, trained models, and experimental results across multiple model configurations. Git and Github for code versioning: \href{https://github.com/oli9402/ma-dbl}{Github Repository}. 
-
-\item \textbf{Scientific Writing:} Overleaf with GitHub synchronization: \href{https://github.com/oli9402/PreliminaryStudy_DML}{Github Repository}. 
-
-\item \textbf{Data Visualization:} Visualization of results are either done with Python or R.  
-
-\item \textbf{GenAI:} ChatGPT-5.5 and potentially Claude, will be used as tools for programming, debugging, documentation, and manuscript preparation. Usage will be documented in final thesis. 
-
-\end{itemize}
+% Furthermore, \textcite{bachHyperparameterTuningCausal2024} highlighting the importance of aligning the causal model with the assumption of the underlying data-generating process for causal inference performance. The authors found improved performance of PLR in linear additive DGPs and improved performance of IRM when DGPs are non-linear and non-additive across learner choices. Underlying functional form is often unknown in practice, the authors explore prediction error in Y using the estimated causal model as a guidance for choosing between causal models. Concluding that this approach can be used in a conservative way as it doesn't necessarily translate into good causal inference performance and generally IRM with less restrictive assumptions will be recommended even if the underlying DGP is linear and additive.
 
 
 
 
+% splitting schemes Okasa 2022, ML learners Knaus et al 2020, fingerhut 2022 combines predictive losses both nuissance functions 
 
+% Sample splitting: more run = more stable resutls especially real world settings possible since variables dont follow a neat distribution leading to heteroenity in the sample splits. especially for flexible models s = 199 \parencite{fuhrEstimatingCausalEffects2024}
+
+
+% Following this approach, candidate learners for the outcome and propensity functions (e.g., regularized linear models, random forests, gradient boosting, and AutoML approaches) are compared, and hyperparameters within each learner are selected via cross-validation on the training folds used in cross-fitting, so that no test information leaks into the nuisance estimation step. \textit{The specific hyperparameter grids and tuning procedure used for each dataset will be detailed once the corresponding experiments are finalized.} 
+
+
+% approaches use Bayesian optimization or other adaptive search strategies to efficiently explore the hyperparameter space \parencite{bergstraAlgorithmsHyperparameterOptimization2012}.
+
+% \subsection{Different Causal Models in Double Machine Learning}
+% Different causal models can be chosen in the DML framework. In cases where the treatment is either binary or continuous and its effect is expected to be constant across all units, PLR can be used to estimate $\theta_0$. Interactive Regression model (IRM) on the other hand, are useful when the treatment is binary and its effect is assumed to vary with covariates.
+
+% \paragraph{Panel Data}
+% Difference-in-Difference (DiD) model have a prominent stance in causal inference literature for panel data. Classically, DiD estimates the Average Treatment Effect on the Treated (ATET) by comparing the pre and post outcome of treatment group. The unknown counterfactual time trend of the treatment group is estimated using a control group that has not received treatment in neither time points. This approach follows the underlying assumption of parallel trends which states that the counterfactual of treated units follow the same mean and linear trend as the control group \parencite{haddadDifferenceinDifferencesTimevaryingContinuous2026}. \textcite{changDoubleDebiasedMachine2020} proposed a DML extension of a semiparametric version of DiD \parencite{abadieSemiparametricDifferenceinDifferencesEstimators2005}. This approach is limited to one pre and post time period and binary treatment variable with observations being either repeated cross-sectional or repeated measures. Importantly at the pre treatment time point all units have received no treatment \parencite{changDoubleDebiasedMachine2020}. Further developments include continuous treatment variable \textcite{zhangContinuousDifferenceindifferencesDouble2025} or time-varying continuous treatment variable with possible non-zero comparison dose and multiple time periods \textcite{haddadDifferenceinDifferencesTimevaryingContinuous2026}. 
+
+% causal madness paper - explores winning methods. 
+% \newline 
+
+% Research Question \ref{rq:four} focuses on panel data and a continuous  treatment variable. Therefore, DML must be adapted to a setting with panel data and continuous treatment variable. 
+% Difference-in-Differences (DiD) is often applied in evaluating causal effects of a treatment in panel data (e.g., policies). Classical DiD framework assumes two time periods (i.e., pre- and post- treatment period). \textcite{callawayDifferenceinDifferencesMultipleTime2020} extended this framework to multi-period settings where treatment can occur at different time points and estimates separate treatment effects for each group and each period after treatment occurred \parencite{callawayDifferenceinDifferencesMultipleTime2020}.
+% This can further be adapted using double machine learning \parencite{doublemlteamPythonPanelData}.
+% \textcite{zhangContinuousDifferenceindifferencesDouble2025} formulated an extension of DiD to continuous treatment effects but alternatively a dichotomization of the treatment variable can be made to reduce complexity.
+
+\subsection{Study Design: Methodological Evaluation}
+ % Overview of the study design of the methodological evaluation.
+% Not a float (\captionof), so apa7/endfloat does not move it to the end.
+
+\paragraph{Overview}
+A simulation dataset is used to study the impact of hyperparameter tuning approaches and causal model choice on a known ATE. Table \ref{tab:study_settings} provides an overview of the study settings. Two different causal models IRM and PLR are tested using different ML models for estimating the nuisance functions with $K=5$ as CV to prevent overfitting. This study follows a similar approach to \textcite{bachHyperparameterTuningCausal2024} while differing in a few key aspects. Firstly, since XGBoost had lower performance this study focuses more on other hyperparameter tuning approaches also suggested by \textcite{bachHyperparameterTuningCausal2024}. Secondly, short-stacking, a technique mentioned by \textcite{bachHyperparameterTuningCausal2024} and \textcite{ahrensModelAveragingDouble2025} is tested. 
+
+
+\begin{center}
+
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Overview of the Study Settings of the Methodological Evaluation}
+\label{tab:study_settings}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Setting} & \textbf{Specification} \\
+\midrule
+Dataset &
+Simulation Dataset with known truth. ACIC 2019 high- and low-dimensional setting. See chapter \ref{data}.\\
+
+Causal Models & PLR and IRM. \\
+
+Outcome  & Continuous. \\
+Treatment & Binary.\\
+
+Cross-fitting & $K = 5$ folds, 1 repetition, DML2; identical sample splits for all learners. \\
+
+
+Target Parameter &  ATE, compared with the known true ATE. \\
+
+Nuisance learners &
+\begin{tabitem}
+  \item Lasso (penalty by internal 5-fold CV)
+  \item XGBoost tuned by random search
+  \item XGBoost tuned by Bayesian optimisation (TPE)
+  \item Short stacking of linear model, lasso and XGBoost (Bayesian)
+\end{tabitem} \\
+
+Hyperparameter tuning &
+XGBoost
+\begin{tabitem}[before={}, after={}]
+  \item Optuna, 50 trials, 5-fold CV on 5 random datasets per DGP
+  \item Outcome models by MSE, propensity model by log-loss
+\end{tabitem}
+Lasso
+\begin{tabitem}[before={}]
+  \item Internal 5-fold CV per dataset, within each cross-fitting training sample
+\end{tabitem} \\
+Evaluation metrics &
+Bias, RMSE, coverage of the 95\% confidence interval, out-of-sample nuisance losses, runtime \\
+Number of estimations & 967 datasets $\times$ 2 models $\times$ 4 learners $= 7{,}736$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{ML Models for estimating Nuisance Functions}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Machine Learning Models for the Nuisance Functions and Python Packages}
+\label{tab:ml_models}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.1cm}}
+\toprule
+\textbf{Learner} & \textbf{Outcome models ($\hat\ell_0$, $\hat g_0$)} & \textbf{Propensity model ($\hat m_0$)} & \textbf{Package} \\
+\midrule
+Linear\textsuperscript{a} & \texttt{LinearRegression} & \texttt{LogisticRegression} (unpenalised) & scikit-learn \\
+Lasso & \texttt{LassoCV} & \texttt{LogisticRegressionCV} (L1 penalty) & scikit-learn \\
+XGBoost, random search & \texttt{XGBRegressor} & \texttt{XGBClassifier} & xgboost, Optuna (\texttt{RandomSampler}) \\
+XGBoost, Bayesian & \texttt{XGBRegressor} & \texttt{XGBClassifier} & xgboost, Optuna (\texttt{TPESampler}) \\
+Short stacking \parencite{ahrensModelAveragingDouble2025} & \multicolumn{2}{>{\raggedright\arraybackslash}p{7.2cm}}{Linear, lasso and XGBoost (Bayesian), combined with non-negative weights that sum to one (\texttt{minimize}, SLSQP)} & SciPy (own implementation) \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\textit{Note.} Linear models and lasso were fitted on standardised covariates (\texttt{StandardScaler}). Causal models were estimated with DoubleML. Versions: scikit-learn 1.8.0, xgboost 3.2.0, Optuna 5.0.0, SciPy 1.15.3, DoubleML 0.11.4.
+\textsuperscript{a}Used only as a base learner in short stacking.
+\end{minipage}
+\end{minipage}
+\end{center}
+% Lasso will be our baseline model, XBGboost with Bayesian optimazation, stacking (linear, lasso, xbgboost), short-stacking (linear, lasso, xbgboost). 
+
+\paragraph{Hypertuning XGBoost}
+Out of computational considerations, hyperparameter tuning the XBGoost models was done on 5 random datasets per DPG instead of tuning the models for each individual dataset. This allows more extensive tuning time with $50$ trials with $K=5$ CV with the compromise of note tuning per individual dataset. Within each trial the mean squared errors (MSE) or log-loss of each validation fold is averaged. This is repeated for each of the dataset. The resulting averages are then further averaged into an average which lead to the final loss of trial $1$. This process is repeated for all $50$ trials and the hyperparameter settings with the lowest mean loss is then used in the DML framework (see figure \ref{fig:crossfitting}). To further minimize computational burden the propensity score $\hat m(X)$ is only tuned once and shared between causal models. Table \ref{tab:nuisance_tuning} provides an overview of tuning runs for a given simulation setting, i.e. high-dimensional or low-dimensional setting. 
+
+%------------------------------------------
+
+
+\begin{center}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Causal Models, Nuisance Functions and Hyperparameter Tuning Approaches}
+\label{tab:nuisance_tuning}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llllllll}
+\toprule
+ & & & & & \multicolumn{2}{c}{\textbf{XGBoost}} & \textbf{Lasso} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+\textbf{Model} & \textbf{Nuisance} & \textbf{Predicts} & \textbf{Sample} & \textbf{Loss} & \textbf{Random} & \textbf{TPE} & \textbf{Internal CV} \\
+\midrule
+PLR & $\hat\ell_0(X)$ & $Y$ & all units & MSE & 1 tuning run & 1 tuning run & per fold \\
+    & $\hat m_0(X)$ & $D$ & all units & log-loss & 1 tuning run\textsuperscript{a} & 1 tuning run\textsuperscript{a} & per fold \\
+\midrule
+IRM & $\hat g_0(0,X)$ & $Y$ & controls & MSE & 1 tuning run & 1 tuning run & per fold \\
+    & $\hat g_0(1,X)$ & $Y$ & treated & MSE & 1 tuning run & 1 tuning run & per fold \\
+    & $\hat m_0(X)$ & $D$ & all units & log-loss & shared\textsuperscript{a} & shared\textsuperscript{a} & per fold \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\textit{Note.} Number of Optuna tuning runs per DGP. XGBoost: each tuning run has 50 trials with 5-fold CV on five tuning datasets. Lasso: the penalty is selected by 5-fold CV within each cross-fitting training sample. TPE = Bayesian optimisation with tree-structured Parzen estimator. Stacking has no tuning of its own and reuses the Bayesian XGBoost.
+\textsuperscript{a}Tuned once per sampler and shared by PLR and IRM.
+\end{minipage}
+\end{center}
+
+
+
+
+%------------------------------------------
+
+
+
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{XGBoost Hyperparameter Search Space for Random Search and Bayesian Optimisation}
+\label{tab:search_space}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l l l}
+\toprule
+\textbf{Hyperparameter} & \textbf{Type} & \textbf{Range} & \textbf{Scale} \\
+\midrule
+\texttt{n\_estimators} (number of trees) & integer & 10--500 & logarithmic \\
+\texttt{learning\_rate} (shrinkage) & continuous & 0.01--0.3 & logarithmic \\
+\texttt{max\_depth} (maximum tree depth) & integer & 1--6 & linear, steps of 1 \\
+\texttt{min\_child\_weight} (minimum child weight) & continuous & 1--20 & logarithmic \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\textit{Note.} The search space is identical for both approaches and all nuisance functions. Random search samples all 50 trials independently (\texttt{RandomSampler}); Bayesian optimisation samples the first 10 trials at random and the remaining 40 with TPE (\texttt{TPESampler}). All other hyperparameters are left at the xgboost defaults.
+\end{minipage}
+\end{minipage}
+\end{center}
+
+
+
+%------------------------------------------
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    fold/.style={draw=black!60, minimum width=1.05cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    train/.style={fold, fill=black!12},
+    test/.style={fold, fill=blue!30},
+    cvfold/.style={draw=black!60, minimum width=0.8cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    cvtrain/.style={cvfold, fill=black!12},
+    cvval/.style={cvfold, fill=green!30},
+    data/.style={draw=black!60, rounded corners=1pt, fill=yellow!20, minimum width=1.5cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    res/.style={draw=black!60, fill=blue!30, minimum width=1.75cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    box/.style={draw=black!70, rounded corners, font=\scriptsize, align=center, inner sep=5pt},
+    lab/.style={font=\scriptsize, anchor=east},
+    steptitle/.style={font=\footnotesize\bfseries, anchor=west},
+    >={Stealth[length=2mm]}
+]
+% ---------------- Step 0: hyperparameter tuning on 5 random datasets per DGP ----------------
+\node[steptitle] at (-0.8, 0.75) {Step 0: Hyperparameter tuning on 5 random datasets per DGP};
+% the five tuning datasets
+\foreach \k in {1,...,5} {
+    \node[data] (d\k) at (0, -\k*0.7) {Dataset \k};
+}
+\draw[decorate, decoration={brace, amplitude=5pt}, black!70]
+    ([xshift=3pt]d1.north east) -- ([xshift=3pt]d5.south east)
+    node[midway, right=6pt] (dbrace) {};
+% 5-fold CV grid
+\foreach \j in {1,...,5} {
+    \node[font=\scriptsize] at (3.0+\j*0.9, -0.05) {Fold \j};
+}
+\foreach \k in {1,...,5} {
+    \node[lab] (s\k) at (3.4, -\k*0.7) {Split \k};
+    \foreach \j in {1,...,5} {
+        \ifnum\j=\k
+            \node[cvval]   (c\k\j) at (3.0+\j*0.9, -\k*0.7) {val.};
+        \else
+            \node[cvtrain] (c\k\j) at (3.0+\j*0.9, -\k*0.7) {train};
+        \fi
+    }
+}
+% trial loop around the CV grid
+\node[draw=black!50, dashed, rounded corners, inner sep=4pt, fit=(s1)(s5)(c11)(c55)] (cvbox) {};
+\node[font=\scriptsize, below=1pt of cvbox]
+    {5-fold CV on each dataset, 50 Optuna trials per nuisance};
+\draw[->, black!70] (dbrace.center) -- (cvbox.west);
+% aggregate over the five datasets and select
+\node[box] (loss) at (9.75, -2.1) {mean CV loss of\\each trial over\\the 5 datasets};
+\node[box, fill=green!15] (lambda) at (12.75, -2.1) {best $\lambda^{\ast}$ per DGP\\(lowest mean loss)};
+\draw[->, black!70] (cvbox.east) -- (loss.west);
+\draw[->, black!70] (loss.east) -- (lambda.west);
+
+% ---------------- Steps 1 and 2: repeated for every dataset ----------------
+\begin{scope}[yshift=-7.0cm]
+% Step 1: nuisance learners
+\node[steptitle] at (-0.8, 0.5) {Step 1: Nuisance learners (cross-fitting with fixed $\lambda^{\ast}$)};
+\foreach \j in {1,...,5} {
+    \node[font=\scriptsize] at (0.65+\j*1.1, -0.15) {Fold \j};
+}
+\foreach \k in {1,...,5} {
+    \node[lab] at (0.95, -\k*0.7) {Iteration \k};
+    \foreach \j in {1,...,5} {
+        \ifnum\j=\k
+            \node[test]  (f\k\j) at (0.65+\j*1.1, -\k*0.7) {predict};
+        \else
+            \node[train] (f\k\j) at (0.65+\j*1.1, -\k*0.7) {train};
+        \fi
+    }
+}
+% out-of-fold residuals, one block per fold
+\node[font=\scriptsize] at (8.4, -0.15) {out-of-fold residuals};
+\foreach \k in {1,...,5} {
+    \node[res] (r\k) at (8.4, -\k*0.7) {$\tilde Y_i, \tilde D_i$, $i \in I_\k$};
+    \draw[->, black!70] (f\k5.east) -- (r\k.west);
+}
+% Step 2: pool and estimate (DML2)
+\node[steptitle] (step2) at (10.5, 0.5) {Step 2: Estimation};
+\draw[decorate, decoration={brace, amplitude=5pt}, black!70]
+    ([xshift=3pt]r1.north east) -- ([xshift=3pt]r5.south east)
+    node[midway, right=7pt] (pool) {};
+\node[box, fill=orange!25, right=0.8cm of pool.center, anchor=west] (theta)
+      {pooled estimate\\[2pt]
+       $\hat\theta = \dfrac{\sum_{i=1}^{n} \tilde D_i \tilde Y_i}{\sum_{i=1}^{n} \tilde D_i^2}$};
+\draw[->, thick, black!70] (pool.center) -- (theta.west);
+% loop over the estimation datasets
+\draw[black!50, dashed, rounded corners] (-1.0, 1.0) rectangle (14.2, -4.1);
+\node[font=\scriptsize, fill=white, anchor=east] at (13.9, 1.0)
+    {repeated for each of the 100 datasets per DGP};
+\coordinate (s1in) at (3.95, 0.8);
+\end{scope}
+% lambda* from step 0 is only passed on to the estimation datasets
+\draw[->, thick, black!70] (lambda.south) -- (12.75, -5.3) -- (3.95, -5.3)
+    node[midway, above=1pt, font=\scriptsize] {$\lambda^{\ast}$ fixed, no further tuning}
+    -- (s1in);
+
+% ---------------- legend ----------------
+\node[cvval, minimum width=0.5cm] (lv) at (0.2, -11.7) {};
+\node[font=\scriptsize, right=3pt of lv] {validate $\lambda$};
+\node[train, minimum width=0.5cm] (lt) at (3.0, -11.7) {};
+\node[font=\scriptsize, right=3pt of lt] {fit nuisance learner};
+\node[test, minimum width=0.5cm] (lp) at (6.6, -11.7) {};
+\node[font=\scriptsize, right=3pt of lp] {predict $\hat\ell(X_i), \hat m(X_i)$ and residualise};
+\end{tikzpicture}%
+}
+\caption{Hyperparameter tuning, nuisance estimation and estimation of $\theta$ in
+the PLR. Step 0: for each DGP, the hyperparameters $\lambda$ of each XGBoost
+nuisance learner are tuned on five randomly drawn datasets by 5-fold
+cross-validation over 50 Optuna trials. The configuration with the lowest mean
+cross-validation loss over the five datasets, $\lambda^{\ast}$, is selected. It is
+then held fixed, without further tuning, for the estimation in the 100 datasets
+of the same DGP. Step 1: in each of the 100 datasets, the
+nuisance functions are fitted on four folds and used to predict and residualise
+the held-out fold. Step 2: the out-of-fold residuals of all folds are pooled to
+estimate $\theta$ (DML2).}
+\label{fig:crossfitting}
+\end{figure}
+
+
+%------------------------------------------
+
+
+
+
+
+
+
+\subsection{Study Design: Applied Case Study}

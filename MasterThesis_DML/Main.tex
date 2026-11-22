@@ -48,6 +48,14 @@
 \usetikzlibrary{positioning}
 \setcounter{secnumdepth}{5}
 \restylefloat{figure}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{enumitem}
+\newlist{tabitem}{itemize}{1}
+\setlist[tabitem]{label=\textbullet, nosep, leftmargin=*,
+                  before=\vspace{-0.6\baselineskip}, after=\vspace{-\baselineskip}}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+
 \floatstyle{plaintop} 
 \restylefloat{table}
 \usepackage{csquotes}
@@ -174,7 +182,7 @@
 \clearpage
 
 \listoffigures
-%\listoftables
+\listoftables
 \clearpage
 \hypersetup{linkcolor=blue}
 

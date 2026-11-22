@@ -1146,6 +1146,24 @@
   file = {/Users/oliverzingg/Zotero/storage/MNF6KS7L/causal-inference-in-mass-media-marketing-a-deep-dive-into-campaign-effectiveness-b594735c0b9b.html}
 }
 
+@article{machlanskiChallengesHyperparameterTuning2026,
+  title = {The {{Challenges}} of {{Hyperparameter Tuning}} for {{Accurate Causal Effect Estimation}}},
+  author = {Machlanski, Damian and Samothrakis, Spyridon and Clarke, Paul},
+  date = {2026-11},
+  journaltitle = {Machine Learning},
+  shortjournal = {Mach Learn},
+  volume = {115},
+  number = {11},
+  pages = {249},
+  issn = {0885-6125, 1573-0565},
+  doi = {10.1007/s10994-026-07140-9},
+  url = {https://link.springer.com/article/10.1007/s10994-026-07140-9},
+  urldate = {2026-11-20},
+  abstract = {ML is playing an increasingly crucial role in estimating causal effects of treatments on outcomes from observational data. Many ML methods (‘causal estimators’) have been proposed for this task. All of these methods, as with any ML approach, require extensive hyperparameter tuning. For non-causal predictive tasks, there is a consensus on the choice of tuning metrics (e.g. mean squared error), making it simple to compare models. However, for causal inference tasks, such a consensus is yet to be reached, making a any comparison of causal models difficult. On top of that, there is no ideal metric on which to tune causal estimators, so one must rely on proxies. Furthermore, the fact that model selection in causal inference involves multiple components (causal estimator, ML regressor, hyperparameters, metric), complicates the issue even further. In order to evaluate the importance of each component, we perform an extensive empirical study on their combination. Our experimental setup involves many commonly used causal estimators, regressors (‘base learners’ henceforth) and metrics applied to four well-known causal inference benchmark datasets. Our results show that hyperparameter tuning increased the probability of reaching state-of-the-art performance in average (65\%→81\%) and individualised (50\%→57\%) effect estimation with only commonly used estimators. We also show that the performance of standard metrics can be inconsistent across different scenarios. Our findings highlight the need for further research to establish whether metrics uniformly capable of state-ofthe-art performance in causal model evaluation can be found.},
+  langid = {english},
+  file = {/Users/oliverzingg/Zotero/storage/FS58SZL7/Machlanski et al. - 2026 - The Challenges of Hyperparameter Tuning for Accurate Causal Effect Estimation.pdf}
+}
+
 @article{marshallHowLeadingOrganizations2015,
   title = {How Leading Organizations Use Big Data and Analytics to Innovate},
   author = {Marshall, Anthony and Mueck, Stefan and Shockley, Rebecca},
@@ -1357,6 +1375,14 @@
   abstract = {The random forest (RF) algorithm has several hyperparameters that have to be set by the user, for example, the number of observations drawn randomly for each tree and whether they are drawn with or without replacement, the number of variables drawn randomly for each split, the splitting rule, the minimum number of samples that a node must contain, and the number of trees. In this paper, we first provide a literature review on the parameters' influence on the prediction performance and on variable importance measures. It is well known that in most cases RF works reasonably well with the default values of the hyperparameters specified in software packages. Nevertheless, tuning the hyperparameters can improve the performance of RF. In the second part of this paper, after a presenting brief overview of tuning strategies, we demonstrate the application of one of the most established tuning strategies, model‐based optimization (MBO). To make it easier to use, we provide the               tuneRanger               R package that tunes RF with MBO automatically. In a benchmark study on several datasets, we compare the prediction performance and runtime of               tuneRanger               with other tuning implementations in R and RF with default hyperparameters.                                         This article is categorized under:                                                   Algorithmic Development {$>$} Biological Data Mining                                                     Algorithmic Development {$>$} Statistics                                                     Algorithmic Development {$>$} Hierarchies and Trees                                                     Technologies {$>$} Machine Learning},
   langid = {english},
   file = {/Users/oliverzingg/Zotero/storage/7C4ZNP6R/Probst et al. - 2019 - Hyperparameters and tuning strategies for random forest.pdf}
+}
+
+@article{probstTunabilityImportanceHyperparameters,
+  title = {Tunability: {{Importance}} of {{Hyperparameters}} of {{Machine Learning Algorithms}}},
+  author = {Probst, Philipp and Boulesteix, Anne-Laure and Bischl, Bernd},
+  abstract = {Modern supervised machine learning algorithms involve hyperparameters that have to be set before running them. Options for setting hyperparameters are default values from the software package, manual configuration by the user or configuring them for optimal predictive performance by a tuning procedure. The goal of this paper is two-fold. Firstly, we formalize the problem of tuning from a statistical point of view, define data-based defaults and suggest general measures quantifying the tunability of hyperparameters of algorithms. Secondly, we conduct a large-scale benchmarking study based on 38 datasets from the OpenML platform and six common machine learning algorithms. We apply our measures to assess the tunability of their parameters. Our results yield default values for hyperparameters and enable users to decide whether it is worth conducting a possibly time consuming tuning strategy, to focus on the most important hyperparameters and to choose adequate hyperparameter spaces for tuning.},
+  langid = {english},
+  file = {/Users/oliverzingg/Zotero/storage/HIN44ILR/Probst et al. - Tunability Importance of Hyperparameters of Machine Learning Algorithms.pdf}
 }
 
 @article{robertsCrossvalidationStrategiesData2017,
