@@ -1,0 +1,50 @@
+% tab:study_settings, input in Body/Methodology.tex
+\begin{center}
+\begin{minipage}{\linewidth}
+
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Overview of the Study Settings of the Methodological Evaluation}
+\label{tab:study_settings}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Setting} & \textbf{Specification} \\
+\midrule
+Dataset &
+Simulation Dataset with known truth. ACIC 2019 high- and low-dimensional setting. See chapter \ref{data}.\\
+
+Causal Models & PLR and IRM. \\
+
+Outcome  & Continuous. \\
+Treatment & Binary.\\
+
+Cross-fitting & $K = 5$ folds, 1 repetition, DML2; identical sample splits for all learners. \\
+
+
+Target Parameter &  ATE, compared with the known true ATE. \\
+
+Nuisance learners &
+\begin{tabitem}
+  \item Lasso (penalty by internal 5-fold CV)
+  \item XGBoost tuned by random search
+  \item XGBoost tuned by Bayesian optimisation (TPE)
+  \item Short stacking of linear model, lasso and XGBoost (Bayesian)
+\end{tabitem} \\
+
+Hyperparameter tuning &
+XGBoost
+\begin{tabitem}[before={}, after={}]
+  \item Optuna, 50 trials, 5-fold CV on 5 random datasets per DGP
+  \item Outcome models by MSE, propensity model by log-loss
+\end{tabitem}
+Lasso
+\begin{tabitem}[before={}]
+  \item Internal 5-fold CV per dataset, within each cross-fitting training sample
+\end{tabitem} \\
+Evaluation metrics &
+Bias, RMSE, coverage of the 95\% confidence interval, out-of-sample nuisance losses, runtime \\
+Number of estimations & 967 datasets $\times$ 2 models $\times$ 4 learners $= 7{,}736$ \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}

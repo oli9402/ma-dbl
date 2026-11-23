@@ -1,0 +1,112 @@
+% fig:crossfitting, input in Body/Methodology.tex
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    fold/.style={draw=black!60, minimum width=1.05cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    train/.style={fold, fill=black!12},
+    test/.style={fold, fill=blue!30},
+    cvfold/.style={draw=black!60, minimum width=0.8cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    cvtrain/.style={cvfold, fill=black!12},
+    cvval/.style={cvfold, fill=green!30},
+    data/.style={draw=black!60, rounded corners=1pt, fill=yellow!20, minimum width=1.5cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    res/.style={draw=black!60, fill=blue!30, minimum width=1.75cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
+    box/.style={draw=black!70, rounded corners, font=\scriptsize, align=center, inner sep=5pt},
+    lab/.style={font=\scriptsize, anchor=east},
+    steptitle/.style={font=\footnotesize\bfseries, anchor=west},
+    >={Stealth[length=2mm]}
+]
+% ---------------- Step 0: hyperparameter tuning on 5 random datasets per DGP ----------------
+\node[steptitle] at (-0.8, 0.75) {Step 0: Hyperparameter tuning on 5 random datasets per DGP};
+% the five tuning datasets
+\foreach \k in {1,...,5} {
+    \node[data] (d\k) at (0, -\k*0.7) {Dataset \k};
+}
+\draw[decorate, decoration={brace, amplitude=5pt}, black!70]
+    ([xshift=3pt]d1.north east) -- ([xshift=3pt]d5.south east)
+    node[midway, right=6pt] (dbrace) {};
+% 5-fold CV grid
+\foreach \j in {1,...,5} {
+    \node[font=\scriptsize] at (3.0+\j*0.9, -0.05) {Fold \j};
+}
+\foreach \k in {1,...,5} {
+    \node[lab] (s\k) at (3.4, -\k*0.7) {Split \k};
+    \foreach \j in {1,...,5} {
+        \ifnum\j=\k
+            \node[cvval]   (c\k\j) at (3.0+\j*0.9, -\k*0.7) {val.};
+        \else
+            \node[cvtrain] (c\k\j) at (3.0+\j*0.9, -\k*0.7) {train};
+        \fi
+    }
+}
+% trial loop around the CV grid
+\node[draw=black!50, dashed, rounded corners, inner sep=4pt, fit=(s1)(s5)(c11)(c55)] (cvbox) {};
+\node[font=\scriptsize, below=1pt of cvbox]
+    {5-fold CV on each dataset, 50 Optuna trials per nuisance};
+\draw[->, black!70] (dbrace.center) -- (cvbox.west);
+% aggregate over the five datasets and select
+\node[box] (loss) at (9.75, -2.1) {mean CV loss of\\each trial over\\the 5 datasets};
+\node[box, fill=green!15] (lambda) at (12.75, -2.1) {best $\lambda^{\ast}$ per DGP\\(lowest mean loss)};
+\draw[->, black!70] (cvbox.east) -- (loss.west);
+\draw[->, black!70] (loss.east) -- (lambda.west);
+
+% ---------------- Steps 1 and 2: repeated for every dataset ----------------
+\begin{scope}[yshift=-7.0cm]
+% Step 1: nuisance learners
+\node[steptitle] at (-0.8, 0.5) {Step 1: Nuisance learners (cross-fitting with fixed $\lambda^{\ast}$)};
+\foreach \j in {1,...,5} {
+    \node[font=\scriptsize] at (0.65+\j*1.1, -0.15) {Fold \j};
+}
+\foreach \k in {1,...,5} {
+    \node[lab] at (0.95, -\k*0.7) {Iteration \k};
+    \foreach \j in {1,...,5} {
+        \ifnum\j=\k
+            \node[test]  (f\k\j) at (0.65+\j*1.1, -\k*0.7) {predict};
+        \else
+            \node[train] (f\k\j) at (0.65+\j*1.1, -\k*0.7) {train};
+        \fi
+    }
+}
+% out-of-fold residuals, one block per fold
+\node[font=\scriptsize] at (8.4, -0.15) {out-of-fold residuals};
+\foreach \k in {1,...,5} {
+    \node[res] (r\k) at (8.4, -\k*0.7) {$\tilde Y_i, \tilde D_i$, $i \in I_\k$};
+    \draw[->, black!70] (f\k5.east) -- (r\k.west);
+}
+% Step 2: pool and estimate (DML2)
+\node[steptitle] (step2) at (10.5, 0.5) {Step 2: Estimation};
+\draw[decorate, decoration={brace, amplitude=5pt}, black!70]
+    ([xshift=3pt]r1.north east) -- ([xshift=3pt]r5.south east)
+    node[midway, right=7pt] (pool) {};
+\node[box, fill=orange!25, right=0.8cm of pool.center, anchor=west] (theta)
+      {pooled estimate\\[2pt]
+       $\hat\theta = \dfrac{\sum_{i=1}^{n} \tilde D_i \tilde Y_i}{\sum_{i=1}^{n} \tilde D_i^2}$};
+\draw[->, thick, black!70] (pool.center) -- (theta.west);
+% loop over the estimation datasets
+\draw[black!50, dashed, rounded corners] (-1.0, 1.0) rectangle (14.2, -4.1);
+\node[font=\scriptsize, fill=white, anchor=east] at (13.9, 1.0)
+    {repeated for each of the 100 datasets per DGP};
+\coordinate (s1in) at (3.95, 0.8);
+\end{scope}
+% lambda* from step 0 is only passed on to the estimation datasets
+\draw[->, thick, black!70] (lambda.south) -- (12.75, -5.3) -- (3.95, -5.3)
+    node[midway, above=1pt, font=\scriptsize] {$\lambda^{\ast}$ fixed, no further tuning}
+    -- (s1in);
+
+% ---------------- legend ----------------
+\node[cvval, minimum width=0.5cm] (lv) at (0.2, -11.7) {};
+\node[font=\scriptsize, right=3pt of lv] {validate $\lambda$};
+\node[train, minimum width=0.5cm] (lt) at (3.0, -11.7) {};
+\node[font=\scriptsize, right=3pt of lt] {fit nuisance learner};
+\node[test, minimum width=0.5cm] (lp) at (6.6, -11.7) {};
+\node[font=\scriptsize, right=3pt of lp] {predict $\hat\ell(X_i), \hat m(X_i)$ and residualise};
+\end{tikzpicture}%
+}
+\caption{Hyperparameter tuning and DML estimation in the PLR. Step 0: per DGP, XGBoost
+hyperparameters $\lambda$ are tuned on five random datasets (5-fold CV, 50 Optuna
+trials); the configuration with the lowest mean loss, $\lambda^{\ast}$, is fixed for
+all 100 datasets. Step 1: in each dataset, nuisance functions are fitted on four
+folds and predict the held-out fold. Step 2: the pooled out-of-fold residuals
+estimate $\theta$ (DML2).}
+\label{fig:crossfitting}
+\end{figure}

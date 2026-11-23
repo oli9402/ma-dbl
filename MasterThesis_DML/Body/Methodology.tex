@@ -244,122 +244,28 @@ Cross-fitting is a classical approach to minimize overfitting in highly flexible
 % \textcite{zhangContinuousDifferenceindifferencesDouble2025} formulated an extension of DiD to continuous treatment effects but alternatively a dichotomization of the treatment variable can be made to reduce complexity.
 
 \subsection{Study Design: Methodological Evaluation}
- % Overview of the study design of the methodological evaluation.
-% Not a float (\captionof), so apa7/endfloat does not move it to the end.
 
 \paragraph{Overview}
 A simulation dataset is used to study the impact of hyperparameter tuning approaches and causal model choice on a known ATE. Table \ref{tab:study_settings} provides an overview of the study settings. Two different causal models IRM and PLR are tested using different ML models for estimating the nuisance functions with $K=5$ as CV to prevent overfitting. This study follows a similar approach to \textcite{bachHyperparameterTuningCausal2024} while differing in a few key aspects. Firstly, since XGBoost had lower performance this study focuses more on other hyperparameter tuning approaches also suggested by \textcite{bachHyperparameterTuningCausal2024}. Secondly, short-stacking, a technique mentioned by \textcite{bachHyperparameterTuningCausal2024} and \textcite{ahrensModelAveragingDouble2025} is tested. 
 
 
-\begin{center}
-
-\renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}{Overview of the Study Settings of the Methodological Evaluation}
-\label{tab:study_settings}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Setting} & \textbf{Specification} \\
-\midrule
-Dataset &
-Simulation Dataset with known truth. ACIC 2019 high- and low-dimensional setting. See chapter \ref{data}.\\
-
-Causal Models & PLR and IRM. \\
-
-Outcome  & Continuous. \\
-Treatment & Binary.\\
-
-Cross-fitting & $K = 5$ folds, 1 repetition, DML2; identical sample splits for all learners. \\
-
-
-Target Parameter &  ATE, compared with the known true ATE. \\
-
-Nuisance learners &
-\begin{tabitem}
-  \item Lasso (penalty by internal 5-fold CV)
-  \item XGBoost tuned by random search
-  \item XGBoost tuned by Bayesian optimisation (TPE)
-  \item Short stacking of linear model, lasso and XGBoost (Bayesian)
-\end{tabitem} \\
-
-Hyperparameter tuning &
-XGBoost
-\begin{tabitem}[before={}, after={}]
-  \item Optuna, 50 trials, 5-fold CV on 5 random datasets per DGP
-  \item Outcome models by MSE, propensity model by log-loss
-\end{tabitem}
-Lasso
-\begin{tabitem}[before={}]
-  \item Internal 5-fold CV per dataset, within each cross-fitting training sample
-\end{tabitem} \\
-Evaluation metrics &
-Bias, RMSE, coverage of the 95\% confidence interval, out-of-sample nuisance losses, runtime \\
-Number of estimations & 967 datasets $\times$ 2 models $\times$ 4 learners $= 7{,}736$ \\
-\bottomrule
-\end{tabularx}
-\end{center}
+\input{tables/study_settings}
 
 \paragraph{ML Models for estimating Nuisance Functions}
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}{Machine Learning Models for the Nuisance Functions and Python Packages}
-\label{tab:ml_models}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.1cm}}
-\toprule
-\textbf{Learner} & \textbf{Outcome models ($\hat\ell_0$, $\hat g_0$)} & \textbf{Propensity model ($\hat m_0$)} & \textbf{Package} \\
-\midrule
-Linear\textsuperscript{a} & \texttt{LinearRegression} & \texttt{LogisticRegression} (unpenalised) & scikit-learn \\
-Lasso & \texttt{LassoCV} & \texttt{LogisticRegressionCV} (L1 penalty) & scikit-learn \\
-XGBoost, random search & \texttt{XGBRegressor} & \texttt{XGBClassifier} & xgboost, Optuna (\texttt{RandomSampler}) \\
-XGBoost, Bayesian & \texttt{XGBRegressor} & \texttt{XGBClassifier} & xgboost, Optuna (\texttt{TPESampler}) \\
-Short stacking \parencite{ahrensModelAveragingDouble2025} & \multicolumn{2}{>{\raggedright\arraybackslash}p{7.2cm}}{Linear, lasso and XGBoost (Bayesian), combined with non-negative weights that sum to one (\texttt{minimize}, SLSQP)} & SciPy (own implementation) \\
-\bottomrule
-\end{tabularx}
-
-\vspace{3pt}
-\begin{minipage}{\linewidth}
-\textit{Note.} Linear models and lasso were fitted on standardised covariates (\texttt{StandardScaler}). Causal models were estimated with DoubleML. Versions: scikit-learn 1.8.0, xgboost 3.2.0, Optuna 5.0.0, SciPy 1.15.3, DoubleML 0.11.4.
-\textsuperscript{a}Used only as a base learner in short stacking.
-\end{minipage}
-\end{minipage}
-\end{center}
+Table \ref{tab:ml_models} gives an overview which ML models are compared in this simulation study. 
+\input{tables/ml_models}
 % Lasso will be our baseline model, XBGboost with Bayesian optimazation, stacking (linear, lasso, xbgboost), short-stacking (linear, lasso, xbgboost). 
 
 \paragraph{Hypertuning XGBoost}
-Out of computational considerations, hyperparameter tuning the XBGoost models was done on 5 random datasets per DPG instead of tuning the models for each individual dataset. This allows more extensive tuning time with $50$ trials with $K=5$ CV with the compromise of note tuning per individual dataset. Within each trial the mean squared errors (MSE) or log-loss of each validation fold is averaged. This is repeated for each of the dataset. The resulting averages are then further averaged into an average which lead to the final loss of trial $1$. This process is repeated for all $50$ trials and the hyperparameter settings with the lowest mean loss is then used in the DML framework (see figure \ref{fig:crossfitting}). To further minimize computational burden the propensity score $\hat m(X)$ is only tuned once and shared between causal models. Table \ref{tab:nuisance_tuning} provides an overview of tuning runs for a given simulation setting, i.e. high-dimensional or low-dimensional setting. 
+Out of computational considerations, hyperparameter tuning the XBGoost models was done on 5 random datasets per DPG instead of tuning the models for each individual dataset. This allows more extensive tuning time with $50$ trials with $K=5$ CV with the compromise of note tuning per individual dataset. Within each trial the mean squared errors (MSE) or log-loss of each validation fold is averaged. This is repeated for each of the dataset. The resulting averages are then further averaged into an average which lead to the final loss of trial $1$. This process is repeated for all $50$ trials and the hyperparameter settings with the lowest mean loss is then used in the DML framework (see figure \ref{fig:crossfitting}). To further minimize computational burden the propensity score $\hat m(X)$ is only tuned once and shared between causal models. Table \ref{tab:nuisance_tuning} provides an overview of tuning runs for a given simulation setting, i.e. high-dimensional or low-dimensional setting. Table \ref{tab:search_space} gives an overiew of hyperparameter sampling distribution used. 
 
 %------------------------------------------
 
+\input{figures/crossfitting}
 
-\begin{center}
-\renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}{Causal Models, Nuisance Functions and Hyperparameter Tuning Approaches}
-\label{tab:nuisance_tuning}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{llllllll}
-\toprule
- & & & & & \multicolumn{2}{c}{\textbf{XGBoost}} & \textbf{Lasso} \\
-\cmidrule(lr){6-7}\cmidrule(lr){8-8}
-\textbf{Model} & \textbf{Nuisance} & \textbf{Predicts} & \textbf{Sample} & \textbf{Loss} & \textbf{Random} & \textbf{TPE} & \textbf{Internal CV} \\
-\midrule
-PLR & $\hat\ell_0(X)$ & $Y$ & all units & MSE & 1 tuning run & 1 tuning run & per fold \\
-    & $\hat m_0(X)$ & $D$ & all units & log-loss & 1 tuning run\textsuperscript{a} & 1 tuning run\textsuperscript{a} & per fold \\
-\midrule
-IRM & $\hat g_0(0,X)$ & $Y$ & controls & MSE & 1 tuning run & 1 tuning run & per fold \\
-    & $\hat g_0(1,X)$ & $Y$ & treated & MSE & 1 tuning run & 1 tuning run & per fold \\
-    & $\hat m_0(X)$ & $D$ & all units & log-loss & shared\textsuperscript{a} & shared\textsuperscript{a} & per fold \\
-\bottomrule
-\end{tabular}
 
-\vspace{3pt}
-\begin{minipage}{\linewidth}
-\textit{Note.} Number of Optuna tuning runs per DGP. XGBoost: each tuning run has 50 trials with 5-fold CV on five tuning datasets. Lasso: the penalty is selected by 5-fold CV within each cross-fitting training sample. TPE = Bayesian optimisation with tree-structured Parzen estimator. Stacking has no tuning of its own and reuses the Bayesian XGBoost.
-\textsuperscript{a}Tuned once per sampler and shared by PLR and IRM.
-\end{minipage}
-\end{center}
+\input{tables/nuisance_tuning}
 
 
 
@@ -367,151 +273,41 @@ IRM & $\hat g_0(0,X)$ & $Y$ & controls & MSE & 1 tuning run & 1 tuning run & per
 %------------------------------------------
 
 
+\input{tables/search_space}
 
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}{XGBoost Hyperparameter Search Space for Random Search and Bayesian Optimisation}
-\label{tab:search_space}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l l l}
-\toprule
-\textbf{Hyperparameter} & \textbf{Type} & \textbf{Range} & \textbf{Scale} \\
-\midrule
-\texttt{n\_estimators} (number of trees) & integer & 10--500 & logarithmic \\
-\texttt{learning\_rate} (shrinkage) & continuous & 0.01--0.3 & logarithmic \\
-\texttt{max\_depth} (maximum tree depth) & integer & 1--6 & linear, steps of 1 \\
-\texttt{min\_child\_weight} (minimum child weight) & continuous & 1--20 & logarithmic \\
-\bottomrule
-\end{tabularx}
 
-\vspace{3pt}
-\begin{minipage}{\linewidth}
-\textit{Note.} The search space is identical for both approaches and all nuisance functions. Random search samples all 50 trials independently (\texttt{RandomSampler}); Bayesian optimisation samples the first 10 trials at random and the remaining 40 with TPE (\texttt{TPESampler}). All other hyperparameters are left at the xgboost defaults.
-\end{minipage}
-\end{minipage}
-\end{center}
+\paragraph{Bayesian Optimisation}
+Bayesian optimisation (BO) is a model-based approach to hyperparameter tuning. In
+contrast to random search, which evaluates independently drawn configurations, BO uses
+the results of past trials to build a surrogate model of the response function that maps
+hyperparameter values to a performance measure
+\parencite{franceschiHyperparameterOptimizationMachine2025}. The next configuration is
+chosen by an acquisition function, which balances two goals: exploration, i.e.\ sampling
+in regions where the surrogate is uncertain, and exploitation, i.e.\ sampling where good
+performance is expected. Implementations differ in how the surrogate is specified, for
+example Gaussian processes, random forests or density estimators. This study uses the
+Tree-structured Parzen Estimator (TPE) \parencite{bergstraAlgorithmsHyperParameterOptimization}.
+Rather than modelling performance as a function of the hyperparameters directly, TPE
+splits past trials into a group of good and a group of poor configurations, estimates a
+density over the hyperparameters for each group, and proposes configurations that are
+likely under the good density and unlikely under the poor one. In this way, TPE
+iteratively refines the distribution from which hyperparameters are sampled \parencite{watanabeTreeStructuredParzenEstimator2026}. As the
+surrogate requires initial observations, BO is commonly started with random trials; here,
+the first 10 of the 50 trials are drawn at random before TPE takes over.
 
 
+
+\paragraph{Procedure}
+
+The general procedure can be described as follows: 
+
+
+\input{figures/acic_flow}
 
 %------------------------------------------
 
-\begin{figure}[htbp]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-    fold/.style={draw=black!60, minimum width=1.05cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
-    train/.style={fold, fill=black!12},
-    test/.style={fold, fill=blue!30},
-    cvfold/.style={draw=black!60, minimum width=0.8cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
-    cvtrain/.style={cvfold, fill=black!12},
-    cvval/.style={cvfold, fill=green!30},
-    data/.style={draw=black!60, rounded corners=1pt, fill=yellow!20, minimum width=1.5cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
-    res/.style={draw=black!60, fill=blue!30, minimum width=1.75cm, minimum height=0.5cm, inner sep=0pt, font=\scriptsize},
-    box/.style={draw=black!70, rounded corners, font=\scriptsize, align=center, inner sep=5pt},
-    lab/.style={font=\scriptsize, anchor=east},
-    steptitle/.style={font=\footnotesize\bfseries, anchor=west},
-    >={Stealth[length=2mm]}
-]
-% ---------------- Step 0: hyperparameter tuning on 5 random datasets per DGP ----------------
-\node[steptitle] at (-0.8, 0.75) {Step 0: Hyperparameter tuning on 5 random datasets per DGP};
-% the five tuning datasets
-\foreach \k in {1,...,5} {
-    \node[data] (d\k) at (0, -\k*0.7) {Dataset \k};
-}
-\draw[decorate, decoration={brace, amplitude=5pt}, black!70]
-    ([xshift=3pt]d1.north east) -- ([xshift=3pt]d5.south east)
-    node[midway, right=6pt] (dbrace) {};
-% 5-fold CV grid
-\foreach \j in {1,...,5} {
-    \node[font=\scriptsize] at (3.0+\j*0.9, -0.05) {Fold \j};
-}
-\foreach \k in {1,...,5} {
-    \node[lab] (s\k) at (3.4, -\k*0.7) {Split \k};
-    \foreach \j in {1,...,5} {
-        \ifnum\j=\k
-            \node[cvval]   (c\k\j) at (3.0+\j*0.9, -\k*0.7) {val.};
-        \else
-            \node[cvtrain] (c\k\j) at (3.0+\j*0.9, -\k*0.7) {train};
-        \fi
-    }
-}
-% trial loop around the CV grid
-\node[draw=black!50, dashed, rounded corners, inner sep=4pt, fit=(s1)(s5)(c11)(c55)] (cvbox) {};
-\node[font=\scriptsize, below=1pt of cvbox]
-    {5-fold CV on each dataset, 50 Optuna trials per nuisance};
-\draw[->, black!70] (dbrace.center) -- (cvbox.west);
-% aggregate over the five datasets and select
-\node[box] (loss) at (9.75, -2.1) {mean CV loss of\\each trial over\\the 5 datasets};
-\node[box, fill=green!15] (lambda) at (12.75, -2.1) {best $\lambda^{\ast}$ per DGP\\(lowest mean loss)};
-\draw[->, black!70] (cvbox.east) -- (loss.west);
-\draw[->, black!70] (loss.east) -- (lambda.west);
 
-% ---------------- Steps 1 and 2: repeated for every dataset ----------------
-\begin{scope}[yshift=-7.0cm]
-% Step 1: nuisance learners
-\node[steptitle] at (-0.8, 0.5) {Step 1: Nuisance learners (cross-fitting with fixed $\lambda^{\ast}$)};
-\foreach \j in {1,...,5} {
-    \node[font=\scriptsize] at (0.65+\j*1.1, -0.15) {Fold \j};
-}
-\foreach \k in {1,...,5} {
-    \node[lab] at (0.95, -\k*0.7) {Iteration \k};
-    \foreach \j in {1,...,5} {
-        \ifnum\j=\k
-            \node[test]  (f\k\j) at (0.65+\j*1.1, -\k*0.7) {predict};
-        \else
-            \node[train] (f\k\j) at (0.65+\j*1.1, -\k*0.7) {train};
-        \fi
-    }
-}
-% out-of-fold residuals, one block per fold
-\node[font=\scriptsize] at (8.4, -0.15) {out-of-fold residuals};
-\foreach \k in {1,...,5} {
-    \node[res] (r\k) at (8.4, -\k*0.7) {$\tilde Y_i, \tilde D_i$, $i \in I_\k$};
-    \draw[->, black!70] (f\k5.east) -- (r\k.west);
-}
-% Step 2: pool and estimate (DML2)
-\node[steptitle] (step2) at (10.5, 0.5) {Step 2: Estimation};
-\draw[decorate, decoration={brace, amplitude=5pt}, black!70]
-    ([xshift=3pt]r1.north east) -- ([xshift=3pt]r5.south east)
-    node[midway, right=7pt] (pool) {};
-\node[box, fill=orange!25, right=0.8cm of pool.center, anchor=west] (theta)
-      {pooled estimate\\[2pt]
-       $\hat\theta = \dfrac{\sum_{i=1}^{n} \tilde D_i \tilde Y_i}{\sum_{i=1}^{n} \tilde D_i^2}$};
-\draw[->, thick, black!70] (pool.center) -- (theta.west);
-% loop over the estimation datasets
-\draw[black!50, dashed, rounded corners] (-1.0, 1.0) rectangle (14.2, -4.1);
-\node[font=\scriptsize, fill=white, anchor=east] at (13.9, 1.0)
-    {repeated for each of the 100 datasets per DGP};
-\coordinate (s1in) at (3.95, 0.8);
-\end{scope}
-% lambda* from step 0 is only passed on to the estimation datasets
-\draw[->, thick, black!70] (lambda.south) -- (12.75, -5.3) -- (3.95, -5.3)
-    node[midway, above=1pt, font=\scriptsize] {$\lambda^{\ast}$ fixed, no further tuning}
-    -- (s1in);
-
-% ---------------- legend ----------------
-\node[cvval, minimum width=0.5cm] (lv) at (0.2, -11.7) {};
-\node[font=\scriptsize, right=3pt of lv] {validate $\lambda$};
-\node[train, minimum width=0.5cm] (lt) at (3.0, -11.7) {};
-\node[font=\scriptsize, right=3pt of lt] {fit nuisance learner};
-\node[test, minimum width=0.5cm] (lp) at (6.6, -11.7) {};
-\node[font=\scriptsize, right=3pt of lp] {predict $\hat\ell(X_i), \hat m(X_i)$ and residualise};
-\end{tikzpicture}%
-}
-\caption{Hyperparameter tuning, nuisance estimation and estimation of $\theta$ in
-the PLR. Step 0: for each DGP, the hyperparameters $\lambda$ of each XGBoost
-nuisance learner are tuned on five randomly drawn datasets by 5-fold
-cross-validation over 50 Optuna trials. The configuration with the lowest mean
-cross-validation loss over the five datasets, $\lambda^{\ast}$, is selected. It is
-then held fixed, without further tuning, for the estimation in the 100 datasets
-of the same DGP. Step 1: in each of the 100 datasets, the
-nuisance functions are fitted on four folds and used to predict and residualise
-the held-out fold. Step 2: the out-of-fold residuals of all folds are pooled to
-estimate $\theta$ (DML2).}
-\label{fig:crossfitting}
-\end{figure}
 
 
 %------------------------------------------
@@ -523,3 +319,6 @@ estimate $\theta$ (DML2).}
 
 
 \subsection{Study Design: Applied Case Study}
+
+\paragraph{Overview}
+In this part, the DML framework is extended to real world data using panel data. More specifically the interest lies in how DML performs with 

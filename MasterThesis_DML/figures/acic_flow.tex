@@ -1,0 +1,72 @@
+% fig:acic_flow, input in Body/Methodology.tex
+\begin{figure}[htbp]
+\centering
+\caption{Simulation pipeline for the ACIC 2019 data}
+\label{fig:acic_flow}
+
+\begin{tikzpicture}[
+    node distance=6mm and 5mm,
+    box/.style={draw=black!70, rounded corners, font={\linespread{1}\tiny}, align=center,
+                minimum height=0.6cm, text width=2.9cm, inner sep=3pt,
+                execute at begin node={\hyphenpenalty=10000}},
+    dec/.style={draw=black!70, fill=black!12, diamond, aspect=2.2, font={\linespread{1}\tiny},
+                align=center, inner sep=1pt},
+    grey/.style={fill=black!12},
+    dark/.style={fill=black!80, text=white, font={\linespread{1}\tiny\bfseries}},
+    >={Stealth[length=2mm]}
+]
+% data
+\node[box, dark] (acic) {ACIC 2019 data};
+\node[box, below left=6mm and 2mm of acic] (high) {High-dimensional\\16 DGPs $\times$ 100 datasets};
+\node[box, below right=6mm and 2mm of acic] (low) {Low-dimensional\\16 DGPs $\times$ 100 datasets};
+\draw[->, black!70] (acic) -- (high);
+\draw[->, black!70] (acic) -- (low);
+
+% causal model
+\node[dec, anchor=north] (cm) at ($(high.south)!0.5!(low.south)+(0,-8mm)$) {Causal model};
+\coordinate (j1) at ($(cm.north)+(0,4mm)$);
+\draw[black!70] (high.south) |- (j1);
+\draw[black!70] (low.south) |- (j1);
+\draw[->, black!70] (j1) -- (cm.north);
+\node[box, below left=6mm and 6mm of cm] (plr) {PLR\\nuisances $\ell_0, m_0$};
+\node[box, below right=6mm and 6mm of cm] (irm) {IRM\\nuisances $g_0, m_0$};
+\draw[->, black!70] (cm) -| (plr);
+\draw[->, black!70] (cm) -| (irm);
+
+% learner
+\node[dec, anchor=north] (learn) at ($(plr.south)!0.5!(irm.south)+(0,-8mm)$) {Learner};
+\coordinate (j2) at ($(learn.north)+(0,4mm)$);
+\draw[black!70] (plr.south) |- (j2);
+\draw[black!70] (irm.south) |- (j2);
+\draw[->, black!70] (j2) -- (learn.north);
+
+\node[box, below=8mm of learn] (xgb) {XGBoost\\(random search / TPE)};
+\node[box, left=6mm of xgb] (lasso) {Lasso};
+\node[box, right=6mm of xgb] (stack) {Short stacking\\(OLS, Lasso, XGBoost)};
+\draw[->, black!70] (learn) -| (lasso);
+\draw[->, black!70] (learn) -- (xgb);
+\draw[->, black!70] (learn) -| (stack);
+
+% tuning
+\node[box, below=6mm of lasso] (lcv) {Internal 5-fold CV\\per fold and dataset};
+\node[box, grey, below=6mm of xgb] (tune) {Step 0: tuning on\\5 random datasets\\per DGP (50 trials)};
+\node[box, grey, below=6mm of tune] (fix) {Best hyperparameters\\fixed for all\\100 datasets};
+\node[box, below=6mm of stack] (sw) {Uses tuned XGBoost\\(TPE); weights from\\cross-fitted predictions};
+\draw[->, black!70] (lasso) -- (lcv);
+\draw[->, black!70] (xgb) -- (tune);
+\draw[->, black!70] (tune) -- (fix);
+\draw[->, black!70] (stack) -- (sw);
+
+% DML
+\node[box, dark, below=8mm of fix, text width=9.6cm] (dml)
+     {Steps 1--2: DML with 5-fold cross-fitting $\rightarrow$ $\hat\theta$, standard error, 95\% CI};
+\draw[->, black!70] (lcv) -- (lcv |- dml.north);
+\draw[->, black!70] (fix) -- (dml);
+\draw[->, black!70] (sw) -- (sw |- dml.north);
+
+% evaluation
+\node[box, below=6mm of dml, text width=9.6cm] (eval)
+     {Evaluation against true ATE: bias, RMSE, coverage};
+\draw[->, black!70] (dml) -- (eval);
+\end{tikzpicture}
+\end{figure}
