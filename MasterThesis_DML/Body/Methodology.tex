@@ -5,7 +5,7 @@
 The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction-focused machine learning (ML) methods without allowing regularization bias to enter the estimation of the target parameter in a meaningful way. This is an important property since it allows constructing valid confidence intervals. DML achieves this property by using score functions in the estimating equation of the target parameter that are Neyman orthogonal. Additionally, DML uses cross-fitting procedures to reduce overfitting that can happen when using flexible ML methods. 
 
 \subsection{Estimating Equation in Double Machine Learning}\label{Estimation Equation}
-In DML, the true target parameter $\theta_0$ is identified by a moment condition \parencite{chernozhukovCausalInferenceML2026}:
+In DML, the true target parameter $\theta_0$ is given as the solution to the following moment condition \parencite{chernozhukovCausalInferenceML2026}:
 \begin{equation}
     E\big[\psi(W;\theta_0,\eta_0)\big] = 0 ,
     \label{eq:moment}
@@ -15,9 +15,9 @@ where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and 
     \frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0,
     \label{eq:estimating_eq}
 \end{equation}
-which is the sample analog of the moment condition \ref{eq:moment} that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and plugin into \ref{eq:estimating_eq}.\footnote{With a naive score function, bias could enter into estimation of $\hat \theta$ when plugging in a biased estimation of $\hat \eta $. DML handels this score functions that are Neyman orthogonal (see \ref{Neyman Orthogonality Condition}).}
+which is the sample analog of the moment condition \ref{eq:moment} that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and plugin into \ref{eq:estimating_eq}.
 
-DML can be used with different causal models depending on assumptions made about the data generating process and treatment variable. The structure of the estimating equation \ref{eq:estimating_eq} is the same across different causal models: setting the average of a score equal to zero is used to estimate a target parameter. What differs are the score functions that are implied by a causal model and treatment variables.  
+DML can be used with different causal models depending on assumptions made about the data generating process and treatment variable. The structure of the estimating equation \ref{eq:estimating_eq} is the same across different causal models: setting the average of a score equal to zero is used to estimate a target parameter. What differs are the score functions that are implied by the causal model and treatment variables.  
 The causal models used in this thesis, the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR) and DML difference-in-differences (DiD), all share this structure. 
 
 
@@ -26,10 +26,10 @@ The causal models used in this thesis, the partially linear regression (PLR), th
 \paragraph{Causal Model and Score Function in PLR}
 PLR \parencite{robinsonRootNConsistentSemiparametricRegression1988} assumes that the target parameter affects the outcome in a constant way independent of covariates (i.e., linear and additive) and can be written as: 
 \begin{equation}
-    Y = \beta D + g(X) + \epsilon ,  \quad E[\epsilon | D, X] = 0, 
+    Y = \theta_0 D + g(X) + \epsilon ,  \quad E[\epsilon | D, X] = 0, 
     \label{eq:plm}
 \end{equation}
-\noindent where $D$ can be a binary or continuous treatment variable of interest, $X$ is a potential high-dimensional vector of control variables and $g(X)$ allows $X$ to enter the model nonlinear. The coefficient $\beta$ is our parameter of interest often declared as $\theta$.  
+\noindent where $D$ can be a binary or continuous treatment variable of interest, $X$ is a potential high-dimensional vector of control variables and $g(X)$ allows $X$ to enter the model nonlinear. 
 In the first stage of DML the true nuisance functions $\eta_0 = (m_0,g_0)$ which are defined as the conditional expectations of outcome or treatment given X: 
 \begin{align}
     \hat m_0(X) &= E[D|X], \label{eq:treatment_model} \\
@@ -147,7 +147,7 @@ with $\theta$ estimated by:
 
 
 \subsection{Neyman Orthogonality}\label{Neyman Orthogonality Condition}
-In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This property is at the heart of DML framework and ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors. This allows the use of flexible ML methods that have a slower error shrinking of $n^{-(1/4)}$  since their product would have the same parametric rate of $n^{-1/2}$ that $\theta$ has, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
+In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This property is at the heart of DML framework and ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors \parencite{ahrensIntroductionDoubleDebiased2025}. This allows the use of flexible ML methods that have a slower error shrinking of $n^{-(1/4)}$  since their product would have the same parametric rate of $n^{-1/2}$ that $\theta$ has, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
 Formally, the Gateaux derivative of the expected score with respect to the nuisance parameter must vanish at the true values of $\eta$:
 
 \begin{equation}
@@ -246,8 +246,10 @@ Cross-fitting is a classical approach to minimize overfitting in highly flexible
 \subsection{Study Design: Methodological Evaluation}
 
 \paragraph{Overview}
-A simulation dataset is used to study the impact of hyperparameter tuning approaches and causal model choice on a known ATE. Table \ref{tab:study_settings} provides an overview of the study settings. Two different causal models IRM and PLR are tested using different ML models for estimating the nuisance functions with $K=5$ as CV to prevent overfitting. This study follows a similar approach to \textcite{bachHyperparameterTuningCausal2024} while differing in a few key aspects. Firstly, since XGBoost had lower performance this study focuses more on other hyperparameter tuning approaches also suggested by \textcite{bachHyperparameterTuningCausal2024}. Secondly, short-stacking, a technique mentioned by \textcite{bachHyperparameterTuningCausal2024} and \textcite{ahrensModelAveragingDouble2025} is tested. 
+A simulation dataset is used to study the impact of hyperparameter tuning approaches and causal model choice on a known ATE. Table \ref{tab:study_settings} provides an overview of the study settings and figure \ref{fig:acic_flow} shows the general procedure. Two different causal models IRM and PLR are tested using different ML models for estimating the nuisance functions with $K=5$ as CV to prevent overfitting. This study follows a similar approach to \textcite{bachHyperparameterTuningCausal2024} while differing in a few key aspects. Firstly, since XGBoost had lower performance this study focuses more on other hyperparameter tuning approaches also suggested by \textcite{bachHyperparameterTuningCausal2024}. Secondly, short-stacking, a technique mentioned by \textcite{bachHyperparameterTuningCausal2024} and \textcite{ahrensModelAveragingDouble2025} is tested as this ensemble method may be beneficial in real world settings. 
 
+
+\input{figures/acic_flow.tex}
 
 \input{tables/study_settings}
 
@@ -298,12 +300,8 @@ the first 10 of the 50 trials are drawn at random before TPE takes over.
 
 
 
-\paragraph{Procedure}
-
-The general procedure can be described as follows: 
 
 
-\input{figures/acic_flow}
 
 %------------------------------------------
 
