@@ -1,0 +1,30 @@
+% tab:case_specifications, input in Body/Methodology.tex
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Model Specifications of the Applied Case Study}
+\label{tab:case_specifications}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{Specification} & \textbf{Change to the main specification} & \textbf{Model} \\
+\midrule
+\multicolumn{3}{l}{\textit{Benchmark}} \\
+TWFE replication & $\mathit{GHG}_{ct} = \beta \thinspace \mathit{CAPMF}_{c,t-1} + X'_{ct}\gamma + \delta_c + \delta_t + \varepsilon_{ct}$, linear controls & OLS \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Main}} \\
+DML & $\mathit{GHG}_{ct} = \theta \thinspace \mathit{CAPMF}_{c,t-1} + g(X_{ct}) + \alpha_c + \varepsilon_{ct}$, year dummies in $X_{ct}$, short stacking (base learners also reported) & PLPR \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Robustness}} \\
+Fixed effects approach & FD, WG and CRE compared & PLPR \\
+CO\textsubscript{2} outcome & Log CO\textsubscript{2} instead of log GHG emissions & OLS, PLPR \\
+Mediator & Log energy intensity added to $X_{ct}$ (direct effect only) & OLS, PLPR \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\raggedright\textit{Note.} Every specification uses the 48 countries and years 2001--2021 of Table \ref{tab:darcangelo_data}. The TWFE models use standard errors clustered by country and year, as in \textcite{darcangeloIdentifyingTrackingClimate2024}; the PLPR models use standard errors clustered by country. FD = first differences, WG = within-group transformation, CRE = correlated random effects \parencite{clarkeDoubleMachineLearning2026}.
+\end{minipage}
+\end{minipage}
+\end{center}

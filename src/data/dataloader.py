@@ -1,3 +1,13 @@
+"""
+Class DataLoader. Loads necessary files
+
+in files use: 
+
+- from src.data.dataloader import DataLoader
+- loader = DataLoader(data_dir)
+
+"""
+
 from pathlib import Path
 
 import numpy as np
@@ -6,17 +16,18 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_predict
 
 
 class DataLoader:
 
-    def __init__(self, data_dir: str):
+    def __init__(self, data_dir: str | Path):
         """
         Initialize the data loader.
 
         Parameters
         ----------
-        data_dir : str
+        data_dir : str | Path
             Directory containing the data files.
         """
         self.data_dir = Path(data_dir)
@@ -31,145 +42,38 @@ class DataLoader:
                 f"Path is not a directory: {self.data_dir}"
             )
 
-    def list_files(
-        self,
-        suffix: str = ".csv",
-    ) -> list[Path]:
+    def list_files(self, suffix: str = ".csv") -> list[Path]:
         """
         Return all files with the requested file extension.
         """
-        return sorted([
-            file
-            for file in self.data_dir.iterdir()
-            if file.is_file()
-            and file.suffix.lower() == suffix.lower()
-        ])
+        return sorted([file for file in self.data_dir.iterdir() if file.is_file()])
 
     def load_file(
         self,
         file: Path,
     ) -> pd.DataFrame:
         """
-        Load CSV, TXT, or Excel files.
-
-        TXT files are currently assumed to follow the
-        LaLonde / NSW column structure.
+        Load CSV
         """
         file = Path(file)
-
-        # If only a filename was supplied, look inside data_dir.
-        if not file.is_absolute() and not file.exists():
-            file = self.data_dir / file
 
         if not file.exists():
             raise FileNotFoundError(
                 f"File does not exist: {file}"
             )
 
-        suffix = file.suffix.lower()
+
 
         if suffix == ".csv":
             return pd.read_csv(file)
 
-        elif suffix == ".txt":
-
-            column_names_lalonde = [
-                "treatment",
-                "age",
-                "education",
-                "black",
-                "hispanic",
-                "married",
-                "nodegree",
-                "RE74",
-                "RE75",
-                "RE78",
-            ]
-
-            df = pd.read_csv(
-                file,
-                sep=r"\s+",
-                names=column_names_lalonde,
-            )
-
-            # Check that treatment really is binary 0/1.
-            if not df["treatment"].isin([0, 1]).all():
-                raise ValueError(
-                    f"Treatment in {file.name} must contain only 0 and 1."
-                )
-
-            df["treatment"] = df["treatment"].astype(int)
-
-            return df
-
-        elif suffix in [".xlsx", ".xls"]:
-            return pd.read_excel(file)
 
         else:
             raise ValueError(
                 f"Unsupported file format: {suffix}"
             )
 
-    def load_lalonde(
-    self,
-    control_file: Path,
-    treatment_file: str = "nswre74_treated.txt",
-    ) -> pd.DataFrame:
-        """
-        Combine one treatment file with one selected control file.
-        """
-
-        # control_file already contains:
-        # data/01-LaLonde/control_file.txt
-        control_file = Path(control_file)
-
-        # treatment_file is only a filename,
-        # so build its path here.
-        treatment_path = (
-            self.data_dir
-            / treatment_file
-        )
-
-        df_treatment = self.load_file(
-            treatment_path
-        )
-
-        df_control = self.load_file(
-            control_file
-        )
-
-        if not (
-            df_treatment["treatment"] == 1
-        ).all():
-            raise ValueError(
-                f"{treatment_path.name} contains "
-                f"observations with treatment != 1."
-            )
-
-        if not (
-            df_control["treatment"] == 0
-        ).all():
-            raise ValueError(
-                f"{control_file.name} contains "
-                f"observations with treatment != 0."
-            )
-
-        if (
-            list(df_treatment.columns)
-            != list(df_control.columns)
-        ):
-            raise ValueError(
-                "Treatment and control files "
-                "do not have matching columns."
-            )
-
-        return pd.concat(
-            [
-                df_treatment,
-                df_control,
-            ],
-            ignore_index=True,
-        )
+  
     def describe_dataset(
         self,
         df: pd.DataFrame,
@@ -694,7 +598,7 @@ class DataLoader:
         list_files: list[Path],
         treatment_col: str,
         outcome_col: str,
-        output_dir: str,
+        output_dir: str | Path,
         output_file: str,
         lower_threshold: float = 0.05,
         upper_threshold: float = 0.95,
@@ -754,82 +658,10 @@ class DataLoader:
             output_file=output_file,
         )
 
-    def assess_lalonde_controls(
-        self,
-        control_files: list[Path],
-        treatment_col: str,
-        outcome_col: str,
-        output_dir: str,
-        output_file: str,
-        treatment_file: str = "nswre74_treatment.txt",
-        lower_threshold: float = 0.05,
-        upper_threshold: float = 0.95,
-    ) -> pd.DataFrame:
-        """
-        Assess each LaLonde control sample against the same
-        NSW treatment sample.
-
-        One output row is produced for every control sample.
-        """
-        results = []
-
-        total_files = len(control_files)
-
-        for i, control_file in enumerate(
-            control_files,
-            start=1,
-        ):
-
-            print(
-                f"Processing control "
-                f"{i}/{total_files}: "
-                f"{control_file.name}"
-            )
-
-            try:
-                # Construct one complete causal dataset.
-                df = self.load_lalonde(
-                    control_file=control_file,
-                    treatment_file=treatment_file,
-                )
-
-                diagnostics = self.assess_dataframe(
-                    df=df,
-                    treatment_col=treatment_col,
-                    outcome_col=outcome_col,
-                    lower_threshold=lower_threshold,
-                    upper_threshold=upper_threshold,
-                )
-
-                result = {
-                    "treatment_file": treatment_file,
-                    "control_file": control_file.name,
-                    "status": "success",
-                    "error": None,
-                    **diagnostics,
-                }
-
-            except Exception as e:
-
-                result = {
-                    "treatment_file": treatment_file,
-                    "control_file": control_file.name,
-                    "status": "error",
-                    "error": str(e),
-                }
-
-            results.append(result)
-
-        return self.save_results(
-            results=results,
-            output_dir=output_dir,
-            output_file=output_file,
-        )
-
     def save_results(
         self,
         results: list[dict],
-        output_dir: str,
+        output_dir: str | Path,
         output_file: str,
     ) -> pd.DataFrame:
         """
@@ -878,12 +710,14 @@ class DataLoader:
 
 if __name__ == "__main__":
 
+    from src.path import DATA_SIMULATION, RESULTS_DIAGNOSTICS
+
     # =========================================================
     # ACIC
     # =========================================================
 
     # loader_acic = DataLoader(
-    #     "data/01-Simulation/01-acic2019highDIM"
+    #     DATA_SIMULATION / "01-acic2019highDIM"
     # )
     #
     # acic_files = loader_acic.list_files(
@@ -894,35 +728,7 @@ if __name__ == "__main__":
     #     list_files=acic_files,
     #     treatment_col="A",
     #     outcome_col="Y",
-    #     output_dir="results/diagnostics",
+    #     output_dir=RESULTS_DIAGNOSTICS,
     #     output_file="acic_data_diagnostics.csv",
     # )
 
-
-    # =========================================================
-    # LaLonde
-    # =========================================================
-
-    loader_lalonde = DataLoader(
-        "data/02-LaLonde"
-    )
-
-    txt_files = loader_lalonde.list_files(
-        suffix=".txt"
-    )
-
-
-    # Everything except the NSW treatment file
-    # is treated as a possible control sample.
-    control_files = [file for file in txt_files if file.name.lower() != treatment_file.lower()]
-
-    lalonde_summary = (
-        loader_lalonde.assess_lalonde_controls(
-            control_files=control_files,
-            treatment_col="treatment",
-            outcome_col="RE78",
-            treatment_file="nswre74_treated.txt",
-            output_dir="results/diagnostics",
-            output_file="lalonde_data_diagnostics.csv",
-        )
-    )

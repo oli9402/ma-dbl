@@ -10,7 +10,7 @@ In DML, the true target parameter $\theta_0$ is given as the solution to the fol
     E\big[\psi(W;\theta_0,\eta_0)\big] = 0 ,
     \label{eq:moment}
 \end{equation}
-where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and covariates $X$, and $\psi$ is the score function. The estimator $\hat\theta$ is found by solving the estimating equation 
+where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and covariates $X$, $\psi$ is the score function and $\eta_0$ are nuisance functions that help identify $\theta_0$ but are not of interest per se. The estimator $\hat\theta$ is found by solving the estimating equation 
 \begin{equation}
     \frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0,
     \label{eq:estimating_eq}
@@ -242,6 +242,7 @@ Cross-fitting is a classical approach to minimize overfitting in highly flexible
 % Difference-in-Differences (DiD) is often applied in evaluating causal effects of a treatment in panel data (e.g., policies). Classical DiD framework assumes two time periods (i.e., pre- and post- treatment period). \textcite{callawayDifferenceinDifferencesMultipleTime2020} extended this framework to multi-period settings where treatment can occur at different time points and estimates separate treatment effects for each group and each period after treatment occurred \parencite{callawayDifferenceinDifferencesMultipleTime2020}.
 % This can further be adapted using double machine learning \parencite{doublemlteamPythonPanelData}.
 % \textcite{zhangContinuousDifferenceindifferencesDouble2025} formulated an extension of DiD to continuous treatment effects but alternatively a dichotomization of the treatment variable can be made to reduce complexity.
+\newpage
 
 \subsection{Study Design: Methodological Evaluation}
 
@@ -314,9 +315,25 @@ the first 10 of the 50 trials are drawn at random before TPE takes over.
 
 
 
-
-
+\newpage
 \subsection{Study Design: Applied Case Study}
-
+To get some insights in how DML framework can be applied to real world data where the ground truth is not known, this thesis includes an applied case study. In this case study the causal question of interest is whether climate related policy stringency impacts greenhouse gas emission. The reason for choosing this question is that it is an active research area with published studies which can be used for comparing effects. Additionally, standardized panel data is often publicy available which allows for incorporating panel extensions of the DML framework. Given that this is often analyzed on country level which limits sample size. Therefore, DML could be beneficial since it allows nonparametric estimation in high-dimensional settings. A common approach to analyzing whether climate related policy stringency impacts greenhouse gas emission is to fit a Two-Way Linear Regression model where country and year are included as fixed effects absorbing constant differences between countries and years \parencite{darcangeloIdentifyingTrackingClimate2024,nachtigallClimateActionsPolicies2024,frohmEnvironmentalPolicyStringency2023}. In such settings, estimating the impact of policy stringency uses within-country changes in policy stringency over time, after accounting for stable country differences and shocks common to all countries in a given year. 
 \paragraph{Overview}
-In this part, the DML framework is extended to real world data using panel data. More specifically the interest lies in how DML performs with 
+This case study closely follows \textcite{nachtigallClimateActionsPolicies2024} by using mostly the same data and control variables but allowing covariates to enter the model nonlinear using DML. The two way fixed effects model specificaiton is: 
+
+\begin{equation}
+    GHG_{ct} = \beta CAPMF_{ct-1} + X'_{ct}\gamma + \delta_c + \delta_t + \varepsilon_{ct},
+\end{equation}
+\noindent where $X_{ct}$ are control variables for each country and time point (see \ref{tab:darcangelo_data}). $CAPMF_{ct-1}$ is the overall policy stringency for each country lagged by 1 year. $\delta_c$ and $\delta_t$ are fixed effects for the country and year. Fixed effects control for time-invariant differences between country as for example baseline level of policy stringency. And time specific shock common across countries for example Covid-19. The data is further described in chapter \ref{data}. The full list of variables included are specified in table. Inference is done using two-way clustered standard errors. 
+
+\paragraph{Modeling setting}
+Before applying a DML approach, the coefficients are compared to \textcite{nachtigallClimateActionsPolicies2024} by applying the same model and specification. Next, a partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is used to estimate the marginal effect of policy stringency on GHG emissions. To account for fixed effects in PLPR three approaches are described. All three are compared in here. Handling a second fixed effect for time is not specifically discussed in \textcite{clarkeDoubleMachineLearning2026} but adding year dummy variable, in this case study a dummy variable will be added as X 
+
+
+\paragraph{ML Models for estimating Nuisance Functions} 
+The same ML model families are used to estimate nuisance functions. Since our target parameter is not binary regression version is used to estimate $\hat m_0$. 
+
+\paragraph{Data Splitting and Hyperparameter Tuning}
+The effect is estimated on country level with 48 countries. Since data is correlated within country, country specific data splitting is applied. To ensure robustness K-Fold cross-fitting was increased from the common $K=5$ to $K=10$ with multiple splitting repetition $n_rep = 10$ in both the tuning process and DML estimation process. In the tuning process the hyperparameter configuration with the lowest average RMSE is saved for the DML steps. For DML estimation process, estimating nuisance functions and estimating $\theta$ is repeated $n_rep = 10$ times with the median $\theta$ reported as final estimate. Tuning configuration are analog to the methodological evaluation 
+
+

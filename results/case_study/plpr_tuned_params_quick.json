@@ -1,0 +1,44 @@
+{
+  "fd_exact": {
+    "ml_l": {
+      "n_estimators": 103,
+      "learning_rate": 0.11114989443094977,
+      "max_depth": 1,
+      "min_child_weight": 18.276027831785726
+    },
+    "ml_m": {
+      "n_estimators": 258,
+      "learning_rate": 0.020589728197687916,
+      "max_depth": 2,
+      "min_child_weight": 1.7322667470546256
+    }
+  },
+  "wg_approx": {
+    "ml_l": {
+      "n_estimators": 258,
+      "learning_rate": 0.020589728197687916,
+      "max_depth": 2,
+      "min_child_weight": 1.7322667470546256
+    },
+    "ml_m": {
+      "n_estimators": 42,
+      "learning_rate": 0.2536999076681771,
+      "max_depth": 5,
+      "min_child_weight": 6.009974718380312
+    }
+  },
+  "cre_general": {
+    "ml_l": {
+      "n_estimators": 258,
+      "learning_rate": 0.020589728197687916,
+      "max_depth": 2,
+      "min_child_weight": 1.7322667470546256
+    },
+    "ml_m": {
+      "n_estimators": 42,
+      "learning_rate": 0.2536999076681771,
+      "max_depth": 5,
+      "min_child_weight": 6.009974718380312
+    }
+  }
+}

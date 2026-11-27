@@ -52,3 +52,6 @@ MasterThesis_DML/*.synctex(busy)
 MasterThesis_DML/*.blg
 MasterThesis_DML/*-SAVE-ERROR
 MasterThesis_DML/*.pdf
+
+# Data (not version controlled)
+data/

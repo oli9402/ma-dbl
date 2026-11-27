@@ -1,6 +1,0 @@
-[core]
-    remote = dataremote
-['remote "dataremote"']
-    url = gdrive://1UA_rV2_9tQvpySC8kFGf5_vkNRVIgyT2
-    gdrive_client_id = 1060535650031-p1mbeea2e5agvif1agstbp2eq8b7fjnb.apps.googleusercontent.com
-    gdrive_client_secret = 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
