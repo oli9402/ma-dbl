@@ -8,7 +8,7 @@ Each DGP writes one tuning file (JSON) and one results file (CSV). Finished DGPs
 so an interrupted run can simply be restarted.
 
 Run from the repository root:
-    python -m src.run_experiments_simple
+    python -m src.run_experiments
 """
 import json
 from concurrent.futures import ProcessPoolExecutor
@@ -17,14 +17,15 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
+from src.data.dataloader_simple import ACIC_DGPS, acic_files, load_acic
 from src.models.models import EXPERIMENTS, NUISANCES, OPTUNA_SAMPLERS, SEED, DMLExperiment, tune_shared
-from src.path import DATA_SIMULATION, RESSOURCES_DIR, RESULTS_EXPERIMENTS
+from src.path import RESULTS_EXPERIMENTS
 
-KEY_DIR = RESSOURCES_DIR / "acic2019-ref" / "ACICDataChallenge2019"
 OUT_DIR = RESULTS_EXPERIMENTS / "tuned_per_dgp"
 
 # DGPs with continuous outcome. The large low-dim DGPs (29-32, n = 5735) come first,
 # so they do not finish last while the other workers are idle.
+DGPS = [(setting, dgp) for setting, ids in ACIC_DGPS.items() for dgp in ids]
 
 
 def tune_dgp(setting: str, dgp: int, files: pd.DataFrame) -> dict:
