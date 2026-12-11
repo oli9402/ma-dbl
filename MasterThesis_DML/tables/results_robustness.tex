@@ -1,0 +1,33 @@
+% tab:results_robustness, numbers from results/experiments (excluding low DGP 30 and high DGP 14)
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Sensitivity of the Pooled Results to the Two Most Influential DGPs}
+\label{tab:results_robustness}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{l l *{4}{>{\raggedleft\arraybackslash}X}}
+\toprule
+ & & \multicolumn{2}{c}{Low-dim., without DGP 30} & \multicolumn{2}{c}{High-dim., without DGP 14} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Estimator & Learner & RMSE & Coverage & RMSE & Coverage \\
+\midrule
+DML IRM & Lasso & 0.408 & 91.8 & 0.349 & 87.7 \\
+DML IRM & XGBoost (random) & 0.355 & 94.0 & 0.472 & 74.5 \\
+DML IRM & XGBoost (Bayesian) & 0.344 & 95.1 & 0.366 & 77.9 \\
+DML IRM & Short stacking & 0.272 & 93.5 & 0.342 & 87.7 \\
+DML PLR & Lasso & 0.281 & 91.1 & 0.326 & 82.7 \\
+DML PLR & XGBoost (random) & 0.311 & 93.6 & 0.337 & 75.4 \\
+DML PLR & XGBoost (Bayesian) & 0.313 & 93.5 & 0.341 & 76.0 \\
+DML PLR & Short stacking & \textbf{0.262} & 93.5 & \textbf{0.319} & 83.5 \\
+OLS & -- & 0.276 & 92.7 & 0.334 & 89.7 \\
+IPW & Lasso & 0.685 & 93.1 & 0.794 & 69.1 \\
+IPW & XGBoost (Bayesian) & 0.597 & 94.3 & 1.340 & 55.7 \\
+Difference in means & -- & 1.209 & 68.2 & 2.223 & 38.9 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\raggedright\textit{Note.} Pooled RMSE and coverage (\%) of the 95\% confidence interval over the remaining 1,500 datasets per setting. Low-dimensional DGP 30 is the DGP in which all linear adjustments fail; high-dimensional DGP 14 has by far the largest effect scale (true ATE $61.1$). Lowest RMSE per setting in bold.
+\end{minipage}
+\end{minipage}
+\end{center}

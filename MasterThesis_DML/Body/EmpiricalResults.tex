@@ -1,13 +1,118 @@
-\section{Empirical Results: Methodological Evaluation}
+\section{Empirical Results: Methodological Evaluation}\label{results:acic}
 
-\subsection{Effect of Learners and Hyperparameter Tuning on ATE Recovery}
-\textit{To be completed: results for Research Question \ref{rq:one}.}
+This chapter reports the results of the simulation study on the ACIC 2019 data. In total, 25,600 DML estimations (3,200 datasets $\times$ 2 causal models $\times$ 4 learners) and 12,800 baseline estimations (3,200 datasets $\times$ 4 estimators) were run. Each dataset is one of 100 randomly drawn sample from one of 32 data generating processes. Accuracy is measured by the bias and the RMSE of $\hat\theta - \theta_0$, and the reliability of inference by the coverage of the 95\% confidence interval. Since the outcome scale differs strongly across DGPs (Chapter \ref{eda:acic}), every metric is reported both pooled over all 1,600 datasets of a setting and as the median over the 16 per-DGP values. Table \ref{tab:results_acic_main} gives the overall results, Table \ref{tab:results_acic_per_dgp} the results per DGP for selected estimators.
 
-\subsection{Comparison of DML and Traditional Causal Estimators}
-\textit{To be completed: results for Research Question \ref{rq:two}.}
 
-\subsection{Recovery of Experimental ATE in Observational Settings}
-\textit{To be completed: results for Research Question \ref{rq:three}.}
+
+\input{tables/results_acic_main}
+
+\subsection{Effect of Learners and Hyperparameter Tuning on ATE Recovery}\label{results:rq1}
+
+\paragraph{Low-dimensional setting} DML with flexible learners recovers the ATE well. With XGBoost or short stacking, the pooled bias is close to zero ($-0.013$ to $0.061$), the RMSE lies between 0.287 and 0.390 and the coverage between 92.9\% and 94.4\%, close to the nominal 95\%. No DGP has a coverage below 80\% with any of these six learner--model combinations. The lowest RMSE is obtained by the PLR with short stacking, both pooled (0.287) and as the median over DGPs (0.208).
+
+DML with the lasso performs much worse when pooled measures are used(RMSE above 3, coverage of 85\% to 86\%). Especially, in DGP 30, every linear learner fails (see Figure \ref{fig:acic_per_dgp_low}) which contributes to the seemingly poor performance of lasso.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/acic_per_dgp_low.pdf}
+\caption{ATE Recovery per DGP in the Low-Dimensional Setting}
+\label{fig:acic_per_dgp_low}
+\vspace{3pt}
+\end{figure}
+
+Other than in DGP 30, lasso and simple OLS perform well across settings. More impactful than having nonlinear learners of not seems to be choosing the correct causal model. For example, in DGP 37 and 38 wrongly choosing IRM in situations where the effect is constant increases RMSE of $\hat \theta$ no matter what learner is used. 
+
+\paragraph{High-dimensional setting} The high-dimensional setting is more difficult. The lowest pooled RMSE is about twice as large as in the low-dimensional setting, and no learner reaches a median coverage of 95\%. The IRM with short stacking has the lowest pooled RMSE (0.629) and, together with the IRM with lasso, the highest median coverage of the DML estimators (87.9\% and 87.7\%). DML with XGBoost has a similar RMSE to stacking for the IRM (0.638 and 0.703), but its coverage is lower with 75\% to 79\%. Measured by the median over DGPs, the learners are close: short stacking (0.120 for both models) and the lasso (0.123 and 0.127) are slightly better than XGBoost (0.144 to 0.160).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/acic_per_dgp_high.pdf}
+\caption{ATE Recovery per DGP in the High-Dimensional Setting}
+\label{fig:acic_per_dgp_high}
+\vspace{3pt}
+\end{figure}
+
+The undercoverage is not caused by standard errors that are too small. The ratio of the average standard error to the standard deviation of $\hat\theta$ across the 100 datasets of a DGP has a median between 0.94 and 1.00 for all DML estimators, so the standard errors capture the sampling variability well. It is caused by bias: in the median DGP, the absolute bias amounts to 0.43 (IRM, lasso) to 1.01 (PLR, XGBoost random search) standard deviations of the estimator, and in individual DGPs it is much larger. Three groups of DGPs stand out (Table \ref{tab:results_acic_per_dgp}):
+\begin{itemize}
+    \item \textit{DGP 8}: the PLR covers the true ATE in only 9\% to 10\% of the datasets for all learners, while the IRM reaches 84\% to 93\% and a four times lower RMSE. The effect of $D$ is heterogeneous through a sigmoid link, so that the PLR estimates a weighted average of the individual effects that differs from the ATE.
+    \item \textit{DGP 11}: the outcome is a squared single-index model. DML with XGBoost has a coverage of 0\% to 38\% and an RMSE of up to 1.01, while the lasso and stacking reach 84\% to 90\% coverage with an RMSE of about 0.2.
+    \item \textit{DGPs 2, 3, 4 and 7}: the effect is homogeneous and additive. Here the IRM undercovers (50\% to 78\%) for every learner, whereas the PLR with stacking reaches 80\% to 88\% and OLS 81\% to 96\%.
+\end{itemize}
+The pooled high-dimensional metrics are dominated by DGP 14 with a true ATE of 61: even the best estimator has an RMSE of about 2.1 in this DGP, more than in any other DGP. Without DGP 14 the pooled RMSEs of all DML estimators lie between 0.319 and 0.472 (Table \ref{tab:results_robustness}).
+
+\paragraph{IRM versus PLR} Neither causal model dominates. In the low-dimensional setting the PLR has a lower median RMSE than the IRM with every learner, and a lower pooled RMSE with every flexible learner. In the high-dimensional setting the IRM is better pooled (0.629 compared with 0.797 for stacking), which is mainly driven by the heterogeneous DGPs 8 and 14, whereas the median RMSE is the same (0.120) and the PLR with stacking has the fewest DGPs with coverage below 80\% (one compared with four). The choice of the model thus matters in individual DGPs, in the direction suggested by the functional form: the PLR fails when the effect is heterogeneous (DGP 8), and the IRM tends to be less precise when the effect is homogeneous and its weaker assumptions are not needed.
+
+\paragraph{Random search versus Bayesian optimisation} The two tuning strategies lead to almost identical causal estimates. In the low-dimensional setting the pooled RMSE differs by at most 0.005 between the two, in the high-dimensional setting Bayesian optimisation is better with the IRM (0.638 compared with 0.703) and slightly better with the PLR (0.806 compared with 0.829), with a coverage that is 1 to 3 percentage points higher. Table \ref{tab:results_tuning} shows why the differences are small. Bayesian optimisation found the lower cross-validation loss in 14 or 15 of the 16 DGPs for every nuisance function, but the median improvement over random search is only 0.1\% to 0.6\%. The best trial was found much later with Bayesian optimisation (median trial 37 to 44 of 50) than with random search (20 to 23), which indicates that TPE continues to improve where random search has stopped improving, but on a flat loss surface. In the high-dimensional setting Bayesian optimisation was also faster (156 to 198 s compared with 270 to 350 s per study).
+
+\input{tables/results_tuning}
+
+\paragraph{Prediction quality of the nuisance functions.} Table \ref{tab:results_nuisance} shows the out-of-sample prediction quality of the nuisance functions as the median $R^2$ over all datasets. The learners differ little in their outcome fit: in the high-dimensional setting the median $R^2_Y$ ranges from 0.42 (lasso) to 0.47 (short stacking) for the IRM and from 0.28 to 0.31 for the PLR, and in the low-dimensional setting from 0.47 to 0.48 (IRM) and from 0.29 to 0.34 (PLR). Short stacking has the highest $R^2_Y$ in all four combinations of setting and causal model. Across DGP $R^2_Y$ can vary largely which is not visible from the median (see Table \ref{tab:results_acic_high_full}). The propensity score is hard to predict for all learners, with a median $R^2_D$ of 0.09 to 0.11 in the low- and 0.02 to 0.03 in the high-dimensional setting, The stacking weights reflect the setting: in the high-dimensional setting the unpenalised linear model receives almost no weight (5\% to 8\%) and the lasso about half of the weight; in the low-dimensional setting the weight is spread more evenly over the three base learners, and XGBoost receives half of the weight in the propensity score. The longer runtime of the lasso (4.7 to 5.0\,s per dataset in the high-dimensional setting compared with 1.0 to 1.9\,s for XGBoost) results from its internal cross-validation on every dataset, whereas the XGBoost hyperparameters are tuned once on five datasets per DGP. Tuning XGBoost on every dataset would increase its tuning time considerably.
+
+\input{tables/results_nuisance}
+
+To explore whether closing learner based on prediction error is a good strategy when it comes to point estimation error and coverage of the true $\theta_0$. Figure \ref{fig:acic_within_dgp_rho} show the spearman rank correlation of different losses and absolute error in $\hat\theta$ per DGP in both settings. The correlation only uses correctly specified causal models and all datasets in a given DGP. We see that correlation is stronger in high dimensional setting and differs per DGP for the outcome RMSE with a median correlation of $0.23$ in high-dimensional setting and $0.09$ in the low-dimensional setting. This indicating that higher outcome loss may be related to higher bias in point estimation in the high dimensional setting, although this correlation is small. Treatment log loss only correlates with absolute error in $\hat \theta_0$ in a few DGP, but these are generally lower. The combined loss \parencite{chernozhukovDoubleDebiasedMachine2018} therefore follows a similar pattern to the outcome loss. Figure \ref{fig:acic_within_dgp_rho_ci} shows the correlation between losses and width of 95\% confidence intervals. Outcome RMSE has a high correlation with CI width in both settings. Explaining less variation in $Y$ enters as larger residuals in the score functions and to wider CI. Interestingly, in the low dimensional setting this higher treatment log loss is negatively correlated with CI width. A possible reason is that ATE is estimated using leftover residuals of $D$ and with this estimation can become biased if little variation is left. 
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/acic_within_dgp_rho.pdf}
+    \caption{Nuisance loss and absolute error}
+    \label{fig:acic_within_dgp_rho}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/acic_within_dgp_rho_ci.pdf}
+    \caption{Nuisance loss and CI width}
+    \label{fig:acic_within_dgp_rho_ci}
+\end{subfigure}
+\caption{Within-DGP Spearman correlation of the nuisance losses with the absolute error of $\hat\theta$ and with the CI width}
+\label{fig:acic_within_dgp}
+\end{figure}
+
+
+Figure \ref{fig:acic_loss_rows_high} and \ref{fig:acic_loss_rows_high_misspec} further explores the interaction between outcome loss, point estimation error and coverage split by selected learners when causal model is correctly specified (\ref{fig:acic_loss_rows_high}) or misspecified (\ref{fig:acic_loss_rows_high_misspec}). To handle DGP related differences in the scale of $Y$, the metrics are related to the standard deviation of $Y$ in a given dataset and DGP combination. Outcome loss is displayed as excess loss. The excess loss is given by subtracting the best loss among the learners on that dataset and DGP combination. A value of $0$ means that the loss is as good as the loss of the best learner in that dataset and DPG combination.\footnote{This doesn't provide information about what variation in $Y$ was explained by the learner (see Table \ref{tab:results_acic_high_full})} The third row shows the confidence interval half width per DGP and learners in relation to $SD(Y)$. 
+Generally, in both specification settings the loss within in DGP is similar across learners with exceptions in some DPG where lasso and XBGBoost have higher loss compared to stacking. Comparing loss and absolute error seems to indicate that lower loss may be associated with less absolute error in point estimation except for lasso in DGP 15. Within a DPG, the CI half-width is very similar across learners, so absolute error differences rather than CI width seem to led to the observed differences in coverage. This is especially visible in XGBoost where higher absolute error often leads to worse coverage in both specification settings (with a few exceptions). This interaction between absolute error and coverage becomes clearer when comparing specification settings: while outcome loss and CI half-width are similar, the misspecification (\ref{fig:acic_loss_rows_high_misspec}) can lead to higher absolute error in estimating $\theta_0$ and therefore worse coverage, e.g. DPG 2, 4, 8. 
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/acic_loss_rows_high.pdf}
+    \caption{High Dimensional correctly specified causal model}
+    \label{fig:acic_loss_rows_high}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/acic_loss_rows_high_misspec.pdf}
+    \caption{High Dimensional Misspecfied causal model}
+    \label{fig:acic_loss_rows_high_misspec}
+\end{subfigure}
+\caption{..Outcome loss vs.\ biascoverage, by learner.}
+\label{fig:acic_loss_rows}
+\end{figure}
+
+
+
+
+
+\subsection{Comparison of DML and Traditional Causal Estimators}\label{sec:results_baselines}
+
+The DML estimators are compared with three estimators that do not use DML, estimated on the same 3,200 datasets: the difference in means without adjustment; OLS of $Y$ on $D$ and $X$, where the coefficient of $D$ is the estimate and inference uses heteroskedasticity-robust (HC1) standard errors; and the Hajek IPW estimator with normalised weights. The propensity score of the IPW estimator is predicted out-of-fold (5 stratified folds) and truncated at $[0.01, 0.99]$ like the DoubleML default, with the same lasso logistic regression as DML or with XGBoost using the tuned propensity hyperparameters of the same DGP. The IPW standard error is computed from the influence function and treats the propensity score as known.
+
+\paragraph{Difference in means.} Ignoring confounding leads to large bias: the pooled coverage is 63.9\% in the low-dimensional and 38.1\% in the high-dimensional setting, and the pooled RMSE is 5 (high-dimensional) to 18 (low-dimensional) times larger than that of DML with stacking. This confirms that the datasets contain substantial confounding that has to be adjusted for.
+
+\paragraph{IPW.} Weighting alone is clearly worse than DML. In the low-dimensional setting IPW with XGBoost has an RMSE of 0.762, more than twice that of DML with XGBoost, with a coverage of 92.6\%. In the high-dimensional setting both IPW estimators break down (RMSE of 1.65 and 2.09, coverage of 69.8\% and 55.8\%), although overlap is good there (Chapter \ref{eda:acic}). The propensity scores are the same as those used by the DML estimators; the difference is that DML adds the outcome model, whose errors are corrected by the weights and vice versa. IPW relies on the propensity model alone, and its errors enter the estimate directly.
+
+\paragraph{OLS.} OLS is a strong competitor. In the high-dimensional setting it has the lowest median RMSE of all estimators (0.113, compared with 0.120 for DML with stacking), the highest pooled coverage (89.9\%) and only two DGPs with coverage below 80\%. The pooled RMSE of OLS (0.873) is higher than that of the IRM with stacking (0.629), but this is again due to DGP 14, where OLS has an RMSE of 3.24 compared with 2.14; without this DGP, OLS (0.334) lies between the PLR (0.319) and the IRM (0.342) with stacking (Table \ref{tab:results_robustness}). In the low-dimensional setting OLS fails in DGP 30 like all linear adjustments and is outperformed by DML with flexible learners when pooled (RMSE of 3.02 compared with 0.287). Without DGP 30, OLS (0.276) is again close to DML with stacking (0.262 and 0.272). Per dataset, the IRM with stacking has a smaller absolute error than OLS in 53\% of the low-dimensional and 50\% of the high-dimensional datasets.
+
+The answer to Research Question \ref{rq:two} is therefore differentiated. DML is clearly more accurate than the difference in means and IPW in both settings. Compared with OLS, DML with flexible learners protects against nonlinear confounding that linear adjustment misses (DGP 30), at the price of no or only a small gain in the typical DGP.
 
 \subsection{Robustness Checks and Sensitivity Analyses}
-\textit{To be completed.}
+
+\paragraph{Influential DGPs.} Table \ref{tab:results_robustness} repeats the pooled comparison without low-dimensional DGP 30 and high-dimensional DGP 14, the two DGPs that dominate the pooled metrics. The ranking of the DML learners is stable: short stacking remains the best learner in both settings, with the PLR now ahead of the IRM also in the high-dimensional setting. The large gap between the lasso and the flexible learners in the low-dimensional setting disappears (0.408 and 0.281 compared with 0.272 and 0.262 for stacking), and so does the gap between DML and OLS. The undercoverage of DML with XGBoost in the high-dimensional setting (74.5\% to 77.9\%) does not depend on DGP 14.
+
+\input{tables/results_robustness}
+
+\paragraph{Reliability of the standard errors.} Across all DML estimators and both settings, the median ratio of the average standard error to the empirical standard deviation of $\hat\theta$ lies between 0.94 and 1.02. Coverage below the nominal level is therefore a consequence of bias in individual DGPs rather than of the variance estimator.
+
+\paragraph{Tuning on a subset of datasets.} The XGBoost hyperparameters were tuned once per DGP on five datasets instead of on every dataset. The tuned configurations are simple (median depth of one to two, 90 to 290 trees, Table \ref{tab:results_tuning}), and both samplers arrive at similar configurations and losses. This suggests that the loss surface is flat around the optimum, so that tuning per dataset would not change the results substantially. This was not tested directly.

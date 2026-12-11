@@ -4,7 +4,7 @@
 \begin{center}
 \begin{minipage}{\linewidth}
 \renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}[Variables and Data Sources of the Country-Level Replication]{Variables and Data Sources of the Country-Level Replication of \textcite{darcangeloIdentifyingTrackingClimate2024}}
+\captionof{table}[Variables and Data Sources of the Country-Level Replication]{Variables and Data Sources of the Country-Level Replication of \textcite{nachtigallClimateActionsPolicies2024}}
 \label{tab:darcangelo_data}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{1.6cm}}
@@ -12,14 +12,14 @@
 \textbf{Variable} & \textbf{Definition} & \textbf{Source} & \textbf{Role} \\
 \midrule
 \multicolumn{4}{l}{\textit{Panel structure}} \\
-Country, year & 48 countries covered by the CAPMF (EU aggregate, Peru and Romania excluded), 2001--2021 & CAPMF & Panel index \\
+Country, year & 48 countries covered by the CAPMF (EU aggregate, Peru, Romania and USA excluded), 2001--2021 & CAPMF & Panel index \\
 \midrule
 \multicolumn{4}{l}{\textit{Outcome}} \\
 $\ln \mathit{GHG}_{ct}$ & Log GHG emissions excluding LULUCF, Kyoto basket (AR4 GWP100), in kt CO\textsubscript{2}e & PRIMAP-hist v2.4.2, scenario HISTCR & Outcome ($Y$) \\
-$\ln \mathit{CO2}_{ct}$ & Log CO\textsubscript{2} emissions excluding LULUCF, in kt & PRIMAP-hist v2.4.2, scenario HISTCR & Outcome, robustness \\
+
 \midrule
 \multicolumn{4}{l}{\textit{Treatment}} \\
-$\mathit{CAPMF}_{c,t-1}$ & Mean CAPMF stringency score (0--10) over all 56 policies of the six modules (sectoral, cross-sectoral, international); missing values set to zero; standardised to mean 0 and SD 1; lagged one year & CAPMF \parencite{nachtigallClimateActionsPolicies2024}, July 2023 release & Treatment ($D$) \\
+$\mathit{CAPMF}_{c,t-1}$ & Mean CAPMF stringency score (0--10) over all 56 policies of the six modules (sectoral, cross-sectoral, international); missing values set to zero; standardised to mean 0 and SD 1; lagged one year & CAPMF \parencite{nachtigallClimateActionsPolicies2024} & Treatment ($D$) \\
 \midrule
 \multicolumn{4}{l}{\textit{Controls}} \\
 $\ln \mathit{GDP}_{ct}$ & Log GDP, constant 2017 international USD (PPP) & WDI (NY.GDP.MKTP.PP.KD) & Control ($X$) \\
@@ -30,14 +30,17 @@ Imports & Imports of goods and services, \% of GDP & WDI (NE.IMP.GNFS.ZS) & Cont
 Services & Services value added, \% of GDP & WDI (NV.SRV.TOTL.ZS) & Control ($X$) \\
 Rule of law & Rule of law estimate ($-2.5$ to $2.5$); 2001 linearly interpolated & WGI (RL.EST) & Control ($X$) \\
 \midrule
-\multicolumn{4}{l}{\textit{Mediator (one specification only)}} \\
-$\ln \mathit{EI}_{ct}$ & Log energy intensity of primary energy, MJ per 2017 USD (PPP) & WDI (EG.EGY.PRIM.PP.KD) & Mediator ($M$) \\
+\multicolumn{4}{l}{\textit{DML Adjustments}} \\
+Year & Year included as dummy variable to  & &\\
+CRE & Correlated random effects & & \\
+FD & First differencing && \\
+WG & Wihtin group means &&\\ 
 \bottomrule
 \end{tabularx}
 
 \vspace{0.4em}
 \begin{justify}
-\noindent\textit{Note.} Deviations from \textcite{darcangeloIdentifyingTrackingClimate2024}: the original study does not report the PRIMAP-hist version; v2.4.2 is the latest release covering 2021 available at the time of their analysis. The original uses a pre-release of the CAPMF (February 2023), GDP and services shares from OECD sources, and energy intensity from the IEA World Energy Statistics and Balances; this study uses the published CAPMF release and World Bank data instead. The HP smoothing parameter is not reported in the original study. WDI = World Development Indicators; WGI = Worldwide Governance Indicators; LULUCF = land use, land-use change and forestry.
+\noindent\textit{Note.} The HP smoothing parameter is not reported in the original study. WDI = World Development Indicators; WGI = Worldwide Governance Indicators; LULUCF = land use, land-use change and forestry.
 \end{justify}
 \end{minipage}
 \end{center}

@@ -1,0 +1,48 @@
+% tab:results_acic_main, generated from results/experiments (scratchpad make_tables.py)
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{ATE Recovery by Estimator and Learner, ACIC 2019}
+\label{tab:results_acic_main}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{l l *{6}{>{\raggedleft\arraybackslash}X}}
+\toprule
+ & & \multicolumn{3}{c}{Pooled over datasets} & \multicolumn{3}{c}{Over DGPs} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Estimator & Learner & Bias & RMSE & Coverage & Median RMSE & Median coverage & DGPs $<$ 80\% \\
+\midrule
+\multicolumn{8}{l}{\textit{Low-dimensional setting (16 DGPs, 1{,}600 datasets)}} \\
+DML IRM & Lasso & 0.793 & 3.017 & 86.1 & 0.277 & 92.0 & 1 \\
+DML IRM & XGBoost (random) & 0.059 & 0.390 & 93.6 & 0.291 & 93.5 & 0 \\
+DML IRM & XGBoost (Bayesian) & 0.061 & 0.385 & \textbf{94.4} & 0.286 & 95.5 & 0 \\
+DML IRM & Short stacking & 0.054 & 0.327 & 92.9 & 0.274 & 93.0 & 0 \\
+DML PLR & Lasso & 0.757 & 3.044 & 85.4 & 0.255 & 93.5 & 2 \\
+DML PLR & XGBoost (random) & $-$0.013 & 0.327 & 93.6 & 0.242 & 94.0 & 0 \\
+DML PLR & XGBoost (Bayesian) & $-$0.011 & 0.332 & 93.2 & 0.245 & 93.5 & 0 \\
+DML PLR & Short stacking & \textbf{0.008} & \textbf{0.287} & 93.2 & \textbf{0.208} & 94.5 & 0 \\
+OLS & -- & 0.769 & 3.024 & 86.9 & 0.248 & 94.0 & 1 \\
+IPW & Lasso & 0.872 & 3.109 & 87.3 & 0.307 & \textbf{96.0} & 2 \\
+IPW & XGBoost (Bayesian) & 0.243 & 0.762 & 92.6 & 0.304 & 95.0 & 1 \\
+Difference in means & -- & 1.750 & 5.219 & 63.9 & 0.362 & 73.0 & 10 \\
+\addlinespace
+\multicolumn{8}{l}{\textit{High-dimensional setting (16 DGPs, 1{,}600 datasets)}} \\
+DML IRM & Lasso & $-$0.046 & 1.075 & 87.7 & 0.123 & 91.0 & 4 \\
+DML IRM & XGBoost (random) & 0.057 & 0.703 & 75.6 & 0.144 & 89.0 & 5 \\
+DML IRM & XGBoost (Bayesian) & 0.019 & 0.638 & 78.8 & 0.144 & 89.5 & 5 \\
+DML IRM & Short stacking & \textbf{$-$0.006} & \textbf{0.629} & 87.9 & 0.120 & 92.5 & 4 \\
+DML PLR & Lasso & $-$0.121 & 0.984 & 82.4 & 0.127 & 89.0 & 5 \\
+DML PLR & XGBoost (random) & $-$0.095 & 0.829 & 75.6 & 0.160 & 84.5 & 7 \\
+DML PLR & XGBoost (Bayesian) & $-$0.085 & 0.806 & 76.5 & 0.154 & 83.5 & 4 \\
+DML PLR & Short stacking & $-$0.088 & 0.797 & 83.5 & 0.120 & 86.5 & \textbf{1} \\
+OLS & -- & $-$0.038 & 0.873 & \textbf{89.9} & \textbf{0.113} & \textbf{93.0} & 2 \\
+IPW & Lasso & $-$0.130 & 1.653 & 69.8 & 0.182 & 76.0 & 9 \\
+IPW & XGBoost (Bayesian) & $-$0.051 & 2.086 & 55.8 & 0.224 & 62.0 & 10 \\
+Difference in means & -- & $-$0.012 & 3.267 & 38.1 & 0.349 & 26.5 & 13 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\raggedright\textit{Note.} Bias and RMSE of $\hat\theta - \theta_0$ and coverage (\%) of the 95\% confidence interval. \textit{Pooled}: over all 1,600 datasets of a setting; \textit{over DGPs}: median of the 16 per-DGP values and number of DGPs with coverage below 80\%. Best metric per setting and metric in bold. DML: $K=5$ folds, one repetition. Baselines as described in Section \ref{sec:results_baselines}.
+\end{minipage}
+\end{minipage}
+\end{center}

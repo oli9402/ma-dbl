@@ -1,0 +1,30 @@
+% tab:results_tuning, generated from results/experiments (scratchpad make_tables.py)
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Hyperparameter Tuning of XGBoost: Random Search vs.\ Bayesian Optimisation}
+\label{tab:results_tuning}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{l l *{7}{>{\raggedleft\arraybackslash}X}}
+\toprule
+ & & \multicolumn{2}{c}{Best trial (median)} & \multicolumn{2}{c}{Tuning time (s, median)} & \multicolumn{3}{c}{Bayesian vs.\ random: CV loss} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Setting & Nuisance & Random & Bayesian & Random & Bayesian & Median diff. (\%) & Lower in DGPs & of \\
+\midrule
+Low & $g_0(0,X)$ & 21 & 37 & 9 & 11 & $-$0.4 & 14 & 16 \\
+Low & $g_0(1,X)$ & 20 & 37 & 10 & 11 & $-$0.3 & 14 & 16 \\
+Low & $\ell_0(X)$ & 21 & 38 & 14 & 15 & $-$0.3 & 14 & 16 \\
+Low & $m_0(X)$ & 22 & 42 & 11 & 14 & $-$0.2 & 15 & 16 \\
+\addlinespace
+High & $g_0(0,X)$ & 21 & 42 & 275 & 198 & $-$0.6 & 15 & 16 \\
+High & $g_0(1,X)$ & 22 & 43 & 270 & 166 & $-$0.5 & 15 & 16 \\
+High & $\ell_0(X)$ & 20 & 44 & 350 & 196 & $-$0.4 & 14 & 16 \\
+High & $m_0(X)$ & 23 & 40 & 275 & 156 & $-$0.1 & 14 & 16 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\raggedright\textit{Note.} One Optuna study of 50 trials per DGP, nuisance function and sampler, on 5 datasets with 5-fold CV. Best trial: index (0--49) of the trial with the lowest loss. CV loss: MSE for the outcome models, log-loss for the propensity score; median relative difference of the best loss of Bayesian optimisation to random search (negative = Bayesian lower) and number of DGPs in which Bayesian optimisation found the lower loss. Tuning time per study with one CPU thread.
+\end{minipage}
+\end{minipage}
+\end{center}

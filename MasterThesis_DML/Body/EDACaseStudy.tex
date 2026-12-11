@@ -1,4 +1,38 @@
-\section{Exploratory Data Analysis: Applied Case Study}
+\section{Exploratory Data Analysis: Applied Case Study}\label{eda:case}
 
 \subsection{Exploratory Analysis of Emissions and Policy Variables}
-\textit{To be completed.}
+
+\paragraph{Sample.} The replication panel contains 47 countries observed from 2001 to 2021, i.e.\ 1,008 country-years, and is balanced: after the preprocessing described in Section \ref{data:preprocessing} no variable has missing values. The sample is 15 observations larger than the 993 observations of \textcite{nachtigallClimateActionsPolicies2024}. The authors don't mention missing data so it's difficult to explore how this difference in size occured. Possible explanation could be that they used unofficial publication of CAPMF. Table \ref{tab:case_descriptives} gives the descriptive statistics.
+
+\input{tables/case_descriptives}
+
+\paragraph{Between and within variation.} Since the models include country and year fixed effects, only the variation within countries after removing cross-country year effects are used for estimation. The decomposition in Table \ref{tab:case_descriptives} shows that this is a small part of the total variation for most variables. For log GHG emissions only 0.6\% of the variance is within countries independent of the trend. The same holds for the main controls: 0.1\% of the variance of log population, 0.5\% of log GDP and 2.6\% of the rule of law variation. The treatment CAPMF has a Two-way share of 6.5\% after accounting for the fixed effects. This indicates that the CAPMF stringency index has risen over time in many countries. 
+
+\paragraph{Trends.} Figure \ref{fig:case_trends} shows the development of CAPMF stringency and GHG emissions variables across selected time periods. The mean CAPMF stringency rises from 0.8 in 2001 to 4.4 in 2021, and the spread between countries widens. From 2010 onwards many countries increased the number of adopted policies included in CAPMF \parencite{nachtigallClimateActionsPolicies2024}. Since missing scores are set to zero (Section \ref{data:preprocessing}), better data coverage raises the index, which causes the jump in 2010. This change is common to all countries and is absorbed by the year fixed effects. GHG emissions develop very differently across countries: by 2021 they are about 40\% lower than in 2001 in the United Kingdom, Greece, Denmark and Sweden, but twice as high in India and Turkey and almost three times as high in China. The median country reduced its emissions by about 8\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/case_trends.pdf}
+\caption{CAPMF Stringency and GHG Emissions, 2001--2021}
+\label{fig:case_trends}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\footnotesize\raggedright\textit{Note.} (a) Mean overall CAPMF stringency and 10th to 90th percentile across the 48 countries (before standardisation). (b) Change in GHG emissions excluding LULUCF relative to 2001 per country (grey) and median (blue).
+\end{minipage}
+\end{figure}
+
+\paragraph{Long differences.} Figure \ref{fig:case_long_changes} relates the change in stringency between 2000 and 2020 to the change in emissions between 2001 and 2021 for each country. On average, stringency increased by 3.2 index points. Countries with a larger increase reduced their emissions more ($r=-0.45$). This raw association is in line with the expected negative effect, but it does not control for differences in economic growth: the countries with the strongest emission growth (China, India, Turkey, Saudi Arabia, Indonesia) are emerging economies with GDP growth of 100\% to 430\%, and all five increased their stringency less than the average.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/case_long_changes.pdf}
+\caption{Change in Stringency and Change in GHG Emissions per Country}
+\label{fig:case_long_changes}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\footnotesize\raggedright\textit{Note.} Change in the lagged CAPMF index (2000--2020) and percentage change in GHG emissions (2001--2021), one point per country; dashed line: linear fit.
+\end{minipage}
+\end{figure}
+
+\paragraph{Implications for the estimation.} As \cref{tab:case_descriptives} shows, the share of variation left after removing fixed effects is small. Furthermore, depending on how the fixed effect of countries are removed are controlled for, the variation left to estimate the effect differs. With within-group (WG) transformation, the country fixed effects are removed by subtracting the country mean from each variable. Estimating the effect relies on variation in policy stringency that deviates from its country mean across the total period. Therefore, long term impact of policy stringency change can be estimated. With first differences (FD), the country fixed effects are removed by taking the difference between two consecutive years for each country.
+With FD this only short term effects of policy stringency is, i.e. year to year differences within a country are used to estimate the effect. 

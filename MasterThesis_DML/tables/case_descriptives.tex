@@ -1,0 +1,28 @@
+% tab:case_descriptives, generated from data/02-Case Study/nachtigall_panel.csv
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Descriptive Statistics of the Case Study Panel (47 Countries, 2001--2021, $N=987$)}
+\label{tab:case_descriptives}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l *{7}{r}}
+\toprule
+Variable & Role & Mean & SD & Min & Max & \shortstack[r]{SD\\within} & \shortstack[r]{Within\\share} & \shortstack[r]{Two-way\\share} \\
+\midrule
+Log GHG emissions (kt CO\textsubscript{2}e) & Outcome & 11.83 & 1.70 & 7.50 & 16.47 & 0.131 & 0.006 & 0.006 \\
+CAPMF stringency, lagged (0--10) & Treatment & 2.26 & 1.46 & 0.09 & 6.00 & 1.202 & 0.679 & 0.057 \\
+Log GDP (PPP) & Control & 27.04 & 1.55 & 23.21 & 31.01 & 0.189 & 0.015 & 0.005 \\
+HP cycle of log GDP & Control & $-$0.00 & 0.03 & $-$0.13 & 0.20 & 0.032 & 1.000 & 0.543 \\
+Log population & Control & 16.56 & 1.78 & 12.56 & 21.07 & 0.064 & 0.001 & 0.001 \\
+Imports (\% of GDP) & Control & 44.32 & 25.41 & 9.35 & 181.89 & 6.311 & 0.062 & 0.044 \\
+Services (\% of GDP) & Control & 60.53 & 7.91 & 30.51 & 80.08 & 2.573 & 0.106 & 0.064 \\
+Rule of law & Control & 0.86 & 0.84 & $-$1.14 & 2.10 & 0.138 & 0.027 & 0.027 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\raggedright\textit{Note.} SD within: standard deviation of the deviations from the country mean; within share: share of the total variance that is within countries, i.e.\ the variation left after removing country fixed effects. Two-way share: share of the total variance left after removing country and year fixed effects, i.e.\ the variation that identifies the effect in the TWFE and PLPR models. The CAPMF index is shown before standardisation. The panel has no missing values.
+\end{minipage}
+\end{minipage}
+\end{center}

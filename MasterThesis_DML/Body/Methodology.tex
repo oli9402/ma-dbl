@@ -188,8 +188,8 @@ $m(X)/(1-m(X))$.
 
 In both cases, the remaining bias of $\hat\theta$ depends only on products of
 the estimation errors of the nuisance functions. It is therefore negligible
-relative to the sampling error of order $n^{-1/2}$ as long as the nuisance
-estimators converge sufficiently fast, for example faster than $n^{-1/4}$
+relative to the sampling error of order $n^{(-1/2)}$ as long as the nuisance
+estimators converge sufficiently fast, for example faster than $n^{(-1/4)}$
 each \parencite{chernozhukovDoubleDebiasedMachine2018}. This is what allows
 flexible but regularised ML methods to be used for the nuisance functions
 without invalidating inference on $\theta_0$.
@@ -199,7 +199,35 @@ without invalidating inference on $\theta_0$.
 
 Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{jamesIntroductionStatisticalLearning2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided randomly into $K$ folds of approximately same size: in each step, nuisance models are trained on $K-1$ subset and then used to make predictions on a different, held-out subset. This is repeated for $K$ times, so each fold becomes a held-out subset and therefore each $Y_i$ and $D_i$ has an out of fold prediction. In the standard DML approach, i.e. DML1, these prediction are used to residualize $Y$ and $D$ and used in their estimating equations. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
 
+\subsection{Asymptotic Properties of DML}
+\subsection{Measuring Error}
+To estimate what impact different choices in the DML framework has on the estimator of the true target parameter $\theta_0$, different error measures are used analog to \textcite{bachHyperparameterTuningCausal2024}. Bias is measured as the average difference between the estimated $\hat\theta$ and the true $\theta_0$ across $R$ repeated experiments:
+\begin{equation*}
+    \text{Bias} = \frac{1}{R}\sum_{r=1}^{R}(\hat\theta_r - \theta_0).
+\end{equation*}
 
+The root mean squared error (RSME) is also reported for the bias so since negative and positive bias could cancel each other out: 
+\begin{equation*}
+    RMSE_{Bias} = \frac{1}{R}\sum_{r=1}^{R}(\hat\theta_r - \theta_0).
+\end{equation*}
+Prediction error of nuisance functions are measured either using the out-of-sample RMSE in the outcome model: 
+
+\begin{equation*}
+    \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat y_i)^2},
+\end{equation*}
+
+\noindent or the out-of-sample log loss in the treatment model:
+
+\begin{equation*}
+    \text{LogLoss}_D = -\frac{1}{n}\sum_{i=1}^{n}\big(d_i\log(\hat d_i) + (1-d_i)\log(1-\hat d_i)\big),
+\end{equation*}
+
+\noindent where $d_i$ is the observed treatment and $\hat d_i$ is the predicted treatment probability for unit $i$. One noticeable difference to \textcite{bachHyperparameterTuningCausal2024} is that they measure error relative to oracle error of an estimator that knows the true nuisance functions, i.e. sampling error: 
+\begin{equation*}
+    \text{rRMSE} = \sqrt{\frac{MSE(\hat \theta)}{MSE(\hat \theta_{oracle})}}. 
+\end{equation*}
+
+Additionally, the coverage of the 95\% confidence interval is measured as the proportion of times the true $\theta_0$ is contained in the estimated confidence interval across $R$ repeated experiments. 
 % \subsection{Model Selection and Hyperparameter Tuning}
 
 
@@ -301,7 +329,7 @@ the first 10 of the 50 trials are drawn at random before TPE takes over.
 
 
 \paragraph{DML compared to conventional Estimators} 
-
+To explore whether classical estimators like linear regression, 
 %------------------------------------------
 
 
@@ -317,21 +345,21 @@ the first 10 of the 50 trials are drawn at random before TPE takes over.
 \subsection{Study Design: Applied Case Study}
 To get some insights in how DML framework can be applied to real world data where the ground truth is not known, this thesis includes an applied case study. In this case study the causal question of interest is whether climate related policy stringency impacts greenhouse gas emission. The reason for choosing this question is that it is an active research area with published studies which can be used for comparing effects. Additionally, standardized panel data is often publicy available which allows for incorporating panel extensions of the DML framework. Given that this is often analyzed on country level which limits sample size. Therefore, DML could be beneficial since it allows nonparametric estimation in high-dimensional settings. A common approach to analyzing whether climate related policy stringency impacts greenhouse gas emission is to fit a Two-Way Linear Regression model where country and year are included as fixed effects absorbing constant differences between countries and years \parencite{darcangeloIdentifyingTrackingClimate2024,nachtigallClimateActionsPolicies2024,frohmEnvironmentalPolicyStringency2023}. In such settings, estimating the impact of policy stringency uses within-country changes in policy stringency over time, after accounting for stable country differences and shocks common to all countries in a given year. 
 \paragraph{Overview}
-This case study closely follows \textcite{nachtigallClimateActionsPolicies2024} by using mostly the same data and control variables but allowing covariates to enter the model nonlinear using DML. The two way fixed effects model specificaiton is: 
+This case study closely follows \textcite{nachtigallClimateActionsPolicies2024} by using mostly the same data and control variables but allowing covariates to enter the model nonlinear using DML. The two way fixed effects model in \textcite{nachtigallClimateActionsPolicies2024} is specified as follows:  
 
-\begin{equation}
+\begin{equation*}
     GHG_{ct} = \beta CAPMF_{ct-1} + X'_{ct}\gamma + \delta_c + \delta_t + \varepsilon_{ct},
-\end{equation}
-\noindent where $X_{ct}$ are control variables for each country and time point (see \ref{tab:darcangelo_data}). $CAPMF_{ct-1}$ is the overall policy stringency for each country lagged by 1 year. $\delta_c$ and $\delta_t$ are fixed effects for the country and year. Fixed effects control for time-invariant differences between country as for example baseline level of policy stringency. And time specific shock common across countries for example Covid-19. The data is further described in chapter \ref{data}. The full list of variables included are specified in table. Inference is done using two-way clustered standard errors. 
+\end{equation*}
+\noindent where $X_{ct}$ are control variables for each country and time point $t$ (see \cref{tab:darcangelo_data}). $CAPMF_{ct-1}$ is the overall policy stringency for each country lagged by 1 year. $\delta_c$ and $\delta_t$ are fixed effects for the country and year. Country fixed effect controls for time-invariant differences between countries as for example baseline level of policy stringency. Year fixed effect control for time specific shock common across countries for example Covid-19. The data is further described in \cref{data}. The full list of variables included are specified in \cref{tab:darcangelo_data}. Inference was done using two-way clustered standard errors. 
 
 \paragraph{Modeling setting}
-Before applying a DML approach, the coefficients are compared to \textcite{nachtigallClimateActionsPolicies2024} by applying the same model and specification. Next, a partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is used to estimate the marginal effect of policy stringency on GHG emissions. To account for fixed effects in PLPR three approaches are described. All three are compared in here. Handling a second fixed effect for time is not specifically discussed in \textcite{clarkeDoubleMachineLearning2026} but adding year dummy variable, in this case study a dummy variable will be added as X 
+Before applying a DML approach, the coefficients are compared to \textcite{nachtigallClimateActionsPolicies2024} by applying the same model and specification. Next, a partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} was used to estimate the marginal effect of policy stringency on GHG emissions. To account for fixed effects in PLPR, the three approaches from \textcite{clarkeDoubleMachineLearning2026} are compared. Handling a second fixed effect for time is not specifically discussed in \textcite{clarkeDoubleMachineLearning2026}. In this study to account for years a dummy variable was added.
 
 
 \paragraph{ML Models for estimating Nuisance Functions} 
-The same ML model families are used to estimate nuisance functions. Since our target parameter is not binary regression version is used to estimate $\hat m_0$. 
+The same learners where used to estimate the nuisance functions as in the simulation part. Since our target parameter is not binary but ranged from $0$ to $1$, the regression version is used to estimate $\hat m_0$. 
 
 \paragraph{Data Splitting and Hyperparameter Tuning}
-The effect is estimated on country level with 48 countries. Since data is correlated within country, country specific data splitting is applied. To ensure robustness K-Fold cross-fitting was increased from the common $K=5$ to $K=10$ with multiple splitting repetition $n_rep = 10$ in both the tuning process and DML estimation process. In the tuning process the hyperparameter configuration with the lowest average RMSE is saved for the DML steps. For DML estimation process, estimating nuisance functions and estimating $\theta$ is repeated $n_rep = 10$ times with the median $\theta$ reported as final estimate. Tuning configuration are analog to the methodological evaluation 
+The effect is estimated on country level with 48 countries. Since data is correlated within country, country specific data splitting is applied \parencite{robertsCrossvalidationStrategiesData2017}. To ensure robustness K-Fold cross-fitting was increased from the common $K=5$ to $K=10$ with multiple splitting repetition \texttt{n\_rep = 10} in both the tuning process and DML estimation process. In the tuning process the hyperparameter configuration with the lowest average RMSE is saved for the DML steps. For DML estimation process, estimating nuisance functions and estimating $\theta$ is repeated \texttt{n\_rep = 10} times with the median $\theta$ reported as final estimate. Tuning configuration are analog to the methodological evaluation 
 
 

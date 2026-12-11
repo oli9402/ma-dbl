@@ -75,6 +75,9 @@
 }\usepackage{adjustbox}
 \usepackage{xcolor}
 \usepackage{amsfonts}
+\usepackage{todonotes}
+\usepackage{subcaption}
+
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage[acronym]{glossaries}
@@ -83,7 +86,7 @@
 %\input{glossary_acronyms}
 \usepackage{rotating}
 \DeclareDelayedFloatFlavor{sidewaystable}{table}
-
+\usepackage[capitalise,noabbrev]{cleveref} 
 %_____________________
 \usepackage[style=apa,sortcites=true,sorting=nyt,backend=biber, babel=other]{biblatex}
 \DeclareLanguageMapping{american}{american-apa}
@@ -201,11 +204,13 @@
 \input{Body/Introduction}
 \clearpage
 
+\input{Body/Research Questions}
+\clearpage
+
 \input{Body/LiteratureReview}
 \clearpage
 
-\input{Body/Research Questions}
-\clearpage
+
 
 \input{Body/Methodology}
 \clearpage

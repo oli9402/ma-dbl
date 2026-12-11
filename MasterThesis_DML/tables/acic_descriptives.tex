@@ -1,0 +1,56 @@
+% tab:acic_descriptives, generated from results/experiments (scratchpad make_tables.py)
+\begin{center}
+\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1}\footnotesize
+\captionof{table}{Descriptive Statistics per DGP, ACIC 2019 (Median over 100 Datasets)}
+\label{tab:acic_descriptives}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{r *{10}{>{\raggedleft\arraybackslash}X}}
+\toprule
+ & & & & & \multicolumn{3}{c}{Balance ($|$SMD$|$)} & \multicolumn{2}{c}{Overlap} & \\
+\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+DGP & $n$ & $p$ & Treated (\%) & SD($Y$) & Mean & Max & $>$0.1 (\%) & $\hat m \notin [0.05, 0.95]$ (\%) & ESS (\%) & ATE \\
+\midrule
+\multicolumn{11}{l}{\textit{Low-dimensional setting}} \\
+29 & 5735 & 26 & 31.0 & 20.05 & 0.12 & 0.44 & 48 & 0.54 & 64 & 4.00 \\
+30 & 5735 & 26 & 68.4 & 24.59 & 0.14 & 0.87 & 46 & 0.05 & 65 & 10.00 \\
+31 & 5735 & 26 & 59.8 & 18.38 & 0.15 & 1.01 & 46 & 6.54 & 16 & 2.00 \\
+32 & 5735 & 26 & 45.5 & 12.58 & 0.06 & 0.41 & 15 & 0.00 & 95 & 2.53 \\
+37 & 500 & 22 & 17.4 & 5.54 & 0.18 & 0.62 & 68 & 0.20 & 49 & 4.00 \\
+38 & 500 & 22 & 14.4 & 1.43 & 0.19 & 0.70 & 68 & 1.40 & 38 & 2.50 \\
+39 & 500 & 22 & 32.5 & 14.15 & 0.09 & 0.26 & 41 & 0.00 & 86 & 6.27 \\
+40 & 500 & 22 & 73.6 & 6.28 & 0.10 & 0.26 & 41 & 0.00 & 77 & 6.96 \\
+57 & 649 & 31 & 36.7 & 1.24 & 0.12 & 0.31 & 55 & 0.00 & 87 & 0.50 \\
+58 & 649 & 31 & 68.9 & 1.44 & 0.13 & 0.64 & 40 & 0.46 & 65 & 1.00 \\
+59 & 649 & 31 & 51.9 & 1.25 & 0.16 & 0.76 & 56 & 0.31 & 71 & $-$0.80 \\
+60 & 649 & 31 & 71.0 & 1.20 & 0.11 & 0.39 & 45 & 0.00 & 81 & 1.69 \\
+61 & 649 & 29 & 66.3 & 3.07 & 0.16 & 0.74 & 48 & 0.00 & 88 & 2.00 \\
+62 & 649 & 29 & 71.6 & 2.49 & 0.12 & 0.79 & 41 & 0.15 & 58 & 2.00 \\
+63 & 649 & 29 & 49.9 & 2.74 & 0.28 & 1.53 & 62 & 4.01 & 47 & $-$2.00 \\
+64 & 649 & 29 & 56.2 & 3.25 & 0.10 & 0.35 & 38 & 0.00 & 90 & 3.62 \\
+\addlinespace
+\multicolumn{11}{l}{\textit{High-dimensional setting}} \\
+1 & 1000 & 200 & 57.5 & 2.38 & 0.06 & 0.21 & 15 & 0.00 & 98 & 0.20 \\
+2 & 1000 & 200 & 43.2 & 1.33 & 0.06 & 0.35 & 16 & 0.00 & 96 & 0.80 \\
+3 & 1000 & 200 & 45.8 & 1.41 & 0.06 & 0.23 & 21 & 0.00 & 96 & $-$0.80 \\
+4 & 2000 & 200 & 51.8 & 1.75 & 0.04 & 0.17 & 6 & 0.00 & 99 & 2.10 \\
+5 & 2000 & 200 & 38.9 & 2.31 & 0.04 & 0.22 & 8 & 0.00 & 93 & $-$0.34 \\
+6 & 1000 & 200 & 48.8 & 4.19 & 0.05 & 0.30 & 14 & 0.00 & 98 & $-$1.10 \\
+7 & 2000 & 200 & 62.0 & 1.29 & 0.04 & 0.34 & 8 & 0.00 & 90 & 0.00 \\
+8 & 1000 & 200 & 62.2 & 0.73 & 0.06 & 0.29 & 16 & 0.00 & 94 & $-$1.43 \\
+9 & 2000 & 200 & 53.0 & 10.93 & 0.04 & 0.40 & 7 & 0.00 & 96 & 12.62 \\
+10 & 2000 & 200 & 36.2 & 4.99 & 0.05 & 0.44 & 9 & 0.00 & 87 & 9.13 \\
+11 & 2000 & 200 & 44.6 & 15.72 & 0.05 & 0.35 & 11 & 0.05 & 84 & 10.77 \\
+12 & 2000 & 200 & 33.7 & 5.76 & 0.04 & 0.26 & 7 & 0.00 & 87 & $-$3.16 \\
+13 & 2000 & 200 & 67.5 & 1.28 & 0.05 & 0.28 & 8 & 0.00 & 87 & $-$0.85 \\
+14 & 1000 & 200 & 48.4 & 58.90 & 0.06 & 0.65 & 17 & 0.00 & 86 & 61.11 \\
+15 & 2000 & 200 & 45.8 & 1.23 & 0.06 & 0.40 & 12 & 0.00 & 87 & $-$0.16 \\
+16 & 2000 & 200 & 49.6 & 3.97 & 0.07 & 0.32 & 24 & 0.50 & 74 & 1.00 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\raggedright\textit{Note.} SMD: absolute standardised mean difference between treated and control units per covariate (covariates with zero variance excluded). Overlap: out-of-fold propensity score of the lasso logistic regression (5 folds), truncated at [0.01, 0.99]; ESS: effective sample size of the inverse propensity weights in \% of $n$. ATE: mean true ATE. No dataset contains missing values.
+\end{minipage}
+\end{minipage}
+\end{center}

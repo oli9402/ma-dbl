@@ -1,2 +1,11 @@
-\section{Conclusion}
-\textit{To be completed.}
+\section{Conclusion}\label{conclusion}
+
+This thesis evaluated DML in a simulation study on the 32 ACIC 2019 DGPs with continuous outcome and applied it to the effect of climate policy stringency on GHG emissions.
+
+With respect to Research Question \ref{rq:one}, the learner used for the nuisance functions has a large effect on the recovery of the ATE, whereas the tuning strategy has little effect. Linear learners fail where confounding is strongly nonlinear, and XGBoost is less accurate than the lasso where the nuisance functions are sparse and the samples are small. Bayesian optimisation found slightly better hyperparameters than random search, but this hardly changed the causal estimates. Short stacking of a linear model, the lasso and XGBoost was the most robust choice in both settings, with the lowest pooled RMSE and a coverage close to the nominal level in the low-dimensional setting. In the high-dimensional setting all estimators undercovered, owing to bias in individual DGPs and not to underestimated standard errors. The PLR and the IRM each failed in DGPs whose effect structure they did not match.
+
+With respect to Research Question \ref{rq:two}, DML was clearly more accurate than the difference in means and IPW. Compared with OLS, DML with flexible learners protected against nonlinear confounding, but gave no or only a small gain in accuracy in the typical, largely linear DGP.
+
+With respect to Research Question \ref{rq:three}, the replication of the TWFE model of \textcite{darcangeloIdentifyingTrackingClimate2024} gives an effect of $-8.9\%$ per standard deviation of stringency, and DML with the within-group transformation and short stacking gives almost the same effect ($-8.6\%$). Allowing the controls to enter nonlinearly thus confirms the original result. The effect disappears with first differences, however, so that it should be interpreted as a long-run association within countries.
+
+Overall, DML is a robust but not automatic improvement over conventional estimators. Its results depend on the learner and the causal model, and they are most reliable when several learners are combined and when the estimates are compared across causal models and identification strategies.
