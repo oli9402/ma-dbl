@@ -2,7 +2,7 @@
 
 \section{Methodology}\label{Methodology}
 
-The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction-focused machine learning (ML) methods without allowing regularization bias to enter the estimation of the target parameter in a meaningful way. This is an important property since it allows constructing valid confidence intervals. DML achieves this property by using score functions in the estimating equation of the target parameter that are Neyman orthogonal. Additionally, DML uses cross-fitting procedures to reduce overfitting that can happen when using flexible ML methods. 
+The DML framework of \textcite{chernozhukovDoubleDebiasedMachine2018} estimates a low-dimensional target parameter $\theta_0$, such as a treatment effect, in the presence of a potentially high-dimensional nuisance parameter $\eta_0$ that is learned with prediction-focused machine learning (ML) methods without allowing regularization bias to enter the estimation of the target parameter in a meaningful way. This mitigation of regularization bias is an important property since it allows constructing valid confidence intervals. DML achieves this property by using score functions in the estimating equation of the target parameter that are Neyman orthogonal. Additionally, DML uses cross-fitting procedures to reduce overfitting that can happen when using flexible ML methods. 
 
 \subsection{Estimating Equation in Double Machine Learning}\label{Estimation Equation}
 In DML, the true target parameter $\theta_0$ is given as the solution to the following moment condition \parencite{chernozhukovCausalInferenceML2026}:
@@ -10,49 +10,50 @@ In DML, the true target parameter $\theta_0$ is given as the solution to the fol
     E\big[\psi(W;\theta_0,\eta_0)\big] = 0 ,
     \label{eq:moment}
 \end{equation}
-where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and covariates $X$, $\psi$ is the score function and $\eta_0$ are nuisance functions that help identify $\theta_0$ but are not of interest per se. The estimator $\hat\theta$ is found by solving the estimating equation 
+where $W = (Y,D,X)$ denotes a random vector with outcome $Y$, treatment $D$ and covariates $X$, $\psi$ is the score function and $\eta_0$ are nuisance functions that help identify $\theta_0$ but are not of interest per se. The estimator $\hat\theta$ is defined by solving the estimating equation 
 \begin{equation}
     \frac{1}{n}\sum_{i=1}^{n}\psi(W_i;\hat\theta,\hat\eta) = 0,
     \label{eq:estimating_eq}
 \end{equation}
-which is the sample analog of the moment condition \ref{eq:moment} that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and plugin into \ref{eq:estimating_eq}.
+which is the sample analog of the moment condition (\ref{eq:moment}) that identifies the true target parameter. Since $\eta_0$ is unknown the nuisance functions $\hat \eta$ must be estimated from observed data and enters into (\ref{eq:estimating_eq}) as a replacement for $\eta_0$.
 
-DML can be used with different causal models depending on assumptions made about the data generating process and treatment variable. The structure of the estimating equation \ref{eq:estimating_eq} is the same across different causal models: setting the average of a score equal to zero is used to estimate a target parameter. What differs are the score functions that are implied by the causal model and treatment variables.  
-The causal models used in this thesis, the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR) and DML difference-in-differences (DiD), all share this structure. 
-
+DML can be used with different causal models depending on assumptions made about the data generating process and treatment variable. The structure of the estimating equation (\ref{eq:estimating_eq}) is the same across different causal models: setting the average of a score equal to zero is used to estimate a target parameter. What differs are the score functions that are implied by the causal model and treatment variables.  
+The causal models used in this thesis all share this structure: the partially linear regression (PLR), the interactive regression model (IRM), the partially linear panel regression (PLPR). 
 
 
 
 \paragraph{Causal Model and Score Function in PLR}
 PLR \parencite{robinsonRootNConsistentSemiparametricRegression1988} assumes that the target parameter affects the outcome in a constant way independent of covariates (i.e., linear and additive) and can be written as: 
-\begin{equation}
-    Y = \theta_0 D + g(X) + \epsilon ,  \quad E[\epsilon | D, X] = 0, 
-    \label{eq:plm}
-\end{equation}
-\noindent where $D$ can be a binary or continuous treatment variable of interest, $X$ is a potential high-dimensional vector of control variables and $g(X)$ allows $X$ to enter the model nonlinear. 
-In the first stage of DML the true nuisance functions $\eta_0 = (m_0,g_0)$ which are defined as the conditional expectations of outcome or treatment given X: 
+\begin{equation*}
+\begin{aligned}
+    Y &= \theta_0 D + g_0(X) + U \quad & E[U \mid X, D] &= 0,\\
+    D &= m_0(X) + V,             & E[V \mid X] &= 0      
+\end{aligned}
+\label{eq:plm}
+\end{equation*}
+\noindent where $D$ can be a binary or continuous treatment variable of interest, $X$ is a potential high-dimensional vector of control variables and $g_0(X)$ allows $X$ to enter the model nonlinear. Furthermore, $E[U \mid X, D] = 0$, which implies that the effect of $D$ on $Y$ is unconfounded given $X$ and $V$ is mean independent given $X$. These assumptions about the error terms are important for making the score Neyman orthogonality \parencite{chernozhukovCausalInferenceML2026}. 
+
+In the first stage of DML the true nuisance functions $\eta_0 = (m_0,\ell_0)$ which are defined as the conditional expectations of outcome or treatment given X: 
 \begin{align}
-    \hat m_0(X) &= E[D|X], \label{eq:treatment_model} \\
-    \hat \ell_0(X) &= E[Y|X], \label{eq:outcome_model}
+    m_0(X) &= E[D|X], \label{eq:treatment_model} \\
+    \ell_0(X) &= E[Y|X], \label{eq:outcome_model}
 \end{align}
-are estimated using ML methods of choice. In cases where the treatment variable is binary, equation \ref{eq:treatment_model} is the propensity score for each unit. These are learned by predicting treatment $D$ using covariates $X$. Equation \ref{eq:outcome_model} is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as they are sufficiently high quality meaning that the product of their estimation error vanishes faster than $n^{-1/2}$ \parencite{chernozhukovCausalInferenceML2026}.
-The nuisance functions are then used to residualize $Y$ and $D$: 
-\begin{align*}
-    \tilde D_i &= D_i - \hat m(X_i), \\
-    \tilde Y_i &= Y_i - \hat \ell(X_i). 
-\end{align*}
-In a second stage residualized $\tilde Y$ is regresed onto $\tilde D$, the resulting regression coefficent is then interpreted as causal treatment effect given the assumptions of unconfoundenss, overlap and SUTVA hold. This approach of residualizing leads to a score function with Neyman orthogonality property: 
+are estimated using ML methods of choice. In cases where the treatment variable is binary, equation (\ref{eq:treatment_model}) is the propensity score of $D=1$ and is learned by predicting treatment $D$ using covariates $X$. Equation (\ref{eq:outcome_model}) is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as each nuisance converges faster than $n^{(-1/4)}$ \parencite{chernozhukovCausalInferenceML2026}.
+The nuisance functions are then used to residualize $Y$ and $D$ resulting in the following score function: 
 \begin{equation*}
     \psi(W;\theta,\eta) =
     \underbrace{\Big(Y - \ell(X) - \theta\big(D - m(X)\big)\Big)}_{\text{remaining outcome error}}
     \underbrace{\big(D - m(X)\big)}_{\text{treatment residual}}
 \end{equation*}
-Setting the expected score function eqaul to zero identifyies the target paraemeter $\theta$ and in the sample analoge takes the following form with its closed form solution: 
+Setting the expected score function equal to zero identifies the target parameter $\theta$ and in the sample analog takes the following form with its closed form solution:
 \begin{equation*}
     \frac{1}{n}\sum_{i=1}^{n} \big(\tilde Y_i - \tilde D_i\hat\theta\big)\,\tilde D_i = 0
     \quad\Longrightarrow\quad
     \hat\theta = \frac{\sum_{i=1}^{n} \tilde D_i \tilde Y_i}{\sum_{i=1}^{n} \tilde D_i^2} .
 \end{equation*}
+Put short, PLR is a linear regression using residualized $\tilde Y$ and $\tilde D$. The resulting regression coefficient is then interpreted as causal treatment effect given the assumptions of unconfoundenss, overlap and SUTVA hold. 
+
+
 
 
 
@@ -60,29 +61,28 @@ Setting the expected score function eqaul to zero identifyies the target paraeme
 %%%%-----------------
 
 \paragraph{Causal Model and Score Function in IRM}
-With interactive regression model the treatment variable is expected to be binary, $D \in {0,1}$ but is allowed to interact with covariates $X$ implying that the effect of $D$ is assumed to be heterogenous across $X$ \parencite{chernozhukovCausalInferenceML2026}. The causal model takes the form: 
+With interactive regression model the treatment variable $D$ is expected to be binary but is allowed to interact with covariates $X$ implying that the effect of $D$ is assumed to be heterogenous across $X$ \parencite{chernozhukovCausalInferenceML2026}. The causal model takes the form:
+\begin{align*}
+    Y &= g_0(D,X) + U,       &\quad E[U \mid X,D] &= 0, \\
+    D &= m_0(X) + V,  &\quad E[V \mid X] &= 0,
+\end{align*}
 
+\noindent with
 \begin{align}
-    Y &= g_0(D,X) + U, \quad \mathbb{E}(U|X,D) = 0, \\
-    D &= m_0(X) + \tilde D, \quad \mathbb{E}(\tilde D|X) = 0,
+    g_0(D,X) &= E[Y \mid X,D], \label{eq:CEF}\\
+    m_0(X)   &= E[D \mid X] = P[D=1 \mid X]. \label{eq:pp}
 \end{align}
 
-\noindent with 
-\begin{align}
-    g_0(D,X) &= E[Y|X,D], \label{eq:CEF}\\
-    m_0(X) &= E[Y|D] = P[D=1|X]. \label{eq:pp} 
-\end{align}
+Equation (\ref{eq:CEF}) is the conditional expectation function of $Y$ given $D$ and $X$. Recall that given the potential outcome framework this would suffice to identify the average treatment effect (ATE): $\theta_0 = E[g_0(1,X)- g_0(0,X)]$. Unfortunately, this is not Neyman orthogonal and the errors in estimating (\ref{eq:CEF}) or (\ref{eq:pp}) would bias $\theta$ \parencite{chernozhukovCausalInferenceML2026}. The score function in IRM therefore adds a correction term based on the inverse of the propensity score $m_0(X)$ which on average eliminates bias in the plug-in effect:
 
- Equation \ref{eq:CEF} is the conditional expectation function of $Y$ given $D$ and $X$. Recall that this would suffice to identify the average treatment effect (ATE): $\theta_0 = E[g_0(1,X)- g_0(0,X)]$. Unfortunately, this is not Neyman orthogonal and the errors in estimating \ref{eq:CEF} or \ref{eq:pp} would bias $\theta$ \parencite{chernozhukovCausalInferenceML2026}. The score function in IRM therefore adds a correction term based on the inverse of the propensity score $m_0(X)$:
-
-\begin{equation}
+\begin{equation*}
     \psi(W;\theta,\eta) =
     \underbrace{g(1,X) - g(0,X)}_{\substack{\text{plug-in}\\\text{effect}}}
     + \underbrace{\frac{D\big(Y - g(1,X)\big)}{m(X)}}_{\substack{\text{correction}\\\text{(treated)}}}
     - \underbrace{\frac{(1-D)\big(Y - g(0,X)\big)}{1 - m(X)}}_{\substack{\text{correction}\\\text{(controls)}}}
     - \underbrace{\theta}_{\substack{\text{target}\\\text{parameter}}},
     \label{eq:score_irm}
-\end{equation}
+\end{equation*}
 
 
 \noindent where $\theta$ can be estimated by: 
@@ -97,6 +97,9 @@ With interactive regression model the treatment variable is expected to be binar
     \label{eq:theta_irm}
 \end{equation}
 
+Equation (\ref{eq:theta_irm}) is called the Augmented Inverse Probability Weighting (AIPW) estimator with two ingredients. The outcome model $\hat g(1,X_i) - \hat g(0,X_i)$ estimates both potential outcomes $Y(1)$ and $Y(0)$ given $X_i$ which results in a causal effect for $i$. If the outcome model has no bias then both correction terms will equal to zero on average since the causal model IRM assumes $E[U|X,D] = 0$. If there is bias the correction term will on average eliminate this bias through weighted residuals.  
+
+
 %%%%-----------------
 
 
@@ -106,44 +109,46 @@ With interactive regression model the treatment variable is expected to be binar
 \paragraph{Causal Model and Score Function in PLPR} 
 
 Partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is a third causal model used in this thesis. It handles panel data where all units have multiple correlated observations across time. PLPR extends the PLM \parencite{robinsonRootNConsistentSemiparametricRegression1988} to panel data by adding two fixed effects $a_i$ and $\gamma_i$ for each unit $i$ to learn unobserved time invariant heterogeneity of a unit that most likely confounds both $D$ and $Y$: 
-\begin{align}
-    Y_{it} &= D_{it}\theta_0 + g_1(X_{it}) + a_i + U_{it}, \quad  \mathbb{E}(U_{it}|D_{it},X_{it},a_i) = 0,  \\
-    D_{it} &= m_1(X_{it}) + \gamma_i + V_{it}, \quad \mathbb{E}(V_{it}|X_{it},\gamma_i) = 0,
-\end{align}
-\noindent \textcite{clarkeDoubleMachineLearning2026} explore three possibilities of removing individual heterogeneity, i.e fixed effects, from the model. The authors suggest using first differences (FD) to remove the fixed effects since they showed to be more robust across different learners and further doesn't rely on additional assumptions. FD removes the fixed effects by subtracting lagged values within units with the cost of losing the first time period in the model. With FD fixed effects are not estimated in the first place but rather eliminated through data transformation. When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects is common \parencite[e.g.,][]{EnvironmentalPolicyStringency2023}. For example countries with high institutional quality could already have low emissions and stringent emission policies. Without fixed effects baseline differences would be mixed with policy effects. Fixed effects only use information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. Still, time varying changes will not be removed by fixed effects and must be controlled for. 
-
-\begin{align}
-    \psi(W;\theta;\eta) = (\tilde Y_{it}- l(\tilde Z_{it})- \theta(\tilde D_{it}-m(\tilde Z_{it})))(\tilde D_{it}- m(\tilde Z_{it}))
-\end{align}
-
-
-\paragraph{Causal Model and Score Function in DML DiD} 
-The last causal model in used in this thesis is a DML extension \parencite{changDoubleDebiasedMachine2020} of the doubly robust DiD score of \textcite{callawayDifferenceinDifferencesMultipleTime2020}. Canonical Difference-in-Differences uses a 2x2 structure with a pre- and post-treatment time period and a control and treatment group \parencite{chernozhukovCausalInferenceML2026}. To identify the ATET, the average changes in outcome of groups are compared between time periods. 
-The difference in outcome change can be considered the ATET given the assumptions hold that the treatment group would have followed the same trend as the control group in absence of treatment, i.e. parallel trends assumption, and expecting treatment doesn't impact pre-treatment outcome, i.e. no anticipation. The change in difference of the control group can then be used as the counterfactual change of the treatment group. 
-In DML DiD we can relax the DiD assumptions to be imposed only on groups with identical pre-treatment values of $X$ while assuming overlap. 
-The Neyman orthogonal score function is: 
+\begin{align*}
+    Y_{it} &= D_{it}\theta_0 + g_1(X_{it}) + a_i + U_{it}, \quad  E[U_{it} \mid D_{it},X_{it},a_i] = 0,  \\
+    D_{it} &= m_1(X_{it}) + \gamma_i + V_{it}, \quad E[V_{it} \mid X_{it},\gamma_i] = 0,
+\end{align*}
+\noindent Exploiting the panel structure relaxes the unconfoundedness assumption: rather than requiring all confounders to be observed, it suffices that unobserved confounders are time-invariant, as these are absorbed by the unit fixed effects. \textcite{clarkeDoubleMachineLearning2026} explore three possibilities of removing or accounting for the fixed effects and results in a normal PLR. The first approach is to use first differences (FD) to remove unobserved confounding. FD subtracts lagged values within units with the cost of losing the first time period in the model. With FD fixed effects are not estimated in the first place but rather eliminated through data transformation. The second approach, within groups (WG), transforms the data by demeaning every variable within a unit by subtracting the mean value over time of a given variable: 
 
 \begin{equation}
-    \psi(W;\theta,\eta) =
-    \underbrace{\frac{D-m(X)}{p\big(1-m(X)\big)}}_{\substack{\text{treatment}\\\text{weight}}}
-    \underbrace{\big(\Delta Y - g(0,X)\big)}_{\substack{\text{deviation from}\\\text{counterfactual trend}}}
-    - \underbrace{\frac{D}{p}\,\theta}_{\substack{\text{target}\\\text{parameter}}}
-    \label{eq:score_did}
+    \tilde{Y}_{it} = Y_{it} - \bar{Y}_i, \qquad
+    \tilde{D}_{it} = D_{it} - \bar{D}_i, \qquad
+    \tilde{X}_{it} = X_{it} - \bar{X}_i.
+    \label{eq:wg_transformation}
 \end{equation}
 
-with $\theta$ estimated by: 
-\begin{equation}
-    \hat\theta = \frac{1}{n}\sum_{i=1}^{n}
-    \frac{D_i - \hat m(X_i)}{\hat p\,\big(1-\hat m(X_i)\big)}\big(\Delta Y_i - \hat g(X_i)\big)
-    \label{eq:theta_did}
-\end{equation}
+The third approach, correlated random effects (CRE), is not a data transformation but rather extends $X$ with every time average of $X$ in a given unit with the assumption that these unobserved confounding is represented in a units average over time. 
+The authors suggest using first differences (FD) to remove the fixed effects since they showed to be more robust across different learners and further doesn't rely on additional assumptions.
 
-%\textcite{robinsonRootNConsistentSemiparametricRegression1988} estimates the PLM by partialling out the covariates, using nonparametric kernel regression to estimate the nuisance functions. Kernel estimators, however, suffer from the curse of dimensionality and perform poorly when the number of covariates is large. For such high-dimensional settings, \textcite{belloniInferenceTreatmentEffects2014} propose a post-double-selection approach: LASSO is used to select relevant controls in both the outcome and the treatment equation, and the treatment effect is then estimated by OLS on the union of selected covariates. This allows the number of covariates $p$ to exceed the sample size $n$. The approach, however, relies on approximate sparsity, meaning that both the outcome and the treatment can be well approximated by a linear combination of a small number of covariates. This assumption may fail in many applications, for instance when the outcome and treatment depend on many covariates with small effects, or when the nuisance
-%functions involve complex nonlinearities and interactions that are not captured
-%by a sparse linear combination of a pre-specified set of possibly transformed covariates. 
-%The DML framework generalizes these previous ideas, to allow flexible nonlinear methods that excel at predictive tasks and allows use of broader class of causal models for example IRM \parencite{bachHyperparameterTuningCausal2024}. Flexible ML methods have the potential to overfit the data \parencite{jamesIntroductionStatisticalLearning2013}, DML framework mitigates this issue by applying cross-fitting in the predicting tasks \parencite{chernozhukovDoubleDebiasedMachine2018}. Using ML methods like neural nets and random forests do not rely on sparsity assumptions and can learn complex and nonlinear transformations and relationships among variables to maximize the predictive performance without the need for pre-specified models \parencite{jamesIntroductionStatisticalLearning2013}. DML has three important properties: (i) it allows for flexible ML methods to estimate nuisance functions, (ii) it is robust to overfitting of the nuisance functions, and (iii) it allows for valid statistical inference on the target parameter \parencite{ahrensIntroductionDoubleDebiased2025}.
-%To achieve these properties, DML relies on two key ingredients  (i) the Neyman orthogonality condition and (ii) cross-fitting \parencite{chernozhukovDoubleDebiasedMachine2018} which will be discussed in \ref{Neyman Orthogonality Condition} and \ref{Cross Fitting}.
+When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects regression is common \parencite[e.g.,][]{EnvironmentalPolicyStringency2023}. Without fixed effects baseline differences would be mixed with policy effects. For example, countries with high institutional quality could already have low emissions and stringent emission policies. Fixed effects regression only uses information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. \textcite{clarkeDoubleMachineLearning2026} describe a one-way fixed effect adaption of DML while commonly a two-way fixed effect (TWFE) regression is applied in analyzing policies. A TWFE regression accounts for not only for unobserved confounding between units but also for common time based shocks confounding like for example COVID-19. 
 
+
+
+% \paragraph{Causal Model and Score Function in DML DiD} 
+% The last causal model in used in this thesis is a DML extension \parencite{changDoubleDebiasedMachine2020} of the doubly robust DiD score of \textcite{callawayDifferenceinDifferencesMultipleTime2020}. Canonical Difference-in-Differences uses a 2x2 structure with a pre- and post-treatment time period and a control and treatment group \parencite{chernozhukovCausalInferenceML2026}. To identify the ATET, the average changes in outcome of groups are compared between time periods. 
+% The difference in outcome change can be considered the ATET given the assumptions hold that the treatment group would have followed the same trend as the control group in absence of treatment, i.e. parallel trends assumption, and expecting treatment doesn't impact pre-treatment outcome, i.e. no anticipation. The change in difference of the control group can then be used as the counterfactual change of the treatment group. 
+% In DML DiD we can relax the DiD assumptions to be imposed only on groups with identical pre-treatment values of $X$ while assuming overlap. 
+% The Neyman orthogonal score function is: 
+
+% \begin{equation}
+%     \psi(W;\theta,\eta) =
+%     \underbrace{\frac{D-m(X)}{p\big(1-m(X)\big)}}_{\substack{\text{treatment}\\\text{weight}}}
+%     \underbrace{\big(\Delta Y - g(0,X)\big)}_{\substack{\text{deviation from}\\\text{counterfactual trend}}}
+%     - \underbrace{\frac{D}{p}\,\theta}_{\substack{\text{target}\\\text{parameter}}}
+%     \label{eq:score_did}
+% \end{equation}
+
+% with $\theta$ estimated by: 
+% \begin{equation}
+%     \hat\theta = \frac{1}{n}\sum_{i=1}^{n}
+%     \frac{D_i - \hat m(X_i)}{\hat p\,\big(1-\hat m(X_i)\big)}\big(\Delta Y_i - \hat g(X_i)\big)
+%     \label{eq:theta_did}
+% \end{equation}
 
 
 \subsection{Neyman Orthogonality}\label{Neyman Orthogonality Condition}
