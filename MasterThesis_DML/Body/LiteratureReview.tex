@@ -23,8 +23,6 @@ Hyperparameter Tuning is a computation expensive task and trying every possible 
 BO is a model based algorithm that models the tuning process as an optimization problem and uses past trials to update its model (see \ref{Methodology} for more details). 
 \textcite{bachHyperparameterTuningCausal2024} use a GS approach but suggest more advanced hyperparameter tuning approaches like BO for further exploration. 
 
-\subsection{DML Compared with Traditional Estimation Methods}
-
 
 \subsection{DML for Panel Data}
 Extending the DML framework to account for repeated cross-sectional or panel data is an active research area. Especially, panel data is beneficial in identifying and estimating a causal effect since procedures like differencing allow eliminating time-constant unobservable effects \parencite{wooldridgeEconometricAnalysisCross2010}. Nevertheless, two problems arise with panel data in a cross-sectional DML framework \parencite{fuhrDoubleMachineLearning2024}. First, units have correlated observations and are not independent anymore this needs to be considered when using cross-fitting \parencite{robertsCrossvalidationStrategiesData2017}. Secondly, the cross-sectional DML framework has be adapted to make use of panel data and removing time-constant unobserved heterogeneity between units. 

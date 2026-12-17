@@ -107,4 +107,18 @@ Short Stacking
 \end{tabularx}
 \end{table}
 
+\subsection{Nuisance Loss and CI Width by Causal Model}\label{app:rho_ci_models}
+
+\begin{figure}[htbp]
+\centering
+    \includegraphics[width=\linewidth]{figures/acic_within_dgp_rho_ci_low_models.pdf}
+    \caption[Within-DGP Correlation of Nuisance Losses and CI Width by Causal Model]{Within-DGP Spearman correlation of the nuisance losses with the width of the 95\% confidence interval in the low-dimensional setting, separately for the PLR and the IRM. For each DGP and causal model, the correlation is computed over all fits of the DGP (all learners and 100 datasets). Dashed lines: median over the DGPs per causal model.}
+    \label{fig:acic_within_dgp_rho_ci_low_models}
+\end{figure}
+
 %\gls{ate}
+
+
+\subsection{Deviations from the preliminary study}
+
+The design of this thesis deviates from the preliminary study in three respects. First, the planned research question on recovering the experimental ATE of \textcite{lalondeEvaluatingEconometricEvaluations1986} with DML was dropped for reasons of time, so that the remaining analyses could be carried out in full. Second, the case study was changed from the construction of an own panel data set to the replication of an established study, \textcite{nachtigallClimateActionsPolicies2024}. Without domain knowledge in climate policy, the selection of confounders, the only assumption that DML cannot relax, is the most critical step of the analysis. A replication adopts a specification that domain experts have chosen and justified, and it provides a benchmark against which the DML estimates can be compared. This sets the focus of the thesis on DML as a framework rather than climate policies and so no literature review was conducted. 

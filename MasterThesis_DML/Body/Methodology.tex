@@ -108,12 +108,12 @@ Equation (\ref{eq:theta_irm}) is called the Augmented Inverse Probability Weight
 
 \paragraph{Causal Model and Score Function in PLPR} 
 
-Partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is a third causal model used in this thesis. It handles panel data where all units have multiple correlated observations across time. PLPR extends the PLM \parencite{robinsonRootNConsistentSemiparametricRegression1988} to panel data by adding two fixed effects $a_i$ and $\gamma_i$ for each unit $i$ to learn unobserved time invariant heterogeneity of a unit that most likely confounds both $D$ and $Y$: 
+Partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} is the third causal model used in this thesis. It handles panel data where all units have multiple correlated observations across time. PLPR extends the PLM \parencite{robinsonRootNConsistentSemiparametricRegression1988} to panel data by adding two fixed effects $a_i$ and $\gamma_i$ for each unit $i$ to learn unobserved time invariant heterogeneity of a unit that most likely confounds both $D$ and $Y$: 
 \begin{align*}
     Y_{it} &= D_{it}\theta_0 + g_1(X_{it}) + a_i + U_{it}, \quad  E[U_{it} \mid D_{it},X_{it},a_i] = 0,  \\
     D_{it} &= m_1(X_{it}) + \gamma_i + V_{it}, \quad E[V_{it} \mid X_{it},\gamma_i] = 0,
 \end{align*}
-\noindent Exploiting the panel structure relaxes the unconfoundedness assumption: rather than requiring all confounders to be observed, it suffices that unobserved confounders are time-invariant, as these are absorbed by the unit fixed effects. \textcite{clarkeDoubleMachineLearning2026} explore three possibilities of removing or accounting for the fixed effects and results in a normal PLR. The first approach is to use first differences (FD) to remove unobserved confounding. FD subtracts lagged values within units with the cost of losing the first time period in the model. With FD fixed effects are not estimated in the first place but rather eliminated through data transformation. The second approach, within groups (WG), transforms the data by demeaning every variable within a unit by subtracting the mean value over time of a given variable: 
+\noindent Exploiting the panel structure relaxes the unconfoundedness assumption: rather than requiring all confounders to be observed, it suffices that unobserved confounders are time-invariant, as these are absorbed by the unit fixed effects. \textcite{clarkeDoubleMachineLearning2026} explore three possibilities of removing or accounting for the fixed effects and reduced the problem to a standard PLR. The first approach is to use first differences (FD) to remove unobserved confounding. FD subtracts lagged $Y$ and $D$ within units. With FD fixed effects are not estimated in the first place but rather eliminated through data transformation. The same goes for the second approach, within groups (WG). WG transforms the data by demeaning every variable within a unit by subtracting the mean value over time of a given variable: 
 
 \begin{equation}
     \tilde{Y}_{it} = Y_{it} - \bar{Y}_i, \qquad
@@ -125,7 +125,7 @@ Partially linear panel regression model \parencite{clarkeDoubleMachineLearning20
 The third approach, correlated random effects (CRE), is not a data transformation but rather extends $X$ with every time average of $X$ in a given unit with the assumption that these unobserved confounding is represented in a units average over time. 
 The authors suggest using first differences (FD) to remove the fixed effects since they showed to be more robust across different learners and further doesn't rely on additional assumptions.
 
-When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects regression is common \parencite[e.g.,][]{EnvironmentalPolicyStringency2023}. Without fixed effects baseline differences would be mixed with policy effects. For example, countries with high institutional quality could already have low emissions and stringent emission policies. Fixed effects regression only uses information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. \textcite{clarkeDoubleMachineLearning2026} describe a one-way fixed effect adaption of DML while commonly a two-way fixed effect (TWFE) regression is applied in analyzing policies. A TWFE regression accounts for not only for unobserved confounding between units but also for common time based shocks confounding like for example COVID-19. 
+When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects regression is common \parencite[e.g.,][]{nachtigallClimateActionsPolicies2024}. Without fixed effects baseline differences would be mixed with policy effects. For example, countries with high institutional quality could already have low emissions and stringent emission policies. Fixed effects regression only uses information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. \textcite{clarkeDoubleMachineLearning2026} describe a one-way fixed effect adaption of DML while commonly a two-way fixed effect (TWFE) regression is applied in analyzing policies. A TWFE regression accounts for not only for unobserved confounding between units but also for common time based shocks confounding like for example COVID-19. 
 
 
 
@@ -153,58 +153,15 @@ When analyzing policy impact on greenhouse gas emission for example, the use of 
 
 \subsection{Neyman Orthogonality}\label{Neyman Orthogonality Condition}
 In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This property is at the heart of DML framework and ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors \parencite{ahrensIntroductionDoubleDebiased2025}. This allows the use of flexible ML methods that have a slower error shrinking of $n^{-(1/4)}$  since their product would have the same parametric rate of $n^{-1/2}$ that $\theta$ has, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
-Formally, the Gateaux derivative of the expected score with respect to the nuisance parameter must vanish at the true values of $\eta$:
-
-\begin{equation}
-    \frac{\partial}{\partial \lambda} \mathbb{E}\Big[\psi\big(W;\theta_0,\eta_0 + \lambda(\eta-\eta_0)\big)\Big]\Big|_{\lambda=0} = 0
-    \qquad \text{for all } \eta \in \mathcal{T},
-    \label{eq:neyman}
-\end{equation}
-
-
-\noindent where $\mathcal{T}$ denotes the set of admissible nuisance functions and $\lambda$ indexes the size of a local deviation away from true $\eta_0$ in any direction $\eta-\eta_0$. 
-
-Without Neyman orthogonality the score function would heavely be impacted by estimation of nuisance parameters and biases would enter the estimation of the target parameter $\theta$ in a meaningful way \parencite{chernozhukovCausalInferenceML2026}.\footnote{For a more detail demonstration see \textcite{chernozhukovDoubleDebiasedMachine2018} or \textcite{chernozhukovCausalInferenceML2026}.} Given that flexible ML methods often add bias through regularization to help with minimizing prediction error \parencite{jamesIntroductionStatisticalLearning2013}.
-The score functions discussed above satisfy the Neyman orthogonality
-condition in two different ways. The PLR and PLPR scores rely on
-residualisation, whereas the IRM and DML-DiD scores combine an outcome model
-with a correction term based on inverse propensity weights.
-
-In the PLR, the true residuals of the score, $V = D - m_0(X)$ and
-$\varepsilon$, have mean zero conditional on $X$ and are therefore
-uncorrelated with any function of $X$, including the estimation errors of
-$\hat\ell(X)$ and $\hat m(X)$. Each nuisance error is thus multiplied by a
-residual with mean zero, so that its first-order effect cancels and only
-products of nuisance errors remain. The PLPR applies the same score after the
-panel transformation, so the same argument holds for the transformed
-variables.
-
-In the IRM, the score consists of the plug-in prediction
-$g(1,X) - g(0,X)$ and the inverse-propensity-weighted residuals of the
-observed outcomes. If the outcome model is too high or too low by some error,
-the plug-in part inherits this error, but the weighted residuals of the
-treated and control units are shifted by the same amount in the opposite
-direction, so that the error cancels on average. Errors in the propensity
-score only change the weights, which multiply residuals with mean zero
-conditional on $X$, and therefore have no first-order effect either. The
-DML-DiD score follows the same logic, with the outcome change $\Delta Y$ in
-place of $Y$ and the control units reweighted by the odds of treatment
-$m(X)/(1-m(X))$.
-
-In both cases, the remaining bias of $\hat\theta$ depends only on products of
-the estimation errors of the nuisance functions. It is therefore negligible
-relative to the sampling error of order $n^{(-1/2)}$ as long as the nuisance
-estimators converge sufficiently fast, for example faster than $n^{(-1/4)}$
-each \parencite{chernozhukovDoubleDebiasedMachine2018}. This is what allows
-flexible but regularised ML methods to be used for the nuisance functions
-without invalidating inference on $\theta_0$.
+Formally, this property is shown via the Gâteaux derivative of the expected score with respect to the nuisance parameter equating to zero at true $\theta$ \parencite[see page 274][for further details]{chernozhukovCausalInferenceML2026}. 
+Without Neyman orthogonality the score function would heavily be impacted by estimation of nuisance parameters and biases would enter the estimation of the target parameter $\theta$ in a meaningful way \parencite{chernozhukovCausalInferenceML2026}. Given that flexible ML methods often add bias through regularization to help with minimizing prediction error \parencite{jamesIntroductionStatisticalLearning2013}.
+The scores of PLR and IRM are constructed such that small errors in the nuisance functions have no first-order effect on the estimating equation. In the PLR, this is achieved by residualizing both the outcome and the treatment on $X$. The resulting residuals are uncorrelated with any function of $X$, and since the estimation errors of $\hat\ell$ and $\hat m$ are themselves functions of $X$, they are always multiplied by a residual and average out to zero. In the IRM, the mechanism differs between the two nuisance functions. Errors in the outcome model $\hat g$ are cancelled by the inverse-propensity-weighted correction term, which measures the bias of $\hat g$ from the observed residuals and subtracts it. Errors in the propensity score $\hat m$ are multiplied by the outcome residuals, which have mean zero given $X$ and $D$, and therefore also average out. In both models, only second-order terms remain, which vanish sufficiently fast if the nuisance functions are estimated at a rate faster than $n^{-1/4}$ \parencite{chernozhukovCausalInferenceML2026}. By construction of the estimating equation the residuals have mean zero. Whether $\theta$ can be interpreted as causal effect relies on the discussed assumptions, especially unconfoundedness $E[U \mid X, D] = 0$ as expressed in both causal models. 
 
 
 \subsection{Cross-fitting}
 
-Cross-fitting is a classical approach to minimize overfitting in highly flexible machine learning models \parencite{jamesIntroductionStatisticalLearning2013}. With DML, cross-fitting is used when estimating nuisance functions. The data is divided randomly into $K$ folds of approximately same size: in each step, nuisance models are trained on $K-1$ subset and then used to make predictions on a different, held-out subset. This is repeated for $K$ times, so each fold becomes a held-out subset and therefore each $Y_i$ and $D_i$ has an out of fold prediction. In the standard DML approach, i.e. DML1, these prediction are used to residualize $Y$ and $D$ and used in their estimating equations. These out-of-sample predictions are then plugged into the orthogonal score function to estimate the target parameter. This separation ensures that the same data point is not used both to fit and evaluate the nuisance functions, which helps reduce bias and, together with orthogonality, allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
+Cross-fitting is the second key ingredient of DML \parencite{chernozhukovDoubleDebiasedMachine2018}. The data are randomly split into $K$ folds of about equal size. The nuisance functions are trained on $K-1$ folds and used to predict the remaining fold. This is repeated $K$ times, so that every observation receives an out-of-fold prediction from a model that has not seen it. These predictions are then plugged into the orthogonal score to estimate the target parameter. Because no observation is used both to train the nuisance functions and to estimate the target parameter, overfitting of flexible learners does not bias the estimate. Together with Neyman orthogonality, this allows valid statistical inference \parencite{ahrensIntroductionDoubleDebiased2025}.
 
-\subsection{Asymptotic Properties of DML}
 \subsection{Measuring Error}
 To estimate what impact different choices in the DML framework has on the estimator of the true target parameter $\theta_0$, different error measures are used analog to \textcite{bachHyperparameterTuningCausal2024}. Bias is measured as the average difference between the estimated $\hat\theta$ and the true $\theta_0$ across $R$ repeated experiments:
 \begin{equation*}

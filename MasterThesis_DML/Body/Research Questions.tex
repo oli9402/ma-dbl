@@ -2,24 +2,23 @@
 
 \subsection*{Methodological Evaluation}
 
-The following research questions evaluate the performance of DML using semi-synthetic datasets, Atlantic Causal Inference Conference 2019 (ACIC) and closely follows \textcite{bachHyperparameterTuningCausal2024} while extending their findings to suggetions mentioned by them: more advanced hyperparameter tuning approaches and stacking multiple models. 
+The following research questions evaluate the performance of DML using semi-synthetic datasets, Atlantic Causal Inference Conference 2019 (ACIC) and closely follows \textcite{bachHyperparameterTuningCausal2024} while extending their findings to suggestions mentioned by them: more advanced hyperparameter tuning approaches and stacking multiple models. 
 
 \begin{enumerate}
-    \item \label{rq:one} \textit{How is the average treatment effect (ATE) impacted by nuisance functions decision choices?}
+    \item \label{rq:one} \textit{How do the choices made in the DML framework affect the recovery of the average treatment effect (ATE)?}
 
-    How do choices made in the DML framework impact accuracy and consistenty of an ATE. Accuary is measured using Root Mean Squared Error (RMSE) and consistency is measuresd using percentage of 95\% confidencen intervall that cover true ATE. Two different causal models are compared with
-
+    The recovery of the ATE is evaluated by its accuracy and by the reliability of its inference. Accuracy is measured by the bias and the root mean squared error (RMSE) of the estimated ATE, and the reliability of inference by the coverage, the share of 95\% confidence intervals that contain the true ATE.
     \item \label{rq:two} \textit{Does DML recover the ATE more accurately than conventional
     estimators such as linear regression adjustment and inverse probability weighting?}
 
-    The DML approach will be benchmarked against ordinary linear regression as well as Inverse Probability Weighting (IPW) estimators. For the IPW models, propensity scores will be reused from the DML approach RQ1. 
+    The DML approach will be benchmarked against ordinary linear regression as well as Inverse Probability Weighting (IPW) estimators. For the IPW estimators, the propensity score is estimated with the same learners and hyperparameters as in DML. 
 
 
 \end{enumerate}
 
 \subsection*{Applied Case Study}
 
-The following research question examines the application of DML in a research setting using panel. DML is applied to panel data to replicate \textcite{nachtigallClimateActionsPolicies2024} impact of climate related policy stringency on GHG emissions.
+The following research question examines the application of DML in a research setting using panel data. DML is applied to panel data to replicate \textcite{nachtigallClimateActionsPolicies2024} impact of climate related policy stringency on GHG emissions.
 
 \begin{enumerate}
     \setcounter{enumi}{2}

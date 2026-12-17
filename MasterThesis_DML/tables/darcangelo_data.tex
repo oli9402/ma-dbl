@@ -31,10 +31,10 @@ Services & Services value added, \% of GDP & WDI (NV.SRV.TOTL.ZS) & Control ($X$
 Rule of law & Rule of law estimate ($-2.5$ to $2.5$); 2001 linearly interpolated & WGI (RL.EST) & Control ($X$) \\
 \midrule
 \multicolumn{4}{l}{\textit{DML Adjustments}} \\
-Year & Year included as dummy variable to  & &\\
-CRE & Correlated random effects & & \\
-FD & First differencing && \\
-WG & Wihtin group means &&\\ 
+Year & Dummy variable to control for year related effects that are share across countries  & CAPMF &Fixed effects\\
+CRE & Correlated random effects & \textcite{clarkeDoubleMachineLearning2026} &Fixed effects \\
+FD & First differencing & \textcite{clarkeDoubleMachineLearning2026}&Fixed effects \\
+WG & Wihtin group means & \textcite{clarkeDoubleMachineLearning2026}&Fixed effects\\ 
 \bottomrule
 \end{tabularx}
 

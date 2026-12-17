@@ -5,36 +5,39 @@
 \captionof{table}{Effect of Lagged CAPMF Stringency on Log GHG Emissions: TWFE Benchmark and DML PLPR}
 \label{tab:case_results}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\linewidth}{l l *{6}{>{\raggedleft\arraybackslash}X}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l r r c r r}
 \toprule
-Model & Learner & $\hat\theta$ & SE & 95\% CI & Effect (\%) & RMSE $\hat\ell$ & RMSE $\hat m$ \\
+ & & & & \multicolumn{2}{c}{RMSE (stacking weight)} \\
+\cmidrule(lr){5-6}
+Estimator & $\hat\theta$ & SE & 95\% CI & $\hat\ell$ & $\hat m$ \\
 \midrule
-\multicolumn{8}{l}{\textit{Benchmark: TWFE (OLS), country and year fixed effects}} \\
-\textcite{darcangeloIdentifyingTrackingClimate2024}, $N=993$ & -- & $-$0.120 & 0.034 & -- & $-$11.3 & -- & -- \\
-Replication, $N=1{,}008$ & -- & $-$0.093 & 0.025 & [$-$0.145, $-$0.042] & $-$8.9 & -- & -- \\
+\multicolumn{6}{l}{\textit{TWFE (OLS), country and year fixed effects}} \\
+\quad \textcite{nachtigallClimateActionsPolicies2024}, $N=993$ & $-$0.120 & 0.034 & -- & -- & -- \\
+\quad Replication, $N=987$ & $-$0.081 & 0.027 & [$-$0.137, $-$0.025] & -- & -- \\
 \addlinespace
-\multicolumn{8}{l}{\textit{DML PLPR, Within-group (WG), $N=1{,}008$}} \\
- & Linear & $-$0.102 & 0.028 & [$-$0.157, $-$0.047] & $-$9.7 & 0.093 & 0.272 \\
- & Lasso & $-$0.085 & 0.029 & [$-$0.144, $-$0.027] & $-$8.1 & 0.091 & 0.274 \\
- & XGBoost (Bayesian) & $-$0.079 & 0.028 & [$-$0.134, $-$0.024] & $-$7.6 & 0.098 & 0.329 \\
- & Short stacking & \textbf{$-$0.090} & 0.028 & [$-$0.144, $-$0.035] & $-$8.6 & 0.090 & 0.267 \\
+\multicolumn{6}{l}{\textit{DML PLPR, Within-group (WG), $N=987$}} \\
+\quad Linear & $-$0.092 & 0.030 & [$-$0.152, $-$0.033] & 0.093 (0.29) & 0.244 (0.74) \\
+\quad Lasso & $-$0.073 & 0.032 & [$-$0.135, $-$0.011] & 0.090 (0.48) & 0.249 (0.00) \\
+\quad XGBoost (Bayesian) & $-$0.076 & 0.029 & [$-$0.134, $-$0.020] & 0.099 (0.23) & 0.296 (0.26) \\
+\quad Short stacking & $-$0.081 & 0.028 & [$-$0.143, $-$0.025] & 0.089\phantom{ (0.00)} & 0.236\phantom{ (0.00)} \\
 \addlinespace
-\multicolumn{8}{l}{\textit{DML PLPR, Correlated random effects (CRE), $N=1{,}008$}} \\
- & Linear & $-$0.102 & 0.028 & [$-$0.157, $-$0.047] & $-$9.7 & 0.430 & 0.272 \\
- & Lasso & $-$0.132 & 0.041 & [$-$0.216, $-$0.052] & $-$12.3 & 0.427 & 0.287 \\
- & XGBoost (Bayesian) & $-$0.075 & 0.045 & [$-$0.164, 0.014] & $-$7.2 & 0.506 & 0.302 \\
- & Short stacking & \textbf{$-$0.089} & 0.036 & [$-$0.163, $-$0.019] & $-$8.5 & 0.415 & 0.261 \\
+\multicolumn{6}{l}{\textit{DML PLPR, Correlated random effects (CRE), $N=987$}} \\
+\quad Linear & $-$0.092 & 0.030 & [$-$0.152, $-$0.033] & 0.439 (0.45) & 0.244 (0.69) \\
+\quad Lasso & $-$0.129 & 0.051 & [$-$0.230, $-$0.028] & 0.439 (0.24) & 0.265 (0.00) \\
+\quad XGBoost (Bayesian) & $-$0.081 & 0.053 & [$-$0.187, 0.022] & 0.483 (0.31) & 0.278 (0.31) \\
+\quad Short stacking & $-$0.081 & 0.045 & [$-$0.159, 0.006] & 0.418\phantom{ (0.00)} & 0.235\phantom{ (0.00)} \\
 \addlinespace
-\multicolumn{8}{l}{\textit{DML PLPR, First differences (FD), $N=960$}} \\
- & Linear & $-$0.010 & 0.010 & [$-$0.030, 0.008] & $-$1.0 & 0.064 & 0.111 \\
- & Lasso & $-$0.014 & 0.010 & [$-$0.034, 0.005] & $-$1.4 & 0.064 & 0.111 \\
- & XGBoost (Bayesian) & $-$0.005 & 0.009 & [$-$0.023, 0.012] & $-$0.5 & 0.065 & 0.109 \\
- & Short stacking & \textbf{$-$0.006} & 0.008 & [$-$0.022, 0.011] & $-$0.6 & 0.063 & 0.108 \\
+\multicolumn{6}{l}{\textit{DML PLPR, First differences (FD), $N=940$}} \\
+\quad Linear & $-$0.010 & 0.010 & [$-$0.029, 0.008] & 0.064 (0.72) & 0.111 (0.37) \\
+\quad Lasso & $-$0.016 & 0.010 & [$-$0.034, 0.004] & 0.065 (0.05) & 0.111 (0.07) \\
+\quad XGBoost (Bayesian) & $-$0.005 & 0.009 & [$-$0.023, 0.012] & 0.065 (0.23) & 0.110 (0.56) \\
+\quad Short stacking & $-$0.007 & 0.009 & [$-$0.025, 0.010] & 0.064\phantom{ (0.00)} & 0.109\phantom{ (0.00)} \\
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \vspace{3pt}
 \begin{minipage}{\linewidth}
-\raggedright\textit{Note.} $\hat\theta$: effect of a one standard deviation increase in lagged stringency on log GHG emissions; effect (\%) $=100(e^{\hat\theta}-1)$. TWFE standard errors clustered by country and year, PLPR standard errors clustered by country. PLPR: $K=10$ folds split by country, $n_{rep}=10$, median aggregation; year dummies in $X$. RMSE of the cross-fitted nuisance predictions on the transformed data, hence not comparable across fixed effects approaches. FD loses the first year of every country. Short stacking weights linear/lasso/XGBoost: WG: 0.38/0.32/0.30 ($\hat\ell$), 0.69/0.12/0.19 ($\hat m$); CRE: 0.43/0.38/0.19 ($\hat\ell$), 0.67/0.00/0.33 ($\hat m$); FD: 0.73/0.02/0.25 ($\hat\ell$), 0.38/0.01/0.61 ($\hat m$).
+\raggedright\textit{Note.} $\hat\theta$: effect of a one standard deviation increase in lagged stringency on log GHG emissions. Standard errors clustered by country (TWFE: country and year). PLPR: $K=10$ folds split by country, $n_{rep}=10$, year dummies in $X$. RMSE of the cross-fitted nuisance predictions on the transformed data, not comparable across approaches. In parentheses: weight of the base learner in the short stacking ensemble, whose prediction is the weighted sum of the three base learners (mean over repetitions).
 \end{minipage}
 \end{minipage}
 \end{center}
