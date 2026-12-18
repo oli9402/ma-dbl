@@ -1,242 +1,228 @@
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.019e-03, tolerance: 4.494e-04
-  model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.916e-03, tolerance: 4.460e-04
-  model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.981e-03, tolerance: 4.370e-04
-  model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.885e-03, tolerance: 2.256e-04
-  model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.734e-03, tolerance: 4.443e-04
-  model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.211e-03, tolerance: 2.223e-04
-  model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.153e-03, tolerance: 4.188e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.652e-04, tolerance: 1.903e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.154e-03, tolerance: 4.503e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.748e-04, tolerance: 1.903e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.745e-04, tolerance: 1.903e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.723e-04, tolerance: 1.903e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.140e-03, tolerance: 4.414e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.764e-03, tolerance: 3.588e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.332e-03, tolerance: 3.681e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.494e-04, tolerance: 1.411e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.466e-04, tolerance: 1.411e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.444e-04, tolerance: 1.411e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.416e-04, tolerance: 1.411e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.889e-03, tolerance: 3.995e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.717e-03, tolerance: 4.094e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.205e-03, tolerance: 4.558e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.122e-03, tolerance: 3.972e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.823e-04, tolerance: 4.075e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.522e-03, tolerance: 4.371e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.427e-03, tolerance: 4.499e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.969e-03, tolerance: 2.220e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.385e-03, tolerance: 4.351e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.008e-03, tolerance: 4.484e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.726e-03, tolerance: 4.428e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.810e-03, tolerance: 2.207e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.033e-03, tolerance: 4.498e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.592e-03, tolerance: 4.124e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.207e-04, tolerance: 3.982e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.210e-03, tolerance: 4.307e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.211e-03, tolerance: 4.229e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.254e-03, tolerance: 1.926e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.092e-03, tolerance: 4.440e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.279e-03, tolerance: 4.520e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.048e-03, tolerance: 4.443e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.119e-03, tolerance: 4.490e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.076e-03, tolerance: 4.146e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.414e-04, tolerance: 3.854e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.035e-03, tolerance: 4.143e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.008e-04, tolerance: 3.843e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.932e-03, tolerance: 4.149e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.002e-03, tolerance: 4.270e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.671e-03, tolerance: 4.298e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.105e-03, tolerance: 2.124e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.431e-04, tolerance: 4.085e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.511e-03, tolerance: 4.190e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.904e-04, tolerance: 1.868e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.917e-04, tolerance: 1.868e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.918e-04, tolerance: 1.868e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.870e-04, tolerance: 1.868e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.071e-03, tolerance: 4.488e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.755e-03, tolerance: 4.468e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.358e-04, tolerance: 3.977e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.768e-04, tolerance: 1.712e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.009e-04, tolerance: 1.712e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.926e-03, tolerance: 4.300e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.516e-03, tolerance: 3.990e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.267e-03, tolerance: 4.534e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.887e-03, tolerance: 4.063e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.938e-03, tolerance: 4.347e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.958e-03, tolerance: 2.253e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.697e-03, tolerance: 4.298e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.862e-03, tolerance: 4.383e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.626e-03, tolerance: 4.444e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.908e-03, tolerance: 4.286e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.500e-04, tolerance: 4.096e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.670e-03, tolerance: 4.096e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.896e-03, tolerance: 3.719e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.741e-03, tolerance: 3.983e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.162e-03, tolerance: 4.107e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.990e-03, tolerance: 2.207e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.219e-03, tolerance: 4.424e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.277e-03, tolerance: 4.196e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.494e-03, tolerance: 4.095e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.698e-03, tolerance: 2.244e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.710e-03, tolerance: 2.237e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.504e-04, tolerance: 4.066e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.657e-03, tolerance: 4.164e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.091e-03, tolerance: 4.461e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.476e-03, tolerance: 4.429e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.104e-03, tolerance: 4.428e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.467e-04, tolerance: 1.463e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.498e-04, tolerance: 1.463e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.512e-04, tolerance: 1.463e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.514e-04, tolerance: 1.463e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.504e-04, tolerance: 1.463e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.485e-04, tolerance: 1.463e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.072e-03, tolerance: 4.013e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.597e-03, tolerance: 2.152e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.515e-03, tolerance: 4.465e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.866e-03, tolerance: 4.206e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.443e-03, tolerance: 4.135e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.833e-04, tolerance: 1.827e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.906e-04, tolerance: 1.762e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.183e-03, tolerance: 3.837e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.920e-04, tolerance: 1.762e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.914e-04, tolerance: 1.762e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.900e-04, tolerance: 1.762e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.881e-04, tolerance: 1.762e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.395e-03, tolerance: 4.503e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.454e-03, tolerance: 4.125e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.020e-03, tolerance: 4.131e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.141e-03, tolerance: 4.062e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.620e-03, tolerance: 4.457e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.329e-03, tolerance: 2.213e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.226e-03, tolerance: 4.495e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.930e-03, tolerance: 4.422e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.774e-03, tolerance: 4.510e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.096e-03, tolerance: 4.402e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.255e-03, tolerance: 4.138e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.735e-03, tolerance: 4.333e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.119e-03, tolerance: 4.504e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.761e-03, tolerance: 4.105e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.582e-03, tolerance: 4.147e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.806e-04, tolerance: 1.805e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.424e-04, tolerance: 4.105e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.834e-04, tolerance: 1.805e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.952e-04, tolerance: 3.895e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.809e-04, tolerance: 1.805e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.132e-04, tolerance: 3.895e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.858e-04, tolerance: 1.791e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.190e-04, tolerance: 3.895e-04
   model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.271e-03, tolerance: 2.228e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.218e-04, tolerance: 3.895e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.228e-04, tolerance: 3.895e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.224e-04, tolerance: 3.895e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.928e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.108e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.209e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.236e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.202e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.119e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.997e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.845e-04, tolerance: 1.795e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.436e-03, tolerance: 4.303e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.835e-04, tolerance: 1.769e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.067e-03, tolerance: 4.310e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.259e-03, tolerance: 2.186e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.188e-03, tolerance: 3.619e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.078e-04, tolerance: 4.067e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.105e-04, tolerance: 4.067e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.056e-03, tolerance: 4.073e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.354e-03, tolerance: 4.480e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.153e-03, tolerance: 4.418e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.986e-03, tolerance: 4.518e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.989e-04, tolerance: 4.077e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.439e-04, tolerance: 4.077e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.011e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.035e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.038e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.028e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.010e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.984e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.953e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.918e-04, tolerance: 1.875e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.409e-03, tolerance: 4.493e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.463e-03, tolerance: 4.171e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.596e-03, tolerance: 4.510e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.792e-04, tolerance: 4.054e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.131e-03, tolerance: 4.450e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.694e-03, tolerance: 4.530e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.143e-03, tolerance: 2.131e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.054e-03, tolerance: 4.243e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.480e-03, tolerance: 3.794e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.780e-03, tolerance: 4.502e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.083e-03, tolerance: 4.317e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.945e-03, tolerance: 4.520e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.798e-04, tolerance: 3.643e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.315e-03, tolerance: 2.211e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.298e-03, tolerance: 4.228e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.587e-03, tolerance: 4.497e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.521e-04, tolerance: 4.390e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.548e-03, tolerance: 4.401e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.889e-03, tolerance: 4.061e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.904e-04, tolerance: 4.194e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.612e-03, tolerance: 4.114e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.831e-03, tolerance: 4.473e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.279e-03, tolerance: 4.501e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.560e-03, tolerance: 4.193e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.423e-03, tolerance: 4.312e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.505e-03, tolerance: 2.247e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.604e-03, tolerance: 2.217e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.187e-03, tolerance: 4.183e-04
+  model = cd_fast.enet_coordinate_descent_gram(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.001e-03, tolerance: 4.454e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.772e-04, tolerance: 4.203e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.988e-04, tolerance: 4.203e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.001e-04, tolerance: 4.203e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.982e-04, tolerance: 4.203e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.743e-04, tolerance: 4.082e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.447e-04, tolerance: 1.943e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.503e-04, tolerance: 1.943e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.496e-04, tolerance: 1.943e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:701: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.476e-04, tolerance: 1.943e-04
-  model = cd_fast.enet_coordinate_descent_gram(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.362e-03, tolerance: 4.535e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.853e-03, tolerance: 4.365e-04
   model = cd_fast.enet_coordinate_descent(
-/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.408e-03, tolerance: 4.213e-04
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.290e-03, tolerance: 4.134e-04
+  model = cd_fast.enet_coordinate_descent(
+/Users/oliverzingg/hslu-ma-dml/dml-env/lib/python3.11/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.025e-03, tolerance: 4.345e-04
   model = cd_fast.enet_coordinate_descent(
 
 fd_exact
-  tuned ml_l: RMSE 0.0538 (97s)
-  tuned ml_m: RMSE 0.1082 (86s)
-  done in 373s
+  tuned ml_l: RMSE 0.0538 (80s)
+  tuned ml_m: RMSE 0.1097 (214s)
+  done in 501s
 
 wg_approx
-  tuned ml_l: RMSE 0.0966 (114s)
-  tuned ml_m: RMSE 0.3178 (113s)
-  done in 248s
+  tuned ml_l: RMSE 0.0957 (91s)
+  tuned ml_m: RMSE 0.2907 (234s)
+  done in 348s
 
 cre_general
-  tuned ml_l: RMSE 0.4702 (162s)
-  tuned ml_m: RMSE 0.4509 (192s)
-  done in 379s
+  tuned ml_l: RMSE 0.4612 (180s)
+  tuned ml_m: RMSE 0.3935 (201s)
+  done in 402s
 
     approach  learner   theta     se  ci_lower  ci_upper  pct_effect  rmse_ml_l  rmse_ml_m  n_obs
-   fd_exact   linear -0.0104 0.0096   -0.0296    0.0084     -1.0302     0.0636     0.1110    960
-   fd_exact    lasso -0.0142 0.0100   -0.0338    0.0054     -1.4081     0.0641     0.1106    960
-   fd_exact  xgboost -0.0049 0.0088   -0.0235    0.0124     -0.4915     0.0645     0.1092    960
-   fd_exact stacking -0.0057 0.0085   -0.0221    0.0109     -0.5694     0.0634     0.1079    960
-  wg_approx   linear -0.1017 0.0278   -0.1573   -0.0473     -9.6698     0.0931     0.2715   1008
-  wg_approx    lasso -0.0847 0.0293   -0.1436   -0.0273     -8.1174     0.0913     0.2737   1008
-  wg_approx  xgboost -0.0791 0.0282   -0.1343   -0.0238     -7.6015     0.0983     0.3293   1008
-  wg_approx stacking -0.0902 0.0282   -0.1441   -0.0350     -8.6285     0.0898     0.2671   1008
-cre_general   linear -0.1017 0.0278   -0.1573   -0.0473     -9.6698     0.4295     0.2715   1008
-cre_general    lasso -0.1316 0.0407   -0.2159   -0.0519    -12.3339     0.4273     0.2874   1008
-cre_general  xgboost -0.0746 0.0453   -0.1640    0.0142     -7.1878     0.5062     0.3024   1008
-cre_general stacking -0.0890 0.0357   -0.1628   -0.0191     -8.5140     0.4154     0.2612   1008
+   fd_exact   linear -0.0103 0.0096   -0.0291    0.0084     -1.0271     0.0641     0.1109    940
+   fd_exact    lasso -0.0155 0.0097   -0.0340    0.0035     -1.5411     0.0646     0.1107    940
+   fd_exact  xgboost -0.0053 0.0088   -0.0232    0.0120     -0.5254     0.0651     0.1099    940
+   fd_exact stacking -0.0072 0.0090   -0.0245    0.0104     -0.7154     0.0640     0.1086    940
+  wg_approx   linear -0.0918 0.0299   -0.1515   -0.0332     -8.7674     0.0927     0.2444    987
+  wg_approx    lasso -0.0732 0.0319   -0.1352   -0.0107     -7.0625     0.0901     0.2491    987
+  wg_approx  xgboost -0.0759 0.0288   -0.1342   -0.0195     -7.3099     0.0986     0.2963    987
+  wg_approx stacking -0.0810 0.0285   -0.1433   -0.0252     -7.7841     0.0891     0.2357    987
+cre_general   linear -0.0918 0.0299   -0.1515   -0.0332     -8.7674     0.4389     0.2444    987
+cre_general    lasso -0.1288 0.0515   -0.2305   -0.0279    -12.0838     0.4389     0.2648    987
+cre_general  xgboost -0.0808 0.0526   -0.1868    0.0222     -7.7654     0.4831     0.2780    987
+cre_general stacking -0.0814 0.0447   -0.1589    0.0062     -7.8156     0.4184     0.2351    987
 
 TWFE benchmark (D'Arcangelo et al. 2024, Table 3 col. 1): -0.120 (0.034), N = 993
 Saved -> /Users/oliverzingg/hslu-ma-dml/results/case_study

@@ -22,6 +22,7 @@ DATA_CASE_STUDY = DATA_DIR / "02-Case Study"
 RESULTS_DIR = ROOT / "results"
 RESULTS_EXPERIMENTS = RESULTS_DIR / "experiments"
 RESULTS_DIAGNOSTICS = RESULTS_DIR / "diagnostics"
+RESULTS_EDA = RESULTS_DIR / "eda"
 
 # Thesis
 THESIS_DIR = ROOT / "MasterThesis_DML"
