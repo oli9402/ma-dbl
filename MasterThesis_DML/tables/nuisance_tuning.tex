@@ -1,4 +1,5 @@
 % tab:nuisance_tuning, input in Body/Methodology.tex
+\bigskip
 \begin{center}
 \begin{minipage}{\linewidth}
 \renewcommand{\baselinestretch}{1}\footnotesize
@@ -22,8 +23,9 @@ IRM & $\hat g_0(0,X)$ & $Y$ & controls & MSE & 1 tuning run & 1 tuning run & per
 
 \vspace{3pt}
 \begin{minipage}{\linewidth}
-\textit{Note.} Number of Optuna tuning runs per DGP. XGBoost: each tuning run has 50 trials with 5-fold CV on five tuning datasets. Lasso: the penalty is selected by 5-fold CV within each cross-fitting training sample. TPE = Bayesian optimisation with tree-structured Parzen estimator. Stacking has no tuning of its own and reuses the Bayesian XGBoost.
+\textit{Note.} Number of Optuna tuning runs per DGP. XGBoost: each tuning run has 50 trials with 5-fold CV on five tuning datasets. Lasso: the penalty is selected by 5-fold CV within each cross-fitting training sample. TPE = Bayesian optimization with tree-structured Parzen estimator. Stacking has no tuning of its own and reuses the Bayesian XGBoost.
 \textsuperscript{a}Tuned once per sampler and shared by PLR and IRM.
 \end{minipage}
 \end{minipage}
 \end{center}
+\bigskip

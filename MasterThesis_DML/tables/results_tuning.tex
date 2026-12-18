@@ -2,7 +2,7 @@
 \begin{center}
 \begin{minipage}{\linewidth}
 \renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}{Hyperparameter Tuning of XGBoost: Random Search vs.\ Bayesian Optimisation}
+\captionof{table}{Hyperparameter Tuning of XGBoost: Random Search vs.\ Bayesian Optimization}
 \label{tab:results_tuning}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{l l *{7}{>{\raggedleft\arraybackslash}X}}
@@ -24,7 +24,7 @@ High & $m_0(X)$ & 23 & 40 & 275 & 156 & $-$0.1 & 14 & 16 \\
 \end{tabularx}
 \vspace{3pt}
 \begin{minipage}{\linewidth}
-\raggedright\textit{Note.} One Optuna study of 50 trials per DGP, nuisance function and sampler, on 5 datasets with 5-fold CV. Best trial: index (0--49) of the trial with the lowest loss. CV loss: MSE for the outcome models, log-loss for the propensity score; median relative difference of the best loss of Bayesian optimisation to random search (negative = Bayesian lower) and number of DGPs in which Bayesian optimisation found the lower loss. Tuning time per study with one CPU thread.
+\raggedright\textit{Note.} One Optuna study of 50 trials per DGP, nuisance function and sampler, on 5 datasets with 5-fold CV. Best trial: index (0--49) of the trial with the lowest loss. CV loss: MSE for the outcome models, log-loss for the propensity score; median relative difference of the best loss of Bayesian optimization to random search (negative = Bayesian lower) and number of DGPs in which Bayesian optimization found the lower loss. Tuning time per study with one CPU thread.
 \end{minipage}
 \end{minipage}
 \end{center}

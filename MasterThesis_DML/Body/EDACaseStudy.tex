@@ -2,7 +2,7 @@
 
 \subsection{Exploratory Analysis of Emissions and Policy Variables}
 
-\paragraph{Sample.} The replication panel contains 47 countries observed from 2001 to 2021, i.e.\ 1,008 country-years, and is balanced: after the preprocessing described in Section \ref{data:preprocessing} no variable has missing values. The sample is 15 observations larger than the 993 observations of \textcite{nachtigallClimateActionsPolicies2024}. The authors don't mention missing data so it's difficult to explore how this difference in size occured. Possible explanation could be that they used unofficial publication of CAPMF. Table \ref{tab:case_descriptives} gives the descriptive statistics.
+\paragraph{Sample.} The replication panel contains 47 countries observed from 2001 to 2021, i.e.\ 987 country-years, and is balanced: after the preprocessing described in Section \ref{data:preprocessing} no variable has missing values. The sample is 6 observations smaller than the 993 observations of \textcite{nachtigallClimateActionsPolicies2024}. Since 993 is not a multiple of the 21 years, their panel is unbalanced, for example with one additional country that is observed in only six years. The authors do not report which country-years are included, so the difference cannot be traced exactly. A possible explanation is that they used a different version of the CAPMF or of the control variables. Table \ref{tab:case_descriptives} gives the descriptive statistics.
 
 \input{tables/case_descriptives}
 
@@ -17,7 +17,7 @@
 \label{fig:case_trends}
 \vspace{3pt}
 \begin{minipage}{\linewidth}
-\footnotesize\raggedright\textit{Note.} (a) Mean overall CAPMF stringency and 10th to 90th percentile across the 48 countries (before standardisation). (b) Change in GHG emissions excluding LULUCF relative to 2001 per country (grey) and median (blue).
+\footnotesize\raggedright\textit{Note.} (a) Mean overall CAPMF stringency and 10th to 90th percentile across the 47 countries (before standardization). (b) Change in GHG emissions excluding LULUCF relative to 2001 per country (grey) and median (blue).
 \end{minipage}
 \end{figure}
 

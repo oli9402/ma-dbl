@@ -1,6 +1,6 @@
 \section{Exploratory Data Analysis: Methodological Evaluation}\label{eda:acic}
 
-This chapter describes the 3,200 ACIC 2019 datasets used in the methodological evaluation: 16 DGPs with continuous outcome in each of the two settings, i.e. high and low dimensional, and 100 datasets per DGP. \cref{tab:acic_descriptives} summarizes each DGP by the median of selected metrics over its 100 datasets. These metrics are the number of observations, number of covariates (excluding $D$ and $Y$), percentage of treated units, standard deviation of the outcome, the covariate balance, overlap and true ATE. The covariate balance between treatment groups are compared using absolute standardize mean difference as well as the percentage of how many datasets reach a common threshold of mean ASMD $0.1$  across covariates \parencite{wanEstimatingTreatmentEffects2023}. Datasets with a mean ASMD exceeding 0.1 indicate different distributions across treatment groups in some covariates, displaying dependency of $D$ on $X$ \parencite{bachHyperparameterTuningCausal2024}. The formula for the absolute standardized mean difference (ASMD) is given by:
+This chapter describes the 3,200 ACIC 2019 datasets used in the methodological evaluation: 32 DGPs with continuous outcome and two settings, i.e. high and low dimensional, and 100 datasets per DGP. \cref{tab:acic_descriptives} summarizes each DGP by the median of selected metrics over its 100 datasets. These metrics are the number of observations, number of covariates (excluding $D$ and $Y$), percentage of treated units, standard deviation of the outcome, the covariate balance, overlap and true ATE. The covariate balance between treatment groups are compared using absolute standardize mean difference as well as the percentage of how many datasets reach a common threshold of mean ASMD $0.1$  across covariates \parencite{wanEstimatingTreatmentEffects2023}. Datasets with a mean ASMD exceeding 0.1 indicate different distributions across treatment groups in some covariates, displaying dependency of $D$ on $X$ \parencite{bachHyperparameterTuningCausal2024}. The formula for the absolute standardized mean difference (ASMD) is given by:
 
 \begin{equation*}
 \mathrm{ASMD} = \left\lvert \frac{\text{Mean}_{\text{treated}} - \text{Mean}_{\text{control}}}{\text{Pooled standard deviation}} \right\rvert
@@ -8,7 +8,6 @@ This chapter describes the 3,200 ACIC 2019 datasets used in the methodological e
 
 The overlap per DGP is estimated using LASSO logistic regression with penalty chosen by internal cross-validation with $K = 5$. 
 
-\todo[inline]{Delete ESS, maybe add ration n/p, should i use 0.01 and 0.99 as thresholds? for mx}
 \input{tables/acic_descriptives}
 
 
@@ -24,47 +23,12 @@ The true ATE is constant within each DGP, i.e.\ the same for all 100 datasets, a
 None of the 3,200 datasets contains missing values in the outcome, the treatment or the covariates. 
 
 \subsection{Covariate Balance and Overlap Assessment}
-Covariate imbalance is measured by the absolute standardised mean difference (ASMD) between treated and control units. In the low-dimensional setting the treatment assignment depends strongly on the observed covariates: the median absolute ASMD per DGP lies between 0.06 and 0.28, and in all DGPs except DGP 32 between 38\% and 68\% of the covariates exceed the common threshold of 0.1. In the high-dimensional setting covariates have a higher balance between treated and control units: the mean absolute ASMD is only 0.04 to 0.07.
+Covariate imbalance is measured by the absolute standardized mean difference (ASMD) between treated and control units. In the low-dimensional setting the treatment assignment depends strongly on the observed covariates: the median absolute ASMD per DGP lies between 0.06 and 0.28, and in all DGPs except DGP 32 between 38\% and 68\% of the covariates exceed the common threshold of 0.1. In the high-dimensional setting covariates have a higher balance between treated and control units: the mean absolute ASMD is only 0.04 to 0.07.
 
-Overlap is assessed with the out-of-fold propensity score of the lasso logistic regression that is also used for IPW. In the high-dimensional setting overlap is good: hardly any unit has a propensity score outside $[0.05, 0.95]$ and the effective sample size (ESS) of the inverse propensity weights is 74\% to 99\% of $n$. The low-dimensional setting contains the more difficult cases. In DGP 31 6.5\% of the units have an extreme propensity score and the ESS falls to 16\% of $n$; DGPs 37, 38 and 63 have an ESS below 50\%. In these DGPs the IRM score and IPW rely on few units with large weights, which increases their variance.
+Overlap is assessed with the out-of-fold propensity score of the lasso logistic regression that is also used for IPW. In the high-dimensional setting overlap is good: hardly any unit has a propensity score outside $[0.05, 0.95]$. The low-dimensional setting contains the more difficult cases. In DGP 31 6.5\% and in DGP 63 4.0\% of the units have an extreme propensity score. In these DGPs the IRM score and IPW rely on few units with large weights, which increases their variance.
 
-% \subsection{Functional Form of the Data Generating Processes}
-% For the high-dimensional DGPs the R scripts of the data challenge were used to classify the functional form of the treatment and outcome models (Table \ref{tab:dgp_forms}). Only DGPs 1, 3 and 16 are linear in both models. Six DGPs (1, 2, 3, 4, 7 and 16) have an additive and homogeneous treatment effect, so that the PLR is correctly specified. In the other ten DGPs the effect varies with $X$, for example because it is proportional to the baseline outcome (DGPs 5 and 12), enters through a sigmoid link (DGP 8) or interacts explicitly with covariates (DGP 10). The PLR then estimates a variance-weighted average of the individual effects instead of the ATE, while the IRM remains correctly specified. No comparable description is available for the low-dimensional DGPs.
 
-% \begin{center}
-% \begin{minipage}{\linewidth}
-% \renewcommand{\baselinestretch}{1}\footnotesize
-% \captionof{table}{Functional Form of the High-Dimensional DGPs}
-% \label{tab:dgp_forms}
-% \renewcommand{\arraystretch}{1.15}
-% \begin{tabularx}{\linewidth}{r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm} c}
-% \toprule
-% DGP & Treatment model & Outcome model & Effect heterogeneity & PLR correct \\
-% \midrule
-% 1 & linear & linear & none & yes \\
-% 2 & nonlinear (sqrt, square, interaction, hinge) & nonlinear, additive in $D$ & none & yes \\
-% 3 & linear & linear & none & yes \\
-% 4 & nonlinear (square, sqrt, exp, interactions) & nonlinear, additive in $D$ & none & yes \\
-% 5 & nonlinear & log-linear (exponential) & proportional to $Y_0$ & no \\
-% 6 & linear & log-linear in 3 covariates & through covariates & no \\
-% 7 & nonlinear (incl.\ reciprocal) & nonlinear & none (null effect) & yes \\
-% 8 & nonlinear (log, reciprocal, abs) & sigmoid of a linear index & through link & no \\
-% 9 & nonlinear (log, exp, abs) & exponential and thresholded & through covariates & no \\
-% 10 & nonlinear (log, exp, abs) & linear plus interaction & explicit interactions & no \\
-% 11 & linear (binary covariates) & squared single index & linear in index & no \\
-% 12 & nonlinear (hinge, log, reciprocal) & exponential of an index & proportional to mean & no \\
-% 13 & nonlinear (hinge, cube, interactions) & nonlinear, additive in $D$ & through a confounder & no \\
-% 14 & nonlinear (log, exp, abs) & exponential and absolute value & strong (SD $\approx$ 36) & no \\
-% 15 & nonlinear (hinge, cube root, cube) & nonlinear, additive in $D$ & through covariates & no \\
-% 16 & linear & linear & none & yes \\
-% \bottomrule
-% \end{tabularx}
-% \vspace{3pt}
-% \begin{minipage}{\linewidth}
-% \raggedright\textit{Note.} Classification of the ACIC 2019 R scripts of the high-dimensional DGPs with continuous outcome (Appendix \ref{app: DGP}). PLR correct: the effect of $D$ on $Y$ is additive and homogeneous.
-% \end{minipage}
-% \end{minipage}
-% \end{center}
+% 
 
 \subsection{Implications for the Estimation}
 % Three features of the data shape the expectations for the results. First, the high-dimensional setting has many covariates but sparse and largely linear treatment assignment, which favours the lasso. Second, the low-dimensional setting has strong imbalance and, in a few DGPs, poor overlap, which mainly affects the estimators that rely on inverse propensity weights. Third, the outcome scales differ by more than an order of magnitude across DGPs, so that pooled RMSEs are dominated by a few DGPs and must be complemented by per-DGP results.

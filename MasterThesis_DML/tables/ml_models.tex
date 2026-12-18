@@ -1,4 +1,5 @@
 % tab:ml_models, input in Body/Methodology.tex
+\bigskip
 \begin{center}
 \begin{minipage}{\linewidth}
 \renewcommand{\baselinestretch}{1}\footnotesize
@@ -9,7 +10,7 @@
 \toprule
 \textbf{Learner} & \textbf{Outcome models ($\hat\ell_0$, $\hat g_0$)} & \textbf{Propensity model ($\hat m_0$)} & \textbf{Package} \\
 \midrule
-Linear\textsuperscript{a} & \texttt{LinearRegression} & \texttt{LogisticRegression} (unpenalised) & scikit-learn \\
+Linear\textsuperscript{a} & \texttt{LinearRegression} & \texttt{LogisticRegression} (unpenalized) & scikit-learn \\
 Lasso & \texttt{LassoCV} & \texttt{LogisticRegressionCV} (L1 penalty) & scikit-learn \\
 XGBoost, random search & \texttt{XGBRegressor} & \texttt{XGBClassifier} & xgboost, Optuna (\texttt{RandomSampler}) \\
 XGBoost, Bayesian & \texttt{XGBRegressor} & \texttt{XGBClassifier} & xgboost, Optuna (\texttt{TPESampler}) \\
@@ -19,8 +20,9 @@ Short stacking  & \multicolumn{2}{>{\raggedright\arraybackslash}p{7.2cm}}{Linear
 
 \vspace{3pt}
 \begin{minipage}{\linewidth}
-\textit{Note.} Linear models and lasso were fitted on standardised covariates (\texttt{StandardScaler}). Causal models were estimated with DoubleML. Versions: scikit-learn 1.8.0, xgboost 3.2.0, Optuna 5.0.0, SciPy 1.15.3, DoubleML 0.11.4.
+\textit{Note.} Linear models and lasso were fitted on standardized covariates (\texttt{StandardScaler}). Causal models were estimated with DoubleML. Versions: scikit-learn 1.8.0, xgboost 3.2.0, Optuna 5.0.0, SciPy 1.15.3, DoubleML 0.11.4.
 \textsuperscript{a}Used only as a base learner in short stacking.
 \end{minipage}
 \end{minipage}
 \end{center}
+\bigskip

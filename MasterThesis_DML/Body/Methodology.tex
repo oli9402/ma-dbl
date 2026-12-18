@@ -26,8 +26,8 @@ The causal models used in this thesis all share this structure: the partially li
 PLR \parencite{robinsonRootNConsistentSemiparametricRegression1988} assumes that the target parameter affects the outcome in a constant way independent of covariates (i.e., linear and additive) and can be written as: 
 \begin{equation*}
 \begin{aligned}
-    Y &= \theta_0 D + g_0(X) + U \quad & E[U \mid X, D] &= 0,\\
-    D &= m_0(X) + V,             & E[V \mid X] &= 0      
+    Y &= \theta_0 D + g_0(X) + U, & E[U \mid X, D] &= 0,\\
+    D &= m_0(X) + V,             & E[V \mid X] &= 0,      
 \end{aligned}
 \label{eq:plm}
 \end{equation*}
@@ -38,7 +38,7 @@ In the first stage of DML the true nuisance functions $\eta_0 = (m_0,\ell_0)$ wh
     m_0(X) &= E[D|X], \label{eq:treatment_model} \\
     \ell_0(X) &= E[Y|X], \label{eq:outcome_model}
 \end{align}
-are estimated using ML methods of choice. In cases where the treatment variable is binary, equation (\ref{eq:treatment_model}) is the propensity score of $D=1$ and is learned by predicting treatment $D$ using covariates $X$. Equation (\ref{eq:outcome_model}) is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as each nuisance converges faster than $n^{(-1/4)}$ \parencite{chernozhukovCausalInferenceML2026}.
+are estimated using ML methods of choice. In cases where the treatment variable is binary, equation (\ref{eq:treatment_model}) is the propensity score of $D=1$ and is learned by predicting treatment $D$ using covariates $X$. Equation (\ref{eq:outcome_model}) is the outcome model and is estimated by predicting the outcome $Y$ with covariates $X$. Both of these models are prediction problems and any ML methods can be applied here as long as each nuisance function converges faster than $n^{-1/4}$ \parencite{chernozhukovCausalInferenceML2026}.
 The nuisance functions are then used to residualize $Y$ and $D$ resulting in the following score function: 
 \begin{equation*}
     \psi(W;\theta,\eta) =
@@ -62,10 +62,13 @@ Put short, PLR is a linear regression using residualized $\tilde Y$ and $\tilde 
 
 \paragraph{Causal Model and Score Function in IRM}
 With interactive regression model the treatment variable $D$ is expected to be binary but is allowed to interact with covariates $X$ implying that the effect of $D$ is assumed to be heterogenous across $X$ \parencite{chernozhukovCausalInferenceML2026}. The causal model takes the form:
-\begin{align*}
-    Y &= g_0(D,X) + U,       &\quad E[U \mid X,D] &= 0, \\
-    D &= m_0(X) + V,  &\quad E[V \mid X] &= 0,
-\end{align*}
+\begin{equation*}
+\begin{aligned}
+    Y &= g_0(D, X) + U, & E[U \mid X, D] &= 0,\\
+    D &= m_0(X) + V,    & E[V \mid X] &= 0,
+\end{aligned}
+\label{eq:irm}
+\end{equation*}
 
 \noindent with
 \begin{align}
@@ -125,7 +128,7 @@ Partially linear panel regression model \parencite{clarkeDoubleMachineLearning20
 The third approach, correlated random effects (CRE), is not a data transformation but rather extends $X$ with every time average of $X$ in a given unit with the assumption that these unobserved confounding is represented in a units average over time. 
 The authors suggest using first differences (FD) to remove the fixed effects since they showed to be more robust across different learners and further doesn't rely on additional assumptions.
 
-When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects regression is common \parencite[e.g.,][]{nachtigallClimateActionsPolicies2024}. Without fixed effects baseline differences would be mixed with policy effects. For example, countries with high institutional quality could already have low emissions and stringent emission policies. Fixed effects regression only uses information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. \textcite{clarkeDoubleMachineLearning2026} describe a one-way fixed effect adaption of DML while commonly a two-way fixed effect (TWFE) regression is applied in analyzing policies. A TWFE regression accounts for not only for unobserved confounding between units but also for common time based shocks confounding like for example COVID-19. 
+When analyzing policy impact on greenhouse gas emission for example, the use of fixed effects regression is common \parencite[e.g.,][]{nachtigallClimateActionsPolicies2024}. Without fixed effects baseline differences would be mixed with policy effects. For example, countries with high institutional quality could already have low emissions and stringent emission policies. Fixed effects regression only uses information about variation within a unit to estimate effect of policy stringency on emission outcome rather than using a starting levels. \textcite{clarkeDoubleMachineLearning2026} describe a one-way fixed effect adaption of DML while commonly a two-way fixed effect (TWFE) regression is applied in analyzing policies. A TWFE regression accounts for not only for unobserved confounding between units but also for common time based shocks confounding like for example Covid-19. 
 
 
 
@@ -152,10 +155,10 @@ When analyzing policy impact on greenhouse gas emission for example, the use of 
 
 
 \subsection{Neyman Orthogonality}\label{Neyman Orthogonality Condition}
-In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This property is at the heart of DML framework and ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors \parencite{ahrensIntroductionDoubleDebiased2025}. This allows the use of flexible ML methods that have a slower error shrinking of $n^{-(1/4)}$  since their product would have the same parametric rate of $n^{-1/2}$ that $\theta$ has, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
+In DML, score functions $\psi(W;\theta,\eta)$ are constructed such that their expectation satisfies the Neyman orthogonality condition. This property is at the heart of DML framework and ensures that, locally around the true nuisance functions $\eta_0$, the moment condition is insensitive to small perturbations of $\eta$, so that estimation errors in $\hat\eta$ affect $\hat\theta$ only as a product of nuisance errors \parencite{ahrensIntroductionDoubleDebiased2025}. This allows the use of flexible ML methods that only need to converge faster than $n^{-1/4}$, since the product of two such errors then converges faster than $n^{-1/2}$, the parametric rate of $\hat\theta$, allowing for valid confidence intervals \parencite{shiWhatWhyHow2024,chernozhukovDoubleDebiasedMachine2018}.
 Formally, this property is shown via the Gâteaux derivative of the expected score with respect to the nuisance parameter equating to zero at true $\theta$ \parencite[see page 274][for further details]{chernozhukovCausalInferenceML2026}. 
 Without Neyman orthogonality the score function would heavily be impacted by estimation of nuisance parameters and biases would enter the estimation of the target parameter $\theta$ in a meaningful way \parencite{chernozhukovCausalInferenceML2026}. Given that flexible ML methods often add bias through regularization to help with minimizing prediction error \parencite{jamesIntroductionStatisticalLearning2013}.
-The scores of PLR and IRM are constructed such that small errors in the nuisance functions have no first-order effect on the estimating equation. In the PLR, this is achieved by residualizing both the outcome and the treatment and these residuals are expected to be zero given $X$ (as defined in the PLR causal model). The resulting residuals are therefore not dependent on any function of $X$, and since the estimation errors of $\hat\ell$ and $\hat m$ are themselves functions of $X$, they are always multiplied by a residual and average out to zero. In the IRM, the mechanism differs between the two nuisance functions. Errors in the outcome model $\hat g$ are cancelled by the inverse-propensity-weighted correction term, which measures the bias of $\hat g$ from the observed residuals and subtracts it. Errors in the propensity score $\hat m$ are multiplied by the outcome residuals, which have mean zero given $X$ and $D$, and therefore also average out. In both models, only second-order terms remain, which vanish sufficiently fast if the nuisance functions are estimated at a rate faster than $n^{-1/4}$ \parencite{chernozhukovCausalInferenceML2026}. By construction of the estimating equation the residuals have mean zero. Whether $\theta$ can be interpreted as causal effect relies on the discussed assumptions, especially unconfoundedness $E[U \mid X, D] = 0$ as expressed in both causal models. 
+The scores of PLR and IRM are constructed such that small errors in the nuisance functions have no first-order effect on the estimating equation. In the PLR, this is achieved by residualizing both the outcome and the treatment and these residuals are expected to be zero given $X$ (as defined in the PLR causal model). The resulting residuals are therefore not dependent on any function of $X$, and since the estimation errors of $\hat\ell$ and $\hat m$ are themselves functions of $X$, they are always multiplied by a residual and average out to zero. In the IRM, the mechanism differs between the two nuisance functions. Errors in the outcome model $\hat g$ are cancelled by the inverse-propensity-weighted correction term, which measures the bias of $\hat g$ from the observed residuals and subtracts it. Errors in the propensity score $\hat m$ are multiplied by the outcome residuals, which have mean zero given $X$ and $D$, and therefore also average out. In both models, only second-order terms remain, which vanish sufficiently fast if each nuisance function converges faster than $n^{-1/4}$ \parencite{chernozhukovCausalInferenceML2026}. By construction of the estimating equation the residuals have mean zero. Whether $\theta$ can be interpreted as causal effect relies on the discussed assumptions, especially unconfoundedness $E[U \mid X, D] = 0$ as expressed in both causal models. 
 
 
 \subsection{Cross-fitting}
@@ -168,9 +171,9 @@ To estimate what impact different choices in the DML framework has on the estima
     \text{Bias} = \frac{1}{R}\sum_{r=1}^{R}(\hat\theta_r - \theta_0).
 \end{equation*}
 
-The root mean squared error (RSME) is also reported for the bias so since negative and positive bias could cancel each other out: 
+Since negative and positive errors can cancel each other out in the bias, the root mean squared error (RMSE) of $\hat\theta$ is also reported. It combines bias and variance of the estimator ($\text{RMSE}^2 = \text{Bias}^2 + \text{Var}(\hat\theta)$):
 \begin{equation*}
-    RMSE_{Bias} = \frac{1}{R}\sum_{r=1}^{R}(\hat\theta_r - \theta_0).
+    \text{RMSE}(\hat\theta) = \sqrt{\frac{1}{R}\sum_{r=1}^{R}(\hat\theta_r - \theta_0)^2}.
 \end{equation*}
 Prediction error of nuisance functions are measured either using the out-of-sample RMSE in the outcome model: 
 
@@ -237,21 +240,25 @@ Additionally, the coverage of the 95\% confidence interval is measured as the pr
 \subsection{Study Design: Methodological Evaluation}
 
 \paragraph{Overview}
-A simulation dataset is used to study the impact of hyperparameter tuning approaches and causal model choice on a known ATE. Table \ref{tab:study_settings} provides an overview of the study settings and figure \ref{fig:acic_flow} shows the general procedure. Two different causal models IRM and PLR are tested using different ML models for estimating the nuisance functions with $K=5$ as CV to prevent overfitting. This study follows a similar approach to \textcite{bachHyperparameterTuningCausal2024} while differing in a few key aspects. Firstly, since XGBoost had lower performance this study focuses more on other hyperparameter tuning approaches also suggested by \textcite{bachHyperparameterTuningCausal2024}. Secondly, short-stacking, a technique mentioned by \textcite{bachHyperparameterTuningCausal2024} and \textcite{ahrensModelAveragingDouble2025} is tested as this ensemble method may be beneficial in real world settings. 
+A simulation dataset is used to study the impact of hyperparameter tuning approaches and causal model choice on a known ATE. Table \ref{tab:study_settings} provides an overview of the study settings and Figure \ref{fig:acic_flow} shows the general procedure. Two different causal models IRM and PLR are tested using different ML models for estimating the nuisance functions with $K=5$ as CV to prevent overfitting. The simulation study follows a similar approach to \textcite{bachHyperparameterTuningCausal2024} while differing in a few key aspects. Firstly, since XGBoost had lower performance the simulation study focuses more on other hyperparameter tuning approaches also suggested by \textcite{bachHyperparameterTuningCausal2024}. Secondly, short-stacking, a technique mentioned by \textcite{bachHyperparameterTuningCausal2024} and \textcite{ahrensModelAveragingDouble2025} is tested as this ensemble method may be beneficial in real world settings. 
 
-
-\input{figures/acic_flow.tex}
 
 \input{tables/study_settings}
 
+\input{figures/acic_flow.tex}
+
+
+
+
+
 \paragraph{ML Models for estimating Nuisance Functions}
 
-Table \ref{tab:ml_models} gives an overview which ML models are compared in this simulation study. 
+Table \ref{tab:ml_models} gives an overview which ML models are compared in this simulation study. Main differences to \textcite{bachHyperparameterTuningCausal2024} are that no random forest or AutoML is used.
 \input{tables/ml_models}
 % Lasso will be our baseline model, XBGboost with Bayesian optimazation, stacking (linear, lasso, xbgboost), short-stacking (linear, lasso, xbgboost). 
 
 \paragraph{Hypertuning XGBoost}
-Out of computational considerations, hyperparameter tuning the XBGoost models was done on 5 random datasets per DPG instead of tuning the models for each individual dataset. This allows more extensive tuning time with $50$ trials with $K=5$ CV with the compromise of note tuning per individual dataset. Within each trial the mean squared errors (MSE) or log-loss of each validation fold is averaged. This is repeated for each of the dataset. The resulting averages are then further averaged into an average which lead to the final loss of trial $1$. This process is repeated for all $50$ trials and the hyperparameter settings with the lowest mean loss is then used in the DML framework (see figure \ref{fig:crossfitting}). To further minimize computational burden the propensity score $\hat m(X)$ is only tuned once and shared between causal models. Table \ref{tab:nuisance_tuning} provides an overview of tuning runs for a given simulation setting, i.e. high-dimensional or low-dimensional setting. Table \ref{tab:search_space} gives an overiew of hyperparameter sampling distribution used. 
+Out of computational considerations, hyperparameter tuning the XBGoost models was done on 5 random datasets per DPG instead of tuning the models for each individual dataset. This allows more extensive tuning time with $50$ trials with $K=5$ CV with the compromise of note tuning per individual dataset. Within each trial the mean squared errors (MSE) or log-loss of each validation fold is averaged. This is repeated for each of the dataset. The resulting averages are then further averaged into an average which lead to the final loss of trial $1$. This process is repeated for all $50$ trials and the hyperparameter settings with the lowest mean loss is then used in the DML framework (see Figure \ref{fig:crossfitting}). To further minimize computational burden the propensity score $\hat m(X)$ is only tuned once and shared between causal models. Table \ref{tab:nuisance_tuning} provides an overview of tuning runs for a given simulation setting, i.e. high-dimensional or low-dimensional setting. Table \ref{tab:search_space} gives an overiew of hyperparameter sampling distribution used. 
 
 %------------------------------------------
 
@@ -270,8 +277,8 @@ Out of computational considerations, hyperparameter tuning the XBGoost models wa
 
 
 
-\paragraph{Bayesian Optimisation}
-Bayesian optimisation (BO) is a model-based approach to hyperparameter tuning. In
+\paragraph{Bayesian Optimization}
+Bayesian optimization (BO) is a model-based approach to hyperparameter tuning. In
 contrast to random search, which evaluates independently drawn configurations, BO uses
 the results of past trials to build a surrogate model of the response function that maps
 hyperparameter values to a performance measure
@@ -279,20 +286,15 @@ hyperparameter values to a performance measure
 chosen by an acquisition function, which balances two goals: exploration, i.e.\ sampling
 in regions where the surrogate is uncertain, and exploitation, i.e.\ sampling where good
 performance is expected. Implementations differ in how the surrogate is specified, for
-example Gaussian processes, random forests or density estimators. This study uses the
+example Gaussian processes, random forests or density estimators. This thesis uses the
 Tree-structured Parzen Estimator (TPE) \parencite{bergstraAlgorithmsHyperParameterOptimization}.
-Rather than modelling performance as a function of the hyperparameters directly, TPE
+Rather than modeling performance as a function of the hyperparameters directly, TPE
 splits past trials into a group of good and a group of poor configurations, estimates a
 density over the hyperparameters for each group, and proposes configurations that are
 likely under the good density and unlikely under the poor one. In this way, TPE
 iteratively refines the distribution from which hyperparameters are sampled \parencite{watanabeTreeStructuredParzenEstimator2026}. As the
 surrogate requires initial observations, BO is commonly started with random trials; here,
 the first 10 of the 50 trials are drawn at random before TPE takes over.
-
-
-\paragraph{DML compared to conventional Estimators} 
-To explore whether classical estimators like linear regression, 
-%------------------------------------------
 
 
 
@@ -315,13 +317,13 @@ This case study closely follows \textcite{nachtigallClimateActionsPolicies2024} 
 \noindent where $X_{ct}$ are control variables for each country and time point $t$ (see \cref{tab:darcangelo_data}). $CAPMF_{ct-1}$ is the overall policy stringency for each country lagged by 1 year. $\delta_c$ and $\delta_t$ are fixed effects for the country and year. Country fixed effect controls for time-invariant differences between countries as for example baseline level of policy stringency. Year fixed effect control for time specific shock common across countries for example Covid-19. The data is further described in \cref{data}. The full list of variables included are specified in \cref{tab:darcangelo_data}. Inference was done using two-way clustered standard errors. 
 
 \paragraph{Modeling setting}
-Before applying a DML approach, the coefficients are compared to \textcite{nachtigallClimateActionsPolicies2024} by applying the same model and specification. Next, a partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} was used to estimate the marginal effect of policy stringency on GHG emissions. To account for fixed effects in PLPR, the three approaches from \textcite{clarkeDoubleMachineLearning2026} are compared. Handling a second fixed effect for time is not specifically discussed in \textcite{clarkeDoubleMachineLearning2026}. In this study to account for years a dummy variable was added.
+Before applying a DML approach, the coefficients are compared to \textcite{nachtigallClimateActionsPolicies2024} by applying the same model and specification. Next, a partially linear panel regression model \parencite{clarkeDoubleMachineLearning2026} was used to estimate the marginal effect of policy stringency on GHG emissions. To account for fixed effects in PLPR, the three approaches from \textcite{clarkeDoubleMachineLearning2026} are compared. Handling a second fixed effect for time is not specifically discussed in \textcite{clarkeDoubleMachineLearning2026}. In the case study to account for years a dummy variable was added.
 
 
 \paragraph{ML Models for estimating Nuisance Functions} 
 The same learners where used to estimate the nuisance functions as in the simulation part. Since our target parameter is not binary but ranged from $0$ to $1$, the regression version is used to estimate $\hat m_0$. 
 
 \paragraph{Data Splitting and Hyperparameter Tuning}
-The effect is estimated on country level with 48 countries. Since data is correlated within country, country specific data splitting is applied \parencite{robertsCrossvalidationStrategiesData2017}. To ensure robustness K-Fold cross-fitting was increased from the common $K=5$ to $K=10$ with multiple splitting repetition \texttt{n\_rep = 10} in both the tuning process and DML estimation process. In the tuning process the hyperparameter configuration with the lowest average RMSE is saved for the DML steps. For DML estimation process, estimating nuisance functions and estimating $\theta$ is repeated \texttt{n\_rep = 10} times with the median $\theta$ reported as final estimate. Tuning configuration are analog to the methodological evaluation 
+The effect is estimated on country level with 47 countries. Since data is correlated within country, country specific data splitting is applied \parencite{robertsCrossvalidationStrategiesData2017}. To ensure robustness $K$-fold cross-fitting was increased from the common $K=5$ to $K=10$ with multiple splitting repetition \texttt{n\_rep = 10} in both the tuning process and DML estimation process. In the tuning process the hyperparameter configuration with the lowest average RMSE is saved for the DML steps. For DML estimation process, estimating nuisance functions and estimating $\theta$ is repeated \texttt{n\_rep = 10} times with the median $\theta$ reported as final estimate. Tuning configuration are analog to the methodological evaluation 
 
 

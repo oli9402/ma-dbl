@@ -1,8 +1,9 @@
 % tab:search_space, input in Body/Methodology.tex
+\bigskip
 \begin{center}
 \begin{minipage}{\linewidth}
 \renewcommand{\baselinestretch}{1}\footnotesize
-\captionof{table}{XGBoost Hyperparameter Search Space for Random Search and Bayesian Optimisation}
+\captionof{table}{XGBoost Hyperparameter Search Space for Random Search and Bayesian Optimization}
 \label{tab:search_space}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l l l}
@@ -18,7 +19,8 @@
 
 \vspace{3pt}
 \begin{minipage}{\linewidth}
-\textit{Note.} The search space is identical for both approaches and all nuisance functions. Random search samples all 50 trials independently (\texttt{RandomSampler}); Bayesian optimisation samples the first 10 trials at random and the remaining 40 with TPE (\texttt{TPESampler}). All other hyperparameters are left at the xgboost defaults.
+\textit{Note.} The search space is identical for both approaches and all nuisance functions. Random search samples all 50 trials independently (\texttt{RandomSampler}); Bayesian optimization samples the first 10 trials at random and the remaining 40 with TPE (\texttt{TPESampler}). All other hyperparameters are left at the xgboost defaults.
 \end{minipage}
 \end{minipage}
 \end{center}
+\bigskip
