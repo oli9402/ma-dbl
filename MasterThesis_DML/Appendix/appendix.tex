@@ -4,6 +4,7 @@
 Table \ref{tab:data_sources} lists the data sources used in the simulation study and in the case study.
 
 \input{tables/data_sources.tex}
+\clearpage
 
 \subsection{Description of DGP} \label{app: DGP}
 The characteristics of the ACIC 2019 DGPs in Table \ref{tab:acic_dgp_description} were extracted with Claude from the R scripts of the DGPs, which can be downloaded from the challenge website. For the high-dimensional DGPs, they were verified against the descriptions in \textcite{bachHyperparameterTuningCausal2024}.
@@ -19,12 +20,9 @@ use all .R files in this folder and describe the DGP in a tabular way by focusin
 
 
 
-\subsection{Deviations from the preliminary study}
+ 
 
-The design of this thesis deviates from the preliminary study in three respects. First, the planned research question on recovering the experimental ATE of \textcite{lalondeEvaluatingEconometricEvaluations1986} with DML was dropped for reasons of time, so that the remaining analyses could be carried out in full. Second, the case study was changed from the construction of an own panel data set to the replication of an established study, \textcite{nachtigallClimateActionsPolicies2024}. Without domain knowledge in climate policy, the selection of confounders, the only assumption that DML cannot relax, is the most critical step of the analysis. A replication adopts a specification that domain experts have chosen and justified, and it provides a benchmark against which the DML estimates can be compared. This sets the focus of the thesis on DML as a framework rather than climate policies and so no literature review was conducted. 
-Third, data version control (DVC) was not used in this thesis as no data transformation was applied to the data.  
-
-
+\clearpage
 \subsection{Nuisance Loss and CI Width by Causal Model}\label{app:rho_ci_models}
 
 \begin{figure}[htbp]
@@ -48,27 +46,9 @@ Third, data version control (DVC) was not used in this thesis as no data transfo
 \subsection{Results per DGP and Learner in the High-Dimensional Setting}\label{app:results_high_learners}
 
 \input{tables/results_acic_high_learners.tex}
-
 \clearpage
 
-\subsection{Advantages and struggles using GenAI}
+\subsection{Deviations from the preliminary study}
 
-\begin{table}[H]
-\centering
-\renewcommand{\baselinestretch}{1}\footnotesize
-\caption{Experience with Generative AI: What Worked Well and What Did Not}
-\label{tab:genai_experience}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
-\toprule
-Task & Worked well & Did not work well \\
-\midrule
-Programming & Fast implementation of the estimation pipelines and of reproducible scripts for tables and figures. & Scripts were partly created outside the repository and had to be moved, and edits conflicted with files open in the editor. \\
-Explaining methods & Clear explanations of DML, of the causal models and of the DoubleML implementation, verified against the source code. & Some explanations were initially wrong or imprecise and were only corrected after checking the source code or the literature. \\
-Writing & Structure, language and consistency of the text, and quick revision after new results. & Drafts were generic and had to be checked against the results, and numbers became outdated when results were rerun. \\
-Literature & Fast summaries and comparisons with papers from the reference library. & Risk of attributing findings to the wrong source, so every statement had to be checked against the paper. \\
-Data extraction & Fast description of the 32 DGPs from the R scripts. & Results required verification, since no external reference was available for the low-dimensional DGPs. \\
-Tables and figures & Fast iteration on layout and content. & The rendered output had to be checked visually, e.g.\ for overfull tables and floats. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The design of this thesis deviates from the preliminary study in three respects. First, the planned research question on recovering the experimental ATE of \textcite{lalondeEvaluatingEconometricEvaluations1986} with DML was dropped for reasons of time, so that the remaining analyses could be carried out in full. Second, the case study was changed from the construction of an own panel data set to the replication of an established study, \textcite{nachtigallClimateActionsPolicies2024}. Without domain knowledge in climate policy, the selection of confounders, the only assumption that DML cannot relax, is the most critical step of the analysis. A replication adopts a specification that domain experts have chosen and justified, and it provides a benchmark against which the DML estimates can be compared. This sets the focus of the thesis on DML as a framework rather than climate policies and so no literature review was conducted. 
+Third, data version control (DVC) was not used in this thesis as no data transformation was applied to the data. 
