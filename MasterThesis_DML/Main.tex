@@ -80,9 +80,9 @@
 
 \usepackage{microtype}
 \usepackage{booktabs}
-\usepackage[acronym]{glossaries}
-\makeglossaries
-\input{Appendix/glossary}
+%\usepackage[acronym]{glossaries}
+%\makeglossaries
+%\input{Appendix/glossary}
 %\input{glossary_acronyms}
 \usepackage{rotating}
 \DeclareDelayedFloatFlavor{sidewaystable}{table}
@@ -187,6 +187,8 @@
 \listoffigures
 \listoftables
 \clearpage
+\input{Head/abbreviations}
+\clearpage
 \hypersetup{linkcolor=blue}
 
 %---------------------
@@ -236,7 +238,7 @@
 \input{Body/LimitationsFutureResearch}
 \clearpage
 
-\input{Body/GenerativeAI}
+%\input{Body/GenerativeAI}
 \clearpage
 
 \input{Body/Conclusion}

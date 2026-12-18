@@ -1,0 +1,24 @@
+% tab:data_sources, list of all data sources used in the thesis
+\begin{table}[H]
+\renewcommand{\baselinestretch}{1}\footnotesize
+\caption{Data Sources}
+\label{tab:data_sources}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Dataset & Provider & Use in this thesis & Access \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Simulation study (Research Questions \ref{rq:one} and \ref{rq:two})}} \\
+ACIC 2019 Data Challenge & Atlantic Causal Inference Conference 2019 & 32 DGPs with continuous outcome (16 low- and 16 high-dimensional), 100 datasets each & \url{https://sites.google.com/view/acic2019datachallenge/data-challenge} \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Case study (Research Question \ref{rq:three})}} \\
+Climate Actions and Policies Measurement Framework (CAPMF) & OECD \parencite{nachtigallClimateActionsPolicies2024} & Treatment: overall policy stringency (average of 56 instruments) & OECD Data Explorer, dataset DSD\_CAPMF@\allowbreak DF\_CAPMF \\
+PRIMAP-hist v2.4.2 & Potsdam Institute for Climate Impact Research (Gütschow et al.) & Outcome: log GHG emissions excl. LULUCF (Kyoto basket, AR4, scenario HISTCR) & \url{https://doi.org/10.5281/zenodo.7727475} \\
+World Development Indicators (WDI) & World Bank & Controls: GDP (PPP), population, imports and services share of GDP & World Bank API \\
+Worldwide Governance Indicators (WGI) & World Bank (Kaufmann et al.) & Control: rule of law estimate & World Bank API \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+
+\noindent\textit{Note.} The variables of the case study and their indicator codes are listed in Table \ref{tab:darcangelo_data}.
+\end{table}

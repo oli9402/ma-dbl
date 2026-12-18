@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\renewcommand{\baselinestretch}{1}\footnotesize
+\caption[Characteristics of the ACIC 2019 DGPs]{Characteristics of the ACIC 2019 DGPs. $g$: covariates in the outcome model; Model: causal model matching the DGP.}
+\label{tab:acic_dgp_description}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}r l l r l @{\hspace{1.2em}} r l l r l@{}}
+\toprule
+\multicolumn{5}{c}{Low-dimensional} & \multicolumn{5}{c}{High-dimensional} \\
+\cmidrule(r){1-5} \cmidrule(l){6-10}
+DGP & Effect & $g$ & ATE & Model & DGP & Effect & $g$ & ATE & Model \\
+\midrule
+29 & constant & linear & 4 & PLR & 1 & constant & linear & 0.2 & PLR \\
+30 & constant & non-linear & 10 & PLR & 2 & constant & non-linear & 0.8 & PLR \\
+31 & constant & linear & 2 & PLR & 3 & constant & linear & $-$0.8 & PLR \\
+32 & heterogeneous & non-linear & 2.527 & IRM & 4 & constant & non-linear & 2.1 & PLR \\
+37 & constant & linear & 4 & PLR & 5 & heterogeneous & non-linear & $-$0.343 & IRM \\
+38 & constant & non-linear & 2.5 & PLR & 6 & heterogeneous & non-linear & $-$1.104 & IRM \\
+39 & heterogeneous & linear & 6.27 & IRM & 7 & constant & non-linear & 0 & PLR \\
+40 & heterogeneous & non-linear & 6.962 & IRM & 8 & heterogeneous & non-linear & $-$1.432 & IRM \\
+57 & constant & linear & 0.5 & PLR & 9 & heterogeneous & non-linear & 12.62 & IRM \\
+58 & constant & non-linear & 1 & PLR & 10 & heterogeneous & non-linear & 9.134 & IRM \\
+59 & constant & linear & $-$0.8 & PLR & 11 & heterogeneous & non-linear & 10.77 & IRM \\
+60 & heterogeneous & non-linear & 1.686 & IRM & 12 & heterogeneous & non-linear & $-$3.159 & IRM \\
+61 & constant & linear & 2 & PLR & 13 & heterogeneous & non-linear & $-$0.849 & IRM \\
+62 & constant & non-linear & 2 & PLR & 14 & heterogeneous & non-linear & 61.11 & IRM \\
+63 & constant & linear & $-$2 & PLR & 15 & heterogeneous & non-linear & $-$0.161 & IRM \\
+64 & heterogeneous & non-linear & 3.625 & IRM & 16 & constant & linear & 1 & PLR \\
+\bottomrule
+\end{tabular}
+\end{table}

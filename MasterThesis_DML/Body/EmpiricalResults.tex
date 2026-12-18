@@ -69,7 +69,7 @@ In real world setting we often can't choose learners based on how accurate they 
 \end{figure}
 
 
-Figure \ref{fig:acic_loss_rows_high} and \ref{fig:acic_loss_rows_high_misspec} further explores the interaction between outcome loss, point estimation error and coverage split by selected learners when causal model is correctly specified (\ref{fig:acic_loss_rows_high}) or misspecified (\ref{fig:acic_loss_rows_high_misspec}). To handle DGP related differences in the scale of $Y$, the metrics are related to the standard deviation of $Y$ in a given dataset and DGP combination. Outcome loss is displayed as excess loss. The excess loss is given by subtracting the best loss among the learners on that dataset and DGP combination. A value of $0$ means that the loss is as good as the loss of the best learner in that dataset and DPG combination.\footnote{This doesn't provide information about what variation in $Y$ was explained by the learner (see Table \ref{tab:results_acic_high_full})} The third row shows the confidence interval half width per DGP and learners in relation to $SD(Y)$. 
+Figure \ref{fig:acic_loss_rows_high} and \ref{fig:acic_loss_rows_high_misspec} further explores the interaction between outcome loss, point estimation error and coverage split by selected learners when causal model is correctly specified (\ref{fig:acic_loss_rows_high}) or misspecified (\ref{fig:acic_loss_rows_high_misspec}). To handle DGP related differences in the scale of $Y$, the metrics are related to the standard deviation of $Y$ in a given dataset and DGP combination. Outcome loss is displayed as excess loss. The excess loss is given by subtracting the best loss among the learners on that dataset and DGP combination. A value of $0$ means that the loss is as good as the loss of the best learner in that dataset and DPG combination. The third row shows the confidence interval half width per DGP and learners in relation to $SD(Y)$. 
 Generally, in both specification settings the loss within in DGP is similar across learners with exceptions in some DPG where lasso and XBGBoost have higher loss compared to stacking. Comparing loss and absolute error seems to indicate that lower loss may be associated with less absolute error in point estimation except for lasso in DGP 15. Within a DPG, the CI half-width is very similar across learners, so absolute error differences rather than CI width seem to led to the observed differences in coverage. This is especially visible in XGBoost where higher absolute error often leads to worse coverage in both specification settings (with a few exceptions). This interaction between absolute error and coverage becomes clearer when comparing specification settings: while outcome loss and CI half-width are similar, the misspecification (\ref{fig:acic_loss_rows_high_misspec}) can lead to higher absolute error in estimating $\theta_0$ and therefore worse coverage, e.g. DPG 2, 4, 8. 
 \begin{figure}[htbp]
 \centering
@@ -85,18 +85,17 @@ Generally, in both specification settings the loss within in DGP is similar acro
     \caption{High Dimensional Misspecfied causal model}
     \label{fig:acic_loss_rows_high_misspec}
 \end{subfigure}
-\caption{..Outcome loss vs.\ biascoverage, by learner.}
+\caption{Outcome loss vs.\ absolute error and coverage, by learner}
 \label{fig:acic_loss_rows}
 \end{figure}
 
 
 
-\input{tables/results_acic_high_learners.tex}
 
 
 \subsection{Comparison of DML and Traditional Causal Estimators}\label{sec:results_baselines}
 
-The DML estimators are compared with three estimators that do not use DML, estimated on the same 3,200 datasets: the difference in means without adjustment; OLS of $Y$ on $D$ and $X$, where the coefficient of $D$ is the estimate and inference uses heteroskedasticity-robust (HC1) standard errors; and the Hajek IPW estimator with normalised weights. The propensity score of the IPW estimator is predicted out-of-fold (5 stratified folds) and truncated at $[0.01, 0.99]$ like the DoubleML default, with the same lasso logistic regression as DML or with XGBoost using the tuned propensity hyperparameters of the same DGP. The IPW standard error is computed from the influence function and treats the propensity score as known.
+The DML estimators are compared with two estimators that do not use DML, estimated on the same 3,200 datasets: OLS of $Y$ on $D$ and $X$, where the coefficient of $D$ is the estimate and inference uses heteroskedasticity-robust (HC1) standard errors and the Hajek IPW estimator with normalised weights. The propensity score of the IPW estimator is predicted out-of-fold (5 CV) and truncated at $[0.01, 0.99]$ like the DoubleML default, with the same lasso logistic regression as DML or with XGBoost using the tuned propensity hyperparameters of the same DGP. The results are in Table \ref{tab:results_acic_main}.
 
 
 \paragraph{IPW} Weighting alone is clearly worse than DML. In the low-dimensional setting IPW with XGBoost has an RMSE of 0.762, more than twice that of DML with XGBoost, with a coverage of 92.6\%. In the high-dimensional setting both IPW estimators break down (RMSE of 1.65 and 2.09, coverage of 69.8\% and 55.8\%), although overlap is good there (Chapter \ref{eda:acic}). The propensity scores are the same as those used by the DML estimators; the difference is that DML adds the outcome model, whose errors are corrected by the weights and vice versa. IPW relies on the propensity model alone, and its errors enter the estimate directly.
@@ -110,10 +109,10 @@ Overall the benefits that come with DML should show as better RMSE ratios in DGP
 
 
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-    \includegraphics[width=\linewidth]{figures/acic_dml_vs_ols.pdf}
-    \caption[RMSE of DML Relative to OLS per DGP]{RMSE of DML with short stacking relative to OLS per DGP. Each dot is one DGP: the RMSE of DML divided by the RMSE of OLS, both computed over the 100 datasets of the DGP. A ratio below 1 means that DML is more accurate than OLS. Columns: causal model used by DML. Rows: DGPs grouped by the true outcome function and effect structure (number of DGPs in parentheses). Median and interquartile range are taken over the DGPs of a row.}
+    \includegraphics[width=0.7\linewidth]{figures/acic_dml_vs_ols.pdf}
+    \caption[RMSE of DML Relative to OLS per DGP]{RMSE of DML (short stacking) relative to OLS per DGP; a ratio below 1 favors DML.}
     \label{fig:acic_dml_vs_ols}
 \end{figure}
 

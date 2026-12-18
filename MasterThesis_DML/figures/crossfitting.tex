@@ -102,11 +102,10 @@
 \node[font=\scriptsize, right=3pt of lp] {predict $\hat\ell(X_i), \hat m(X_i)$ and residualise};
 \end{tikzpicture}%
 }
-\caption{Hyperparameter tuning and DML estimation in the PLR. Step 0: per DGP, XGBoost
-hyperparameters $\lambda$ are tuned on five random datasets (5-fold CV, 50 Optuna
-trials); the configuration with the lowest mean loss, $\lambda^{\ast}$, is fixed for
-all 100 datasets. Step 1: in each dataset, nuisance functions are fitted on four
-folds and predict the held-out fold. Step 2: the pooled out-of-fold residuals
-estimate $\theta$ (DML2).}
+\caption{Hyperparameter Tuning and DML Estimation in the PLR}
 \label{fig:crossfitting}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\footnotesize\raggedright\textit{Note.} Step 0: per DGP, XGBoost hyperparameters $\lambda$ are tuned on five random datasets (5-fold CV, 50 Optuna trials); the configuration with the lowest mean loss, $\lambda^{\ast}$, is fixed for all 100 datasets. Step 1: in each dataset, nuisance functions are fitted on four folds and predict the held-out fold. Step 2: the pooled out-of-fold residuals estimate $\theta$ (DML2).
+\end{minipage}
 \end{figure}
