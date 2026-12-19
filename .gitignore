@@ -55,3 +55,6 @@ MasterThesis_DML/*.pdf
 
 # Data (not version controlled)
 data/
+
+# Claude Code settings (local only)
+.claude/

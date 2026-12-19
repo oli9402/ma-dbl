@@ -59,7 +59,6 @@ LEARNERS = {
 
 # Learners tuned with Optuna: same search space, CV and trials, only the sampler differs.
 # ACIC: tuned once per DGP on a few datasets (tune_shared), then fixed for all datasets of the DGP.
-# LaLonde: tuned per dataset on the full sample (DMLExperiment.tune), then used on all folds.
 # The propensity model m(X) is the same nuisance in IRM and PLR, so it is tuned only once.
 OPTUNA_SAMPLERS = {
     "xgboost_random": lambda: RandomSampler(seed=SEED),
@@ -221,8 +220,6 @@ class DMLExperiment:
         # Fitted models of the current dataset, reused by short stacking.
         self._cache = {}
         self._cache_df = None
-        # Tuned propensity parameters of the current dataset: learner -> (params, tuning seconds).
-        self._propensity = {}
 
     def outcome_model(self, learner: str):
         """
@@ -264,55 +261,11 @@ class DMLExperiment:
             n_rep=experiment["n_rep"],
         )
 
-    def optuna_tune(self, model, scoring: dict, learner: str) -> dict:
-        """
-        Optuna tuning of the nuisance models in scoring (nuisance -> sklearn scorer) on one dataset.
-        Returns the best hyperparameters per nuisance.
-        """
-        tuning_res = model.tune_ml_models(
-            ml_param_space={key: xgb_param_space for key in scoring},
-            scoring_methods=scoring,
-            cv=TUNING_CV,
-            optuna_settings={
-                "n_trials": N_TRIALS,
-                "sampler": OPTUNA_SAMPLERS[learner](),
-                "verbosity": optuna.logging.WARNING,
-            },
-            return_tune_res=True,
-        )
-        # one entry per treatment variable, here only one
-        return {key: res.best_params for key, res in tuning_res[0].items()}
-
-    def tune(self, model, model_type: str, learner: str, d_col: str) -> dict:
-        """
-        Tune all nuisance models on one dataset (LaLonde), scored as in TUNING_SCORING.
-        The propensity model is tuned once per dataset and reused by the other causal model;
-        its tuning seconds are reported in both rows, so each row shows the full cost.
-        Returns the tuning seconds and the tuned hyperparameters.
-        """
-        outcome_keys = [key for key in self.nuisance_keys(model_type) if key != "ml_m"]
-        start = time.time()
-        tuned = self.optuna_tune(model, {key: TUNING_SCORING[key] for key in outcome_keys}, learner)
-        tune_outcome_s = time.time() - start
-
-        if learner not in self._propensity:
-            start = time.time()
-            best = self.optuna_tune(model, {"ml_m": TUNING_SCORING["ml_m"]}, learner)
-            self._propensity[learner] = (best["ml_m"], time.time() - start)
-        tuned["ml_m"], tune_treatment_s = self._propensity[learner]
-
-        # Every tune_ml_models call resets the nuisances it does not tune to the learner defaults,
-        # so all tuned parameters are set again at the end.
-        for key, params in tuned.items():
-            model.set_ml_nuisance_params(key, d_col, params)
-
-        return {"tune_outcome_s": tune_outcome_s, "tune_treatment_s": tune_treatment_s, "tuned_params": tuned}
-
     def fit_learner(self, data, experiment: dict, learner: str, d_col: str):
         """
         Set the hyperparameters and fit one DoubleML model.
         experiment["tuned"] (learner -> nuisance -> hyperparameters) holds hyperparameters that were
-        tuned beforehand (ACIC). Without it, the learner is tuned on this dataset (LaLonde).
+        tuned beforehand per DGP (ACIC).
         Returns (model, info) with tuning / fitting seconds and the tuned hyperparameters.
         Tuning beforehand costs 0 seconds here, its seconds are stored with the tuning results.
         """
@@ -322,13 +275,10 @@ class DMLExperiment:
 
             info = {"tune_outcome_s": 0.0, "tune_treatment_s": 0.0, "tuned_params": None}
             if learner in OPTUNA_SAMPLERS:
-                if experiment.get("tuned") is None:
-                    info.update(self.tune(model, experiment["model"], learner, d_col))
-                else:
-                    params = experiment["tuned"][learner]
-                    info["tuned_params"] = {k: params[k] for k in self.nuisance_keys(experiment["model"])}
-                    for k, nuisance_params in info["tuned_params"].items():
-                        model.set_ml_nuisance_params(k, d_col, nuisance_params)
+                params = experiment["tuned"][learner]
+                info["tuned_params"] = {k: params[k] for k in self.nuisance_keys(experiment["model"])}
+                for k, nuisance_params in info["tuned_params"].items():
+                    model.set_ml_nuisance_params(k, d_col, nuisance_params)
 
             start = time.time()
             model.fit(store_predictions=True)
@@ -396,7 +346,6 @@ class DMLExperiment:
         """
         if df is not self._cache_df:
             self._cache = {}
-            self._propensity = {}
             self._cache_df = df
 
         x_cols = [col for col in df.columns if col not in [y_col, d_col]]
