@@ -54,7 +54,7 @@ MasterThesis_DML/*-SAVE-ERROR
 MasterThesis_DML/*.pdf
 
 # Data (not version controlled)
-data/
+/data/
 
 # Claude Code settings (local only)
 .claude/
